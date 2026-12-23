@@ -36,7 +36,7 @@ mkdir -p reports
 .venv/bin/python scripts/run_t1_3_cocotb.py
 ```
 
-- `pytest` chạy smoke test môi trường (G1).
+- `pytest` chạy smoke test môi trường (G1); kiểm tra định dạng nhật ký T1.4 bằng `.venv/bin/python scripts/validate_experiment_log.py docs/EXPERIMENT_LOG.md` (cũng nằm trong pytest).
 - `sim/demo.py` chạy demo kiểm tra import và vài phép tính số học mẫu.
 - `scripts/run_t1_3_cocotb.py` chạy `test_cmul_T1_3` với Icarus Verilog 12.0 và ghi `reports/junit_t1_3.xml`.
 

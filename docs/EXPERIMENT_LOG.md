@@ -2,6 +2,13 @@
 
 Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **commit**, **kết quả**, **bằng chứng/tái lập**. Thư mục `reports/` bị gitignore; các log dẫn chiếu có thể sinh lại bằng lệnh ghi kèm.
 
+## Quy ước định dạng
+
+- Bảng tổng hợp nằm ngay sau tiêu đề `## Bảng tổng hợp`; mỗi dòng là một thí nghiệm.
+- Cột bắt buộc: `ID` (dạng `EXP-<task>-<số>`), `Ngày` (`YYYY-MM-DD`), `Cấu hình`, `Commit` (bắt đầu bằng hash hex 7–40 ký tự), `Kết quả`, `Bằng chứng / tái lập`.
+- ID không được trùng; ghi rõ phiên bản công cụ, seed và lệnh/script tái lập.
+- Kiểm tra tự động: `.venv/bin/python scripts/validate_experiment_log.py docs/EXPERIMENT_LOG.md` (pytest: `tests/test_T1_4_experiment_log.py`).
+
 ## Bảng tổng hợp
 
 | ID | Ngày | Task | Cấu hình | Commit | Kết quả | Bằng chứng / tái lập |
