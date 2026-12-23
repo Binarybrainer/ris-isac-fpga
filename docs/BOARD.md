@@ -10,15 +10,15 @@
 | T1.1 | G1 | cto-architect | Bị chặn | PASS 4/4 | Cấu trúc thư mục + git log; `docs/handoffs/T1.1.md` | EXP-T1.1-01 | 142c923 | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: —; QA CONDITIONAL 2026-12-24: thiếu remote GitHub/GitLab hoặc waiver local-only (`docs/qa/2026-12-24-T1.1-T1.3.md`) |
 | T1.2 | G1 | rtl-lead | Xong | PASS 10/10 | requirements.txt + venv; pytest smoke pass; `docs/handoffs/T1.2.md` | EXP-T1.2-01 | cbda200 | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T1.1; không cài torch (mức A không ML); QA PASS 2026-12-24 |
 | T1.3 | G1 | rtl-lead | Xong | PASS 1/1 | test_cmul PASS; phiên bản Vivado/Icarus; `docs/handoffs/T1.3.md` | EXP-T1.3-01..03 | d9ab839 | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: D3; D3=Icarus 12.0; dummy chưa phải RTL sản xuất; QA PASS 2026-12-24 |
-| T1.4 | G1 | pm-scrum | Đang làm | - | `docs/EXPERIMENT_LOG.md` đã có mục T1.1–T1.3; chờ hoàn thiện/QA T1.4 | - | - | 2026-12-24 | Ước lượng: 0,5 ngày; Phụ thuộc: T1.1; chưa QA/đóng T1.4 |
-| T1.5 | G1 | isac-scientist | Chưa bắt đầu | - | Quy ước seed/hình ghi trong docs/ | - | - | 2026-12-24 | Ước lượng: 0,5 ngày; Phụ thuộc: T1.2 |
-| T1.6 | G1 | pm-scrum | Chưa bắt đầu | - | Bảng ngân sách/mua sắm (Arty A7-100) | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: — |
-| T2.1 | G2 | paper-editor | Chưa bắt đầu | - | Bảng so sánh bài báo (CSV/MD) | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T1.4 |
-| T2.2 | G2 | paper-editor | Chưa bắt đầu | - | Danh sách bài đã xác minh tiêu đề | - | - | 2026-12-24 | Ước lượng: 15 ngày; Phụ thuộc: T2.1 |
-| T2.3 | G2 | paper-editor | Chưa bắt đầu | - | Ghi chú đọc 30–40 bài | - | - | 2026-12-24 | Ước lượng: 15 ngày; Phụ thuộc: T2.2 |
-| T2.4 | G2 | paper-editor | Chưa bắt đầu | - | Nháp related work 3–5 trang | - | - | 2026-12-24 | Ước lượng: 5 ngày; Phụ thuộc: T2.3 |
-| T2.5 | G2 | paper-editor | Chưa bắt đầu | - | Trang positioning + khoảng trống | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T2.3 |
-| T2.6 | G2 | cto-architect | Chưa bắt đầu | - | RQ & contributions chốt trong PLAN/ADR | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T2.5 |
+| T1.4 | G1 | pm-scrum | Chờ duyệt (QA) | PASS 4/4 | `scripts/validate_experiment_log.py`; `tests/test_T1_4_experiment_log.py`; `docs/handoffs/T1.4.md` | EXP-T1.4-01 | 136ba1a | 2026-12-24 | Ước lượng: 0,5 ngày; Phụ thuộc: T1.1; đủ artifact+handoff, chờ QA |
+| T1.5 | G1 | isac-scientist | Chờ duyệt (QA) | PASS 6/6 | `sim/repro.py`; `sim/plotting.py`; `docs/CONVENTIONS.md`; `docs/handoffs/T1.5.md` | EXP-T1.5-01 | c345d6a | 2026-12-24 | Ước lượng: 0,5 ngày; Phụ thuộc: T1.2; đủ artifact+handoff, chờ QA |
+| T1.6 | G1 | pm-scrum | Chờ duyệt (QA) | PASS 3/3 | `docs/BUDGET.md`; `tests/test_T1_6_budget.py`; `docs/handoffs/T1.6.md` | EXP-T1.6-01 | df57d59 | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: —; board+cáp đã có qua JTAG; giá chờ khảo; chờ QA |
+| T2.1 | G2 | paper-editor | Chờ duyệt (QA) | PASS 3/3 | `paper/literature/matrix.csv` (50 dòng, 16 cột); `paper/literature/references_verified.json`; `docs/handoffs/T2.1.md` | EXP-T2.1-01 | 2581cfa | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T1.4 (chờ QA); phân loại từ metadata+abstract; chờ QA |
+| T2.2 | G2 | paper-editor | Chờ duyệt (QA) | PASS 3/3 | `paper/literature/verified_titles.md`; 49 Crossref + 1 arXiv; `docs/handoffs/T2.2.md` | EXP-T2.2-01 | ee270cf | 2026-12-24 | Ước lượng: 15 ngày; Phụ thuộc: T2.1; mới xác minh metadata/tiêu đề, chưa đọc toàn văn; chờ QA |
+| T2.3 | G2 | paper-editor | Chờ duyệt (QA) | PASS 3/3 | `paper/literature/reading_notes.md` (50 bài từ abstract); `docs/handoffs/T2.3.md` | EXP-T2.3-01 | a6eab82 | 2026-12-24 | Ước lượng: 15 ngày; Phụ thuộc: T2.2; CHƯA đọc toàn văn 30–40 bài (chỉ metadata+abstract), có thể QA CONDITIONAL |
+| T2.4 | G2 | paper-editor | Chờ duyệt (QA) | PASS 3/3 | `paper/literature/related_work_draft.md` (2422 từ); `docs/handoffs/T2.4.md` | EXP-T2.4-01 | 267037b | 2026-12-24 | Ước lượng: 5 ngày; Phụ thuộc: T2.3 (bản nháp từ abstract); chờ QA |
+| T2.5 | G2 | paper-editor | Chờ duyệt (QA) | PASS 2/2 | `paper/literature/positioning.md`; `docs/handoffs/T2.5.md` | EXP-T2.5-01 | d7cc8f0 | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T2.3; CHƯA có thầy/đồng nghiệp duyệt positioning → G2 chưa đóng; chờ QA |
+| T2.6 | G2 | cto-architect | Chờ duyệt (QA) | PASS 2/2 | `docs/adr/ADR-002-rq-contributions.md`; `PLAN.md` mục 0.2–0.3; `docs/handoffs/T2.6.md` | EXP-T2.6-01 | e17700e | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T2.5; RQ/C đã chốt trong ADR-002; chờ QA |
 | T3.1 | G3 | isac-scientist | Chưa bắt đầu | - | Mục hình học 3D + hệ tọa độ | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T2.6 |
 | T3.2 | G3 | isac-scientist | Chưa bắt đầu | - | Công thức mô hình truyền thông | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T3.1 |
 | T3.3 | G3 | isac-scientist | Chưa bắt đầu | - | Công thức mô hình cảm biến | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T3.2 |
