@@ -1,0 +1,1617 @@
+{
+  "snapshot_date": "2026-12-24",
+  "retrieval": {
+    "bibliographic_metadata": "OpenAlex API (api.openalex.org/works), snapshot 2026-12-24",
+    "independent_verification": "Crossref REST API /works/{doi} for 49 DOI; arXiv API id_list=1905.05130 for 1 preprint",
+    "selection": "50 bài chọn từ các truy vấn RIS/ISAC/OFDM/FPGA/prototype; không dùng dữ liệu ngoài API"
+  },
+  "papers": [
+    {
+      "ref_id": "P01",
+      "title": "Smart Radio Environments Empowered by Reconfigurable Intelligent Surfaces: How It Works, State of Research, and The Road Ahead",
+      "authors": [
+        "Marco Di Renzo",
+        "Alessio Zappone",
+        "Merouane Abdelkader Debbah",
+        "Mohamed‐Slim Alouini",
+        "Chau Yuen",
+        "Julien de Rosny",
+        "Sergei Tretyakov"
+      ],
+      "year": 2020,
+      "venue": "IEEE Journal on Selected Areas in Communications",
+      "doi": "10.1109/jsac.2020.3007211",
+      "openalex_id": "https://openalex.org/W3017034203",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 4022,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/abs/2004.09352",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Reconfigurable intelligent surfaces (RISs) are an emerging transmission technology for application to wireless communications. RISs can be realized in different ways, which include (i) large arrays of inexpensive antennas that are usually spaced half of the wavelength apart; and (ii) metamaterial-based planar or conformal large surfaces whose scattering elements have sizes and inter-distances much smaller than the wavelength. Compared with other transmission technologies, e.g., phased arrays, multi-antenna transmitters, and relays, RISs require the largest number of scattering elements, but each of them needs to be backed by the fewest and least costly components. Also, no power amplifiers are usually needed. For these reasons, RISs constitute a promising software-defined architecture that can be realized at reduced cost, size, weight, and power (C-SWaP design), and are regarded as an enabling technology for realizing the emerging concept of smart radio environments (SREs). In this paper, we (i) introduce the emerging research field of RIS-empowered SREs; (ii) overview the most suitable applications of RISs in wireless networks; (iii) present an electromagnetic-based communication-theoretic framework for analyzing and optimizing metamaterial-based RISs; (iv) provide a comprehensive overview of the current state of research; and (v) discuss the most important research issues to tackle. Owing to the interdisciplinary essence of RIS-empowered SREs, finally, we put forth the need of reconciling and reuniting C. E. Shannon's mathematical theory of communication with G. Green's and J. C. Maxwell's mathematical theories of electromagnetism for appropriately modeling, analyzing, optimizing, and deploying future wireless networks empowered by RISs.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Smart Radio Environments Empowered by Reconfigurable Intelligent Surfaces: How It Works, State of Research, and The Road Ahead",
+        "crossref_year": 2020,
+        "crossref_container": "IEEE Journal on Selected Areas in Communications"
+      }
+    },
+    {
+      "ref_id": "P02",
+      "title": "Reconfigurable Intelligent Surfaces for Energy Efficiency in Wireless Communication",
+      "authors": [
+        "Chongwen Huang",
+        "Alessio Zappone",
+        "George C. Alexandropoulos",
+        "Merouane Abdelkader Debbah",
+        "Chau Yuen"
+      ],
+      "year": 2019,
+      "venue": "IEEE Transactions on Wireless Communications",
+      "doi": "10.1109/twc.2019.2922609",
+      "openalex_id": "https://openalex.org/W2941655922",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 4322,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/1810.06934",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "The adoption of a reconfigurable intelligent surface (RIS) for downlink multi-user communication from a multi-antenna base station is investigated in this paper. We develop energy-efficient designs for both the transmit power allocation and the phase shifts of the surface reflecting elements subject to individual link budget guarantees for the mobile users. This leads to non-convex design optimization problems for which to tackle we propose two computationally affordable approaches, capitalizing on alternating maximization, gradient descent search, and sequential fractional programming. Specifically, one algorithm employs gradient descent for obtaining the RIS phase coefficients, and fractional programming for optimal transmit power allocation. Instead, the second algorithm employs sequential fractional programming for the optimization of the RIS phase shifts. In addition, a realistic power consumption model for RIS-based systems is presented, and the performance of the proposed methods is analyzed in a realistic outdoor environment. In particular, our results show that the proposed RIS-based resource allocation methods are able to provide up to 300% higher energy efficiency in comparison with the use of regular multi-antenna amplify-and-forward relaying.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Reconfigurable Intelligent Surfaces for Energy Efficiency in Wireless Communication",
+        "crossref_year": 2019,
+        "crossref_container": "IEEE Transactions on Wireless Communications"
+      }
+    },
+    {
+      "ref_id": "P03",
+      "title": "Towards Smart and Reconfigurable Environment: Intelligent Reflecting Surface Aided Wireless Network",
+      "authors": [
+        "Qingqing Wu",
+        "Rui Zhang"
+      ],
+      "year": 2019,
+      "venue": "IEEE Communications Magazine",
+      "doi": "10.1109/mcom.001.1900107",
+      "openalex_id": "https://openalex.org/W2990747873",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 4887,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/1905.00152",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "IRS is a new and revolutionizing technology that is able to significantly improve the performance of wireless communication networks, by smartly reconfiguring the wireless propagation environment with the use of massive low-cost passive reflecting elements integrated on a planar surface. Specifically, different elements of an IRS can independently reflect the incident signal by controlling its amplitude and/or phase and thereby collaboratively achieve fine-grained 3D passive beamforming for directional signal enhancement or nulling. In this article, we first provide an overview of the IRS technology, including its main applications in wireless communication, competitive advantages over existing technologies, hardware architecture as well as the corresponding new signal model. We then address the key challenges in designing and implementing the new IRS-aided hybrid (with both active and passive components) wireless network, as compared to the traditional network comprising active components only. Finally, numerical results are provided to show the great performance enhancement with the use of IRS in typical wireless networks.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Towards Smart and Reconfigurable Environment: Intelligent Reflecting Surface Aided Wireless Network",
+        "crossref_year": 2020,
+        "crossref_container": "IEEE Communications Magazine"
+      }
+    },
+    {
+      "ref_id": "P04",
+      "title": "Wireless Communications Through Reconfigurable Intelligent Surfaces",
+      "authors": [
+        "Ertuğrul Başar",
+        "Marco Di Renzo",
+        "Julien de Rosny",
+        "Merouane Abdelkader Debbah",
+        "Mohamed‐Slim Alouini",
+        "Rui Zhang"
+      ],
+      "year": 2019,
+      "venue": "IEEE Access",
+      "doi": "10.1109/access.2019.2935192",
+      "openalex_id": "https://openalex.org/W2968810373",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 4018,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/8600701/08796365.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "The future of mobile communications looks exciting with the potential new use cases and challenging requirements of future 6th generation (6G) and beyond wireless networks. Since the beginning of the modern era of wireless communications, the propagation medium has been perceived as a randomly behaving entity between the transmitter and the receiver, which degrades the quality of the received signal due to the uncontrollable interactions of the transmitted radio waves with the surrounding objects. The recent advent of reconfigurable intelligent surfaces in wireless communications enables, on the other hand, network operators to control the scattering, reflection, and refraction characteristics of the radio waves, by overcoming the negative effects of natural wireless propagation. Recent results have revealed that reconfigurable intelligent surfaces can effectively control the wavefront, e.g., the phase, amplitude, frequency, and even polarization, of the impinging signals without the need of complex decoding, encoding, and radio frequency processing operations. Motivated by the potential of this emerging technology, the present article is aimed to provide the readers with a detailed overview and historical perspective on state-of-the-art solutions, and to elaborate on the fundamental differences with other technologies, the most important open research issues to tackle, and the reasons why the use of reconfigurable intelligent surfaces necessitates to rethink the communication-theoretic models currently employed in wireless networks. This article also explores theoretical performance limits of reconfigurable intelligent surface-assisted communication systems using mathematical techniques and elaborates on the potential use cases of intelligent surfaces in 6G and beyond wireless networks.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Wireless Communications Through Reconfigurable Intelligent Surfaces",
+        "crossref_year": 2019,
+        "crossref_container": "IEEE Access"
+      }
+    },
+    {
+      "ref_id": "P05",
+      "title": "Reconfigurable Intelligent Surface-Based Wireless Communications: Antenna Design, Prototyping, and Experimental Results",
+      "authors": [
+        "Linglong Dai",
+        "Bichai Wang",
+        "Min Wang",
+        "Xue Yang",
+        "Jingbo Tan",
+        "Shuangkaisheng Bi",
+        "Shenheng Xu",
+        "Fan Yang",
+        "Zhi Chen",
+        "Marco Di Renzo",
+        "Chan‐Byoung Chae",
+        "Lajos Hanzo"
+      ],
+      "year": 2020,
+      "venue": "IEEE Access",
+      "doi": "10.1109/access.2020.2977772",
+      "openalex_id": "https://openalex.org/W3010176898",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 1023,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://doi.org/10.1109/access.2020.2977772",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "One of the key enablers of future wireless communications is constituted by massive multiple-input multiple-output (MIMO) systems, which can improve the spectral efficiency by orders of magnitude. In existing massive MIMO systems, however, conventional phased arrays are used for beamforming. This method results in excessive power consumption and high hardware costs. Recently, reconfigurable intelligent surface (RIS) has been considered as one of the revolutionary technologies to enable energy-efficient and smart wireless communications, which is a two-dimensional structure with a large number of passive elements. In this paper, we develop a new type of high-gain yet low-cost RIS that bears 256 elements. The proposed RIS combines the functions of phase shift and radiation together on an electromagnetic surface, where positive intrinsic-negative (PIN) diodes are used to realize 2-bit phase shifting for beamforming. This radical design forms the basis for the world’s first wireless communication prototype using RIS having 256 two-bit elements. The prototype consists of modular hardware and flexible software that encompass the following: the hosts for parameter setting and data exchange, the universal software radio peripherals (USRPs) for baseband and radio frequency (RF) signal processing, as well as the RIS for signal transmission and reception. Our performance evaluation confirms the feasibility and efficiency of RISs in wireless communications. We show that, at 2.3 GHz, the proposed RIS can achieve a 21.7 dBi antenna gain. At the millimeter wave (mmWave) frequency, that is, 28.5 GHz, it attains a 19.1 dBi antenna gain. Furthermore, it has been shown that the RIS-based wireless communication prototype developed is capable of significantly reducing the power consumption.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Reconfigurable Intelligent Surface-Based Wireless Communications: Antenna Design, Prototyping, and Experimental Results",
+        "crossref_year": 2020,
+        "crossref_container": "IEEE Access"
+      }
+    },
+    {
+      "ref_id": "P06",
+      "title": "RIS-Aided Wireless Communications: Prototyping, Adaptive Beamforming, and Indoor/Outdoor Field Trials",
+      "authors": [
+        "Xilong Pei",
+        "Haifan Yin",
+        "Li Tan",
+        "Lin Cao",
+        "Zhanpeng Li",
+        "Kai Wang",
+        "Kun Zhang",
+        "Emil Björnson"
+      ],
+      "year": 2021,
+      "venue": "IEEE Transactions on Communications",
+      "doi": "10.1109/tcomm.2021.3116151",
+      "openalex_id": "https://openalex.org/W3203630573",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 717,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2103.00534",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "The prospects of using a Reconfigurable Intelligent Surface (RIS) to aid wireless communication systems have recently received much attention from academia and industry. Most papers make theoretical studies based on elementary models, while the prototyping of RIS-aided wireless communication and real-world field trials are scarce. In this paper, we describe a new RIS prototype consisting of 1100 controllable elements working at 5.8 GHz band. We propose an efficient algorithm for configuring the RIS over the air by exploiting the geometrical array properties and a practical receiver-RIS feedback link. In our indoor test, where the transmitter and receiver are separated by a 30 cm thick concrete wall, our RIS prototype provides a 26 dB power gain compared to the baseline case where the RIS is replaced by a copper plate. A 27 dB power gain was observed in the short-distance outdoor measurement. We also carried out long-distance measurements and successfully transmitted a 32 Mbps data stream over 500 m. A 1080p video was live-streamed and it only played smoothly when the RIS was utilized. The power consumption of the RIS is around 1 W. Our paper is vivid proof that the RIS is a very promising technology for future wireless communications.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "RIS-Aided Wireless Communications: Prototyping, Adaptive Beamforming, and Indoor/Outdoor Field Trials",
+        "crossref_year": 2021,
+        "crossref_container": "IEEE Transactions on Communications"
+      }
+    },
+    {
+      "ref_id": "P07",
+      "title": "Wireless Communications With Reconfigurable Intelligent Surface: Path Loss Modeling and Experimental Measurement",
+      "authors": [
+        "Wankai Tang",
+        "Mingzheng Chen",
+        "Xiangyu Chen",
+        "Jun Yan Dai",
+        "Yu Han",
+        "Marco Di Renzo",
+        "Yong Zeng",
+        "Shi Jin",
+        "Qiang Cheng",
+        "Tie Jun Cui"
+      ],
+      "year": 2020,
+      "venue": "IEEE Transactions on Wireless Communications",
+      "doi": "10.1109/twc.2020.3024887",
+      "openalex_id": "https://openalex.org/W2984937369",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 1886,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/1911.05326",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Reconfigurable intelligent surfaces (RISs) comprised of tunable unit cells have recently drawn significant attention due to their superior capability in manipulating electromagnetic waves. In particular, RIS-assisted wireless communications have the great potential to achieve significant performance improvement and coverage enhancement in a cost-effective and energy-efficient manner, by properly programming the reflection coefficients of the unit cells of RISs. In this article, free-space path loss models for RIS-assisted wireless communications are developed for different scenarios by studying the physics and electromagnetic nature of RISs. The proposed models, which are first validated through extensive simulation results, reveal the relationships between the free-space path loss of RIS-assisted wireless communications and the distances from the transmitter/receiver to the RIS, the size of the RIS, the near-field/far-field effects of the RIS, and the radiation patterns of antennas and unit cells. In addition, three fabricated RISs (metasurfaces) are utilized to further corroborate the theoretical findings through experimental measurements conducted in a microwave anechoic chamber. The measurement results match well with the modeling results, thus validating the proposed free-space path loss models for RISs, which may pave the way for further theoretical studies and practical applications in this field.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Wireless Communications With Reconfigurable Intelligent Surface: Path Loss Modeling and Experimental Measurement",
+        "crossref_year": 2021,
+        "crossref_container": "IEEE Transactions on Wireless Communications"
+      }
+    },
+    {
+      "ref_id": "P08",
+      "title": "RFocus: Practical Beamforming for Small Devices",
+      "authors": [
+        "Venkat Arun",
+        "Hari Balakrishnan"
+      ],
+      "year": 2019,
+      "venue": "arXiv",
+      "doi": "10.48550/arxiv.1905.05130",
+      "openalex_id": "https://openalex.org/W2944629172",
+      "openalex_type": "preprint",
+      "cited_by_count_openalex": 72,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/1905.05130",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "To reduce transmit power, increase throughput, and improve communication range, radio systems---such as IoT sensor networks, Wi-Fi and cellular networks---benefit from the ability to direct their signals, to ensure that more of the transmitted power reaches the receiver. Many modern systems beamform with antenna arrays for this purpose. However, a radio's ability to direct its signal is fundamentally limited by its size. Unfortunately practical challenges limit the size of modern radios, and consequently, their ability to beamform. In many settings, radios on devices must be small and inexpensive; today, these settings are unable to benefit from high-precision beamforming. To address this problem, we introduce RFocus, which moves beamforming functions from the radio endpoints to the environment. RFocus includes a two-dimensional surface with a rectangular array of simple elements, each of which functions as an RF switch. Each element either lets the signal through or reflects it. The surface does not emit any power of its own. The state of the elements is set by a software controller to maximize the signal strength at a receiver, with a novel optimization algorithm that uses signal strength measurements from the receiver. The RFocus surface can be manufactured as an inexpensive thin wallpaper, requiring no wiring. This solution requires only a method to communicate received signal strengths periodically to the RFocus controller. Our prototype implementation improves the median signal strength by 10.5x, and the median channel capacity by 2.1x.",
+      "verification": {
+        "source": "arXiv API",
+        "verified": true,
+        "method": "GET https://export.arxiv.org/api/query?id_list=1905.05130; exact title match"
+      }
+    },
+    {
+      "ref_id": "P09",
+      "title": "Reconfigurable Intelligent Surfaces: Principles and Opportunities",
+      "authors": [
+        "Yuanwei Liu",
+        "Xiao Liu",
+        "Xidong Mu",
+        "Tianwei Hou",
+        "Jiaqi Xu",
+        "Marco Di Renzo",
+        "Naofal Al‐Dhahir"
+      ],
+      "year": 2021,
+      "venue": "IEEE Communications Surveys & Tutorials",
+      "doi": "10.1109/comst.2021.3077737",
+      "openalex_id": "https://openalex.org/W3159402647",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 2353,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2007.03435",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Reconfigurable intelligent surfaces (RISs), also known as intelligent reflecting surfaces (IRSs), or large intelligent surfaces (LISs),1 have received significant attention for their potential to enhance the capacity and coverage of wireless networks by smartly reconfiguring the wireless propagation environment. Therefore, RISs are considered a promising technology for the sixth-generation (6G) of communication networks. In this context, we provide a comprehensive overview of the state-of-the-art on RISs, with focus on their operating principles, performance evaluation, beamforming design and resource management, applications of machine learning to RIS-enhanced wireless networks, as well as the integration of RISs with other emerging technologies. We describe the basic principles of RISs both from physics and communications perspectives, based on which we present performance evaluation of multiantenna assisted RIS systems. In addition, we systematically survey existing designs for RIS-enhanced wireless networks encompassing performance analysis, information theory, and performance optimization perspectives. Furthermore, we survey existing research contributions that apply machine learning for tackling challenges in dynamic scenarios, such as random fluctuations of wireless channels and user mobility in RIS-enhanced wireless networks. Last but not least, we identify major issues and research opportunities associated with the integration of RISs and other emerging technologies for applications to next-generation networks.1Without loss of generality, we use the name of RIS in the remainder of this paper.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Reconfigurable Intelligent Surfaces: Principles and Opportunities",
+        "crossref_year": 2021,
+        "crossref_container": "IEEE Communications Surveys &amp; Tutorials"
+      }
+    },
+    {
+      "ref_id": "P10",
+      "title": "Review Paper on Hardware of Reconfigurable Intelligent Surfaces",
+      "authors": [
+        "Biswarup Rana",
+        "Sung‐Sil Cho",
+        "Ic‐Pyo Hong"
+      ],
+      "year": 2023,
+      "venue": "IEEE Access",
+      "doi": "10.1109/access.2023.3261547",
+      "openalex_id": "https://openalex.org/W4360897659",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 194,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10080950.pdf",
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "Recently reconfigurable intelligent surface (RIS) has attracted great attention because it can create a smart wireless environment. Hence it can enhance the capacity and coverage of the wireless network significantly. A thorough review of RISs has been presented in this paper focusing on the hardware aspect of the RIS. Beyond-5G/6G communication will have a smart propagation environment, where RIS can be used for such communications. RIS consists of various small unit cells. The unit cells should have some tunning mechanism so that the incoming waves can be reflected or transmitted in the desired direction. It is possible to tune the impedance of the unit cells using PIN diodes, varactor didoes, microelectromechanical (MEMS), thermal, and other ways. In this paper, initially, the background of RIS has been discussed where RIS is going to play a significant role in beyond-5G/6G communications. We have also added the theoretical background of RIS and motivations to writing this paper. After that several published papers in the literature have been presented so that the readers can get an overall idea about the RIS and its hardware. Hence, this paper will be very useful for practitioner engineers and researchers. RISs have been presented in various tables and various parameters have been presented. We have discussed challenges and solutions for the hardware of the RIS design. We have also discussed potential research and research gap that can be explored in the future. Lastly, we have added a conclusion for this review paper.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Review Paper on Hardware of Reconfigurable Intelligent Surfaces",
+        "crossref_year": 2023,
+        "crossref_container": "IEEE Access"
+      }
+    },
+    {
+      "ref_id": "P11",
+      "title": "Reconfigurable Intelligent Surface: Power Consumption Modeling and Practical Measurement Validation",
+      "authors": [
+        "Jinghe Wang",
+        "Wankai Tang",
+        "Jing Cheng Liang",
+        "Lei Zhang",
+        "Jun Yan Dai",
+        "Xiao Li",
+        "Shi Jin",
+        "Qiang Cheng",
+        "Tie Jun Cui"
+      ],
+      "year": 2024,
+      "venue": "IEEE Transactions on Communications",
+      "doi": "10.1109/tcomm.2024.3382332",
+      "openalex_id": "https://openalex.org/W4393285760",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 182,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2211.00323",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "The reconfigurable intelligent surface (RIS) has received a lot of interest because of its capacity to reconfigure the wireless communication environment in a cost- and energy-efficient way. However, the realistic power consumption modeling and measurement validation of RIS has received far too little attention. Therefore, in this work, we model the power consumption of RIS and conduct measurement validations using various RISs to fill this vacancy. Firstly, we propose a practical power consumption model of RIS. The RIS hardware is divided into three basic parts: the FPGA control board, the drive circuits, and the RIS unit cells. The power consumption of the first two parts is modeled as Pstatic and that of the last part is modeled as Punits. Expressions of Pstatic and Punits vary amongst different types of RISs. Secondly, we conduct measurements on various RISs to validate the proposed model. Five different RISs including the PIN diode, varactor diode, and RF switch types are measured, and measurement results validate the generality and applicability of the proposed power consumption model of RIS. Finally, we summarize the measurement results and discuss the approaches to achieve the low-power-consumption design of RIS-assisted wireless communication systems.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Reconfigurable Intelligent Surface: Power Consumption Modeling and Practical Measurement Validation",
+        "crossref_year": 2024,
+        "crossref_container": "IEEE Transactions on Communications"
+      }
+    },
+    {
+      "ref_id": "P12",
+      "title": "A Reconfigurable Intelligent Surface at mmWave Based on a Binary Phase Tunable Metasurface",
+      "authors": [
+        "Jean-Baptiste Gros",
+        "Vladislav Popov",
+        "Mikhail A. Odit",
+        "Vladimir A. Lenets",
+        "Geoffroy Lerosey"
+      ],
+      "year": 2021,
+      "venue": "IEEE Open Journal of the Communications Society",
+      "doi": "10.1109/ojcoms.2021.3076271",
+      "openalex_id": "https://openalex.org/W3157341840",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 305,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://doi.org/10.1109/ojcoms.2021.3076271",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Originally introduced in the early 2010's, the idea of smart environments through reconfigurable intelligent surfaces (RIS) controlling the reflections of the electromagnetic waves has attracted much attention in recent years in preparation for the future 6G. Since reconfigurable intelligent surfaces are not based on increasing the number of sources, they could indeed pave the way to greener and potentially limitless wireless communications. In this paper, we design, model and demonstrate experimentally a millimeter wave reconfigurable intelligent surface based on an electronically tunable metasurface with binary phase modulation. We first study numerically the unit cell of the metasurface, based on a PIN diode, and obtain a good phase shift and return loss for both polarizations, over a wide frequency range around 28.5 GHz. We then fabricate and characterize the unit cell and verify its properties, before fabricating the whole 10 cm ×10 cm reconfigurable intelligent surface. We propose an analytical description of the use that can be done of the binary phase RIS, both in the near field (reflectarray configuration) and in the far field (access point extender). We finally verify experimentally that the designed RIS works as expected, performing laboratory experiments of millimeter wave beamforming both in the near field and far field configuration. Our experimental results demonstrate the high efficiency of our binary phase RIS to control millimeter waves in any kind of scenario and this at the sole cost of the energy dissipated by the PIN diodes used in our design.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "A Reconfigurable Intelligent Surface at mmWave Based on a Binary Phase Tunable Metasurface",
+        "crossref_year": 2021,
+        "crossref_container": "IEEE Open Journal of the Communications Society"
+      }
+    },
+    {
+      "ref_id": "P13",
+      "title": "Reconfigurable Intelligent Surface-Aided Wireless Communications: Adaptive Beamforming and Experimental Validations",
+      "authors": [
+        "Muhammad Miftahul Amri",
+        "Nguyen Minh Tran",
+        "Kae Won Choi"
+      ],
+      "year": 2021,
+      "venue": "IEEE Access",
+      "doi": "10.1109/access.2021.3124319",
+      "openalex_id": "https://openalex.org/W3209113411",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 95,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/09594786.pdf",
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "Recently, the fifth generation of cellular mobile communications (5G) network has been deployed and become pervasive. 5G offers a significant increase in terms of bandwidth and data rate compared to the previous generations. In addition, new technologies such as millimeter-wave (mmWave) technology and massive MIMO (mMIMO), have been proposed to meet the demand. However, some inevitable challenges still exist. In mmWave frequency, path loss and shadowing become more severe due to the radio electromagnetic (EM) wave characteristics. In this paper, we propose the utilization of reconfigurable intelligent surface (RIS) to aid wireless communications to overcome path loss and shadowing issues, by using a compressive sensing-based adaptive beamforming algorithm. To validate the theory, hypothesis, and simulation results, we have designed, fabricated, and conducted experiments with a 1-bit RIS testbed. The results show that the bit error rate (BER) and signal-to-noise ratio (SNR) of the received signal are significantly improved when the proposed RIS is employed. Further, we have also demonstrated a video streaming application aided by the proposed RIS as one of the potential RIS deployment scenarios. The video clip for the video streaming by using the RIS can be seen in [1].",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Reconfigurable Intelligent Surface-Aided Wireless Communications: Adaptive Beamforming and Experimental Validations",
+        "crossref_year": 2021,
+        "crossref_container": "IEEE Access"
+      }
+    },
+    {
+      "ref_id": "P14",
+      "title": "A reconfigurable intelligent surface with integrated sensing capability",
+      "authors": [
+        "Idban Alamzadeh",
+        "George C. Alexandropoulos",
+        "Nir Shlezinger",
+        "Mohammadreza F. Imani"
+      ],
+      "year": 2021,
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-021-99722-x",
+      "openalex_id": "https://openalex.org/W3205889206",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 183,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://www.nature.com/articles/s41598-021-99722-x.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Reconfigurable reflective surfaces can alter the propagation environment to improve wireless communication and power transfer. Paramount to this operation-which has attracted much attention recently-is the assumption that the reflective surface has prior knowledge of the propagation environment, for example, the direction/location of the transmitter and the intended receiver(s). To address this need, we propose a reconfigurable reflective metasurface with integrated sensing capabilities. By modifying the tunable meta-atoms constituting the metasurface, we couple small portions of the incident wave to an array of sensing waveguides. As an illustrative example, we demonstrate the ability to use the sampled incident wave to detect its angle of arrival. In addition, we propose and numerically demonstrate the possibility to reduce the required sensors, i.e., the number of radio frequency (RF) chains needed to acquire the sensed signals, by leveraging the inherent metasurface's tunable multiplexing capability. A reconfigurable reflective metasurface with integrated sensing capabilities can benefit wireless communications, wireless power transfer, RF sensing, and smart sensors.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "A reconfigurable intelligent surface with integrated sensing capability",
+        "crossref_year": 2021,
+        "crossref_container": "Scientific Reports"
+      }
+    },
+    {
+      "ref_id": "P15",
+      "title": "Reconfigurable Intelligent Surface Based RF Sensing: Design, Optimization, and Implementation",
+      "authors": [
+        "Jingzhi Hu",
+        "Hongliang Zhang",
+        "Boya Di",
+        "Lianlin Li",
+        "Kaigui Bian",
+        "Lingyang Song",
+        "Yonghui Li",
+        "Zhu Han",
+        "H. Vincent Poor"
+      ],
+      "year": 2020,
+      "venue": "IEEE Journal on Selected Areas in Communications",
+      "doi": "10.1109/jsac.2020.3007041",
+      "openalex_id": "https://openalex.org/W3038498700",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 250,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/1912.09198",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Using radio-frequency (RF) sensing techniques for human posture recognition has attracted growing interest due to its advantages of pervasiveness, contact-free observation, and privacy protection. Conventional RF sensing techniques are constrained by their radio environments, which limit the number of transmission channels to carry multi-dimensional information about human postures. Instead of passively adapting to the environment, in this paper, we design an RF sensing system for posture recognition based on reconfigurable intelligent surfaces (RISs). The proposed system can actively customize the environments to provide desirable propagation properties and diverse transmission channels. However, achieving high recognition accuracy requires the optimization of RIS configuration, which is a challenging problem. To tackle this challenge, we formulate the optimization problem, decompose it into two subproblems, and propose algorithms to solve them. Based on the developed algorithms, we implement the system and carry out practical experiments. Both simulation and experimental results verify the effectiveness of the designed algorithms and system. Compared to the random configuration and non-configurable environment cases, the designed system can greatly improve the recognition accuracy.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Reconfigurable Intelligent Surface Based RF Sensing: Design, Optimization, and Implementation",
+        "crossref_year": 2020,
+        "crossref_container": "IEEE Journal on Selected Areas in Communications"
+      }
+    },
+    {
+      "ref_id": "P16",
+      "title": "MIMO Transmission Through Reconfigurable Intelligent Surface: System Design, Analysis, and Implementation",
+      "authors": [
+        "Wankai Tang",
+        "Jun Yan Dai",
+        "Mingzheng Chen",
+        "Kai‐Kit Wong",
+        "Xiao Li",
+        "Xinsheng Zhao",
+        "Shi Jin",
+        "Qiang Cheng",
+        "Tie Jun Cui"
+      ],
+      "year": 2020,
+      "venue": "IEEE Journal on Selected Areas in Communications",
+      "doi": "10.1109/jsac.2020.3007055",
+      "openalex_id": "https://openalex.org/W2995330189",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 532,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/1912.09955",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Reconfigurable intelligent surface (RIS) is a new paradigm that has great potential to achieve cost-effective, energy-efficient information modulation for wireless transmission, by the ability to change the reflection coefficients of the unit cells of a programmable metasurface. Nevertheless, the electromagnetic responses of the RISs are usually only phase-adjustable, which considerably limits the achievable rate of RIS-based transmitters. In this paper, we propose an RIS architecture to achieve amplitude-and-phase-varying modulation, which facilitates the design of multiple-input multiple-output (MIMO) quadrature amplitude modulation (QAM) transmission. The hardware constraints of the RIS and their impacts on the system design are discussed and analyzed. Furthermore, the proposed approach is evaluated using our prototype which implements the RIS-based MIMO-QAM transmission over the air in real time.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "MIMO Transmission Through Reconfigurable Intelligent Surface: System Design, Analysis, and Implementation",
+        "crossref_year": 2020,
+        "crossref_container": "IEEE Journal on Selected Areas in Communications"
+      }
+    },
+    {
+      "ref_id": "P17",
+      "title": "Waveform Design and Signal Processing Aspects for Fusion of Wireless Communications and Radar Sensing",
+      "authors": [
+        "Christian Sturm",
+        "Werner Wiesbeck"
+      ],
+      "year": 2011,
+      "venue": "Proceedings of the IEEE",
+      "doi": "10.1109/jproc.2011.2131110",
+      "openalex_id": "https://openalex.org/W2125930644",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 1760,
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "Since traditional radar signals are “unintelligent,” regarding the amount of information they convey on the bandwidth they occupy, a joint radar and wireless communication system would constitute a unique platform for future intelligent transportation networks effecting the essential tasks of environmental sensing and the allocation of ad-hoc communication links, in terms of both spectrum efficiency and cost-effectiveness. In this paper, approaches to the design of intelligent waveforms, that are suitable for simultaneously performing both data transmission and radar sensing, are proposed. The approach is based on classical phase-coded waveforms utilized in wireless communications. In particular, requirements that allow for employing such signals for radar measurements with high dynamic range are investigated. Also, a variety of possible radar processing algorithms are discussed. Moreover, the applicability of multiple antenna techniques for direction-of-arrival estimation is considered. In addition to theoretical considerations, the paper presents system simulations and measurement results of complete “RadCom” systems, demonstrating the practical feasibility of integrated communications and radar applications.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Waveform Design and Signal Processing Aspects for Fusion of Wireless Communications and Radar Sensing",
+        "crossref_year": 2011,
+        "crossref_container": "Proceedings of the IEEE"
+      }
+    },
+    {
+      "ref_id": "P18",
+      "title": "Joint Radar and Communication Design: Applications, State-of-the-Art, and the Road Ahead",
+      "authors": [
+        "Fan Liu",
+        "Christos Masouros",
+        "Athina P. Petropulu",
+        "Hugh Griffiths",
+        "Lajos Hanzo"
+      ],
+      "year": 2020,
+      "venue": "IEEE Transactions on Communications",
+      "doi": "10.1109/tcomm.2020.2973976",
+      "openalex_id": "https://openalex.org/W3006143078",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 2422,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://eprints.soton.ac.uk/438417/1/Joint_Radar_and_Communication_Design_Applications_State_of_the_art_and_the_Road_Ahead.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Sharing of the frequency bands between radar and communication systems has attracted substantial attention, as it can avoid under-utilization of otherwise permanently allocated spectral resources, thus improving efficiency. Further, there is increasing demand for radar and communication systems that share the hardware platform as well as the frequency band, as this not only decongests the spectrum, but also benefits both sensing and signaling operations via the full cooperation between both functionalities. Nevertheless, the success of spectrum and hardware sharing between radar and communication systems critically depends on high-quality joint radar and communication designs. In the first part of this paper, we overview the research progress in the areas of radar-communication coexistence and dual-functional radar-communication (DFRC) systems, with particular emphasis on application scenarios and technical approaches. In the second part, we propose a novel transceiver architecture and frame structure for a DFRC base station (BS) operating in the millimeter wave (mmWave) band, using the hybrid analog-digital (HAD) beamforming technique. We assume that the BS is serving a multi-antenna user equipment (UE) over a mmWave channel, and at the same time it actively detects targets. The targets also play the role of scatterers for the communication signal. In that framework, we propose a novel scheme for joint target search and communication channel estimation, which relies on omni-directional pilot signals generated by the HAD structure. Given a fully-digital communication precoder and a desired radar transmit beampattern, we propose to design the analog and digital precoders under non-convex constant-modulus (CM) and power constraints, such that the BS can formulate narrow beams towards all the targets, while pre-equalizing the impact of the communication channel. Furthermore, we design a HAD receiver that can simultaneously process signals from the UE and echo waves from the targets. By tracking the angular variation of the targets, we show that it is possible to recover the target echoes and mitigate the resulting interference to the UE signals, even when the radar and communication signals share the same signal-to-noise ratio (SNR). The feasibility and efficiency of the proposed approaches in realizing DFRC are verified via numerical simulations. Finally, the paper concludes with an overview of the open problems in the research field of communication and radar spectrum sharing (CRSS).",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Joint Radar and Communication Design: Applications, State-of-the-Art, and the Road Ahead",
+        "crossref_year": 2020,
+        "crossref_container": "IEEE Transactions on Communications"
+      }
+    },
+    {
+      "ref_id": "P19",
+      "title": "Integrated Sensing and Communications: Toward Dual-Functional Wireless Networks for 6G and Beyond",
+      "authors": [
+        "Fan Liu",
+        "Yuanhao Cui",
+        "Christos Masouros",
+        "Jie Xu",
+        "Tony Xiao Han",
+        "Yonina C. Eldar",
+        "Stefano Buzzi"
+      ],
+      "year": 2022,
+      "venue": "IEEE Journal on Selected Areas in Communications",
+      "doi": "10.1109/jsac.2022.3156632",
+      "openalex_id": "https://openalex.org/W3194620979",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 5374,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "hybrid",
+        "oa_url": "https://ieeexplore.ieee.org/ielx7/49/9776000/09737357.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "As the standardization of 5G solidifies, researchers are speculating what 6G will be. The integration of sensing functionality is emerging as a key feature of the 6G Radio Access Network (RAN), allowing for the exploitation of dense cell infrastructures to construct a perceptive network. In this IEEE Journal on Selected Areas in Communications (JSAC) Special Issue overview, we provide a comprehensive review on the background, range of key applications and state-of-the-art approaches of Integrated Sensing and Communications (ISAC). We commence by discussing the interplay between sensing and communications (S&C) from a historical point of view, and then consider the multiple facets of ISAC and the resulting performance gains. By introducing both ongoing and potential use cases, we shed light on the industrial progress and standardization activities related to ISAC. We analyze a number of performance tradeoffs between S&C, spanning from information theoretical limits to physical layer performance tradeoffs, and the cross-layer design tradeoffs. Next, we discuss the signal processing aspects of ISAC, namely ISAC waveform design and receive signal processing. As a step further, we provide our vision on the deeper integration between S&C within the framework of perceptive networks, where the two functionalities are expected to mutually assist each other, i.e., via communication-assisted sensing and sensing-assisted communications. Finally, we identify the potential integration of ISAC with other emerging communication technologies, and their positive impacts on the future of wireless networks.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Integrated Sensing and Communications: Toward Dual-Functional Wireless Networks for 6G and Beyond",
+        "crossref_year": 2022,
+        "crossref_container": "IEEE Journal on Selected Areas in Communications"
+      }
+    },
+    {
+      "ref_id": "P20",
+      "title": "Cramér-Rao Bound Optimization for Joint Radar-Communication Beamforming",
+      "authors": [
+        "Fan Liu",
+        "Ya‐Feng Liu",
+        "Ang Li",
+        "Christos Masouros",
+        "Yonina C. Eldar"
+      ],
+      "year": 2021,
+      "venue": "IEEE Transactions on Signal Processing",
+      "doi": "10.1109/tsp.2021.3135692",
+      "openalex_id": "https://openalex.org/W4205204500",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 1029,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2101.12530",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "In this paper, we propose multi-input multi-output (MIMO) beamforming designs towards joint radar sensing and multi-user communications. We employ the Cramér-Rao bound (CRB) as a performance metric of target estimation, under both point and extended target scenarios. We then propose minimizing the CRB of radar sensing while guaranteeing a pre-defined level of signal-to-interference-plus-noise ratio (SINR) for each communication user. For the single-user scenario, we derive a closed form for the optimal solution for both cases of point and extended targets. For the multi-user scenario, we show that both problems can be relaxed into semidefinite programming by using the semidefinite relaxation approach, and prove that the global optimum can be generally obtained. Finally, we demonstrate numerically that the globally optimal solutions are reachable via the proposed methods, which provide significant gains in target estimation performance over state-of-the-art benchmarks.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Cramér-Rao Bound Optimization for Joint Radar-Communication Beamforming",
+        "crossref_year": 2022,
+        "crossref_container": "IEEE Transactions on Signal Processing"
+      }
+    },
+    {
+      "ref_id": "P21",
+      "title": "Full-Duplex OFDM Radar With LTE and 5G NR Waveforms: Challenges, Solutions, and Measurements",
+      "authors": [
+        "Carlos Baquero Barneto",
+        "Taneli Riihonen",
+        "Matias Turunen",
+        "Lauri Anttila",
+        "Marko Fleischer",
+        "Kari Stadius",
+        "Jussi Ryynänen",
+        "Mikko Valkama"
+      ],
+      "year": 2019,
+      "venue": "IEEE Transactions on Microwave Theory and Techniques",
+      "doi": "10.1109/tmtt.2019.2930510",
+      "openalex_id": "https://openalex.org/W2969098385",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 464,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/1908.03418",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "This article studies the processing principles, implementation challenges, and performance of orthogonal frequency-division multiplexing (OFDM)-based radars, with particular focus on the fourth-generation Long-Term Evolution (LTE) and fifth-generation (5G) New Radio (NR) mobile networks' base stations and their utilization for radar/sensing purposes. First, we address the problem stemming from the unused subcarriers within the LTE and NR transmit signal passbands and their impact on frequency-domain radar processing. In particular, we formulate and adopt a computationally efficient interpolation approach to mitigate the effects of such empty subcarriers in the radar processing. We evaluate the target detection and the corresponding range and velocity estimation performance through computer simulations and show that high-quality target detection as well as high-precision range and velocity estimation can be achieved. In particular, 5G NR waveforms, through their impressive channel bandwidths and configurable subcarrier spacing, are shown to provide very good radar/sensing performance. Then, a fundamental implementation challenge of transmitter-receiver (TX-RX) isolation in OFDM radars is addressed, with specific emphasis on shared-antenna cases, where the TX-RX isolation challenges are the largest. It is confirmed that from the OFDM radar processing perspective, limited TX-RX isolation is primarily a concern in the detection of static targets, while moving targets are inherently more robust to transmitter self-interference (SI). Properly tailored analog/RF and digital SI cancellation solutions for OFDM radars are also described and implemented and shown through RF measurements to be key technical ingredients for practical deployments, particularly from static and slowly moving targets' point of view.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Full-Duplex OFDM Radar With LTE and 5G NR Waveforms: Challenges, Solutions, and Measurements",
+        "crossref_year": 2019,
+        "crossref_container": "IEEE Transactions on Microwave Theory and Techniques"
+      }
+    },
+    {
+      "ref_id": "P22",
+      "title": "Intelligent Reflecting Surface-Assisted NLOS Sensing With OFDM Signals",
+      "authors": [
+        "Jilin Wang",
+        "Jun Fang",
+        "Hongbin Li",
+        "Lei Huang"
+      ],
+      "year": 2024,
+      "venue": "IEEE Transactions on Signal Processing",
+      "doi": "10.1109/tsp.2024.3498861",
+      "openalex_id": "https://openalex.org/W4404370880",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 14,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2407.02160",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "This work addresses the problem of intelligent reflecting surface (IRS) assisted target sensing in a non-line-of-sight (NLOS) scenario, where an IRS is employed to facilitate the radar/access point (AP) to sense the targets when the line-of-sight (LOS) path between the AP and the target is blocked by obstacles. To sense the targets, the AP transmits a train of uniformly-spaced orthogonal frequency division multiplexing (OFDM) pulses, and then perceives the targets based on the echoes from the AP-IRS-targets-IRS-AP channel. To resolve an inherent scaling ambiguity associated with IRS-assisted NLOS sensing, we propose a two-phase sensing scheme by exploiting the diversity in the illumination pattern of the IRS across two different phases. Specifically, the received echo signals from the two phases are formulated as third-order tensors. Then a canonical polyadic (CP) decomposition-based method is developed to estimate each target’s parameters including the direction of arrival (DOA), Doppler shift and time delay. Our analysis reveals that the proposed method achieves reliable NLOS sensing using a modest quantity of pulse/subcarrier resources. Simulation results are provided to show the effectiveness of the proposed method under the challenging scenario where the degrees-of-freedom provided by the AP-IRS channel are not enough for resolving the scaling ambiguity.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Intelligent Reflecting Surface-Assisted NLOS Sensing With OFDM Signals",
+        "crossref_year": 2024,
+        "crossref_container": "IEEE Transactions on Signal Processing"
+      }
+    },
+    {
+      "ref_id": "P23",
+      "title": "Intelligent Reflecting Surface Enabled Sensing: Cramér-Rao Bound Optimization",
+      "authors": [
+        "Xianxin Song",
+        "Jie Xu",
+        "Fan Liu",
+        "Tony Xiao Han",
+        "Yonina C. Eldar"
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Signal Processing",
+      "doi": "10.1109/tsp.2023.3280715",
+      "openalex_id": "https://openalex.org/W4378697233",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 235,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2207.05611",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "This paper investigates intelligent reflecting surface (IRS) enabled non-line-of-sight (NLoS) wireless sensing, in which an IRS is dedicatedly deployed to assist an access point (AP) to sense a target at its NLoS region. It is assumed that the AP is equipped with multiple antennas and the IRS is equipped with a uniform linear array. We consider two types of target models, namely the point and extended targets, for which the AP aims to estimate the target's direction-of-arrival (DoA) and the target response matrix with respect to the IRS, respectively, based on the echo signals from the AP-IRS-target-IRS-AP link. Under this setup, we jointly design the transmit beamforming at the AP and the reflective beamforming at the IRS to minimize the Cramér-Rao bound (CRB) on the estimation error. Towards this end, we first obtain the CRB expressions for the two target models in closed form. It is shown that in the point target scenario, the CRB for estimating the DoA depends on both the transmit and reflective beamformers; while in the extended target scenario, the CRB for estimating the target response matrix only depends on the transmit beamformers. Next, for the point target scenario, we optimize the joint beamforming design to minimize the CRB, via alternating optimization, semi-definite relaxation, and successive convex approximation. For the extended target scenario, we obtain the optimal transmit beamforming solution to minimize the CRB in closed form. Finally, numerical results show that for both cases, the proposed designs based on CRB minimization achieve improved sensing performance in terms of mean squared error, as compared to other traditional schemes.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Intelligent Reflecting Surface Enabled Sensing: Cramér-Rao Bound Optimization",
+        "crossref_year": 2023,
+        "crossref_container": "IEEE Transactions on Signal Processing"
+      }
+    },
+    {
+      "ref_id": "P24",
+      "title": "Target Sensing With Intelligent Reflecting Surface: Architecture and Performance",
+      "authors": [
+        "Xiaodan Shao",
+        "Changsheng You",
+        "Wenyan Ma",
+        "Xiaoming Chen",
+        "Rui Zhang"
+      ],
+      "year": 2022,
+      "venue": "IEEE Journal on Selected Areas in Communications",
+      "doi": "10.1109/jsac.2022.3155546",
+      "openalex_id": "https://openalex.org/W4214867678",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 390,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2201.09091",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Intelligent reflecting surface (IRS) has emerged as a promising technology to reconfigure the radio propagation environment by dynamically controlling wireless signal’s amplitude and/or phase via a large number of reflecting elements. In contrast to the vast literature on studying IRS’s performance gains in wireless communications, we study in this paper a new application of IRS for sensing/localizing targets in wireless networks. Specifically, we propose a new self-sensing IRS architecture where the IRS controller is capable of transmitting probing signals that are not only directly reflected by the target (referred to as the direct echo link), but also consecutively reflected by the IRS and then the target (referred to as the IRS-reflected echo link). Moreover, dedicated sensors are installed at the IRS for receiving both the direct and IRS-reflected echo signals from the target, such that the IRS can sense the direction of its nearby target by applying a customized multiple signal classification (MUSIC) algorithm. However, since the angle estimation mean square error (MSE) by the MUSIC algorithm is intractable, we propose to optimize the IRS passive reflection for maximizing the average echo signals’ total power at the IRS sensors and derive the resultant Cramer-Rao bound (CRB) of the angle estimation MSE. Last, numerical results are presented to show the effectiveness of the proposed new IRS sensing architecture and algorithm, as compared to other benchmark sensing systems/algorithms.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Target Sensing With Intelligent Reflecting Surface: Architecture and Performance",
+        "crossref_year": 2022,
+        "crossref_container": "IEEE Journal on Selected Areas in Communications"
+      }
+    },
+    {
+      "ref_id": "P25",
+      "title": "Reconfigurable Intelligent Surfaces for N-LOS Radar Surveillance",
+      "authors": [
+        "Augusto Aubry",
+        "Antonio De Maio",
+        "Massimo Rosamilia"
+      ],
+      "year": 2021,
+      "venue": "IEEE Transactions on Vehicular Technology",
+      "doi": "10.1109/tvt.2021.3102315",
+      "openalex_id": "https://openalex.org/W3140938382",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 156,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2104.00456",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "This paper deals with the use of Reconfigurable Intelligent Surfaces (RISs) for radar surveillance in Non-Line Of Sight (N-LOS) scenarios. First of all, the geometry of the scene and the new system concept is described with emphasis on the required operative modes and the role played by the RIS. Then, the specific radar equation (including the RIS effect) is developed to manage the coverage requirements in the challenging region where the LOS is not present. Both noise and clutter interference cases (pulse length-limited and beamwidth-limited surface clutter as well as volume clutter) are considered. Hence, a digression on the use of the radar timeline for the new operative mode is presented together with the data acquisition procedure and the resolution issues for the range, azimuth, and Doppler domains. Finally, the interplay among the system parameters and, in particular, those involving the RIS is discussed and analyzed via numerical simulations.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Reconfigurable Intelligent Surfaces for N-LOS Radar Surveillance",
+        "crossref_year": 2021,
+        "crossref_container": "IEEE Transactions on Vehicular Technology"
+      }
+    },
+    {
+      "ref_id": "P26",
+      "title": "Radar Target Detection Aided by Reconfigurable Intelligent Surfaces",
+      "authors": [
+        "Stefano Buzzi",
+        "Emanuele Grossi",
+        "Marco Lops",
+        "Luca Venturino"
+      ],
+      "year": 2021,
+      "venue": "IEEE Signal Processing Letters",
+      "doi": "10.1109/lsp.2021.3089085",
+      "openalex_id": "https://openalex.org/W3149173788",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 151,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2104.00768",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "In this work, we consider the target detection problem in a sensing architecture where the radar is aided by a reconfigurable intelligent surface (RIS), that can be modeled as an array of sub-wavelength small reflective elements capable of imposing a tunable phase shift to the impinging waves and, ultimately, of providing the radar with an additional echo of the target. A theoretical analysis is carried out for closely- and widely-spaced (with respect to the target) radar and RIS and for different beampattern configurations, and some examples are provided to show that large gains can be achieved by the considered detection architecture.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Radar Target Detection Aided by Reconfigurable Intelligent Surfaces",
+        "crossref_year": 2021,
+        "crossref_container": "IEEE Signal Processing Letters"
+      }
+    },
+    {
+      "ref_id": "P27",
+      "title": "Joint Communication and Radar Sensing with Reconfigurable Intelligent Surfaces",
+      "authors": [
+        "R. S. Prasobh Sankar",
+        "Battu Deepak",
+        "Sundeep Prabhakar Chepuri"
+      ],
+      "year": 2021,
+      "venue": "IEEE International Workshop on Signal Processing Advances in Wireless Communications (SPAWC)",
+      "doi": "10.1109/spawc51858.2021.9593143",
+      "openalex_id": "https://openalex.org/W3157754066",
+      "openalex_type": "conference-paper",
+      "cited_by_count_openalex": 76,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2105.01966",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "In this paper, we use a reconfigurable intelligent surface (RIS) to enhance the radar sensing and communication capabilities of a mmWave dual function radar communication system. To simultaneously localize the target and to serve the user, we propose to adaptively partition the RIS by reserving separate RIS elements for sensing and communication. We design a multi-stage hierarchical codebook to localize the target while ensuring a strong communication link to the user. We also present a method to choose the number of times to transmit the same beam in each stage to achieve a desired target localization probability of error. The proposed algorithm typically requires fewer transmissions than an exhaustive search scheme to achieve a desired target localization probability of error. Furthermore, the average spectral efficiency of the user with the proposed algorithm is found to be comparable to that of a RIS-assisted MIMO communication system without sensing capabilities and is much better than that of traditional MIMO systems without RIS.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Joint Communication and Radar Sensing with Reconfigurable Intelligent Surfaces",
+        "crossref_year": 2021,
+        "crossref_container": "2021 IEEE 22nd International Workshop on Signal Processing Advances in Wireless Communications (SPAWC)"
+      }
+    },
+    {
+      "ref_id": "P28",
+      "title": "Intelligent Reflecting Surface Aided Dual-Function Radar and Communication System",
+      "authors": [
+        "Zheng‐Ming Jiang",
+        "Mohamed Rihan",
+        "Peichang Zhang",
+        "Lei Huang",
+        "Qijun Deng",
+        "Jihong Zhang",
+        "Ehab Mahmoud Mohamed"
+      ],
+      "year": 2021,
+      "venue": "IEEE Systems Journal",
+      "doi": "10.1109/jsyst.2021.3057400",
+      "openalex_id": "https://openalex.org/W3133505491",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 291,
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "Dual-function radar andcommunication (DRC) system has been recently recognized as a promising approach to solve the spectrum scarcity problem. However, when the target exists within a crowded area where pathloss dominating, the performance of radar may be severely degraded. To tackle this issue, this article proposes for the first time the deployment of an intelligent reflecting surface (IRS) to help the DRC system to enhance the radar detection performance. The IRS can configure the environment around the radar by adaptively adjusting the phases of its reflecting units to strengthen the signal quality toward specific directions, mostly the target direction, and completely null-out transmissions in other directions, mostly the directions toward the communication system. Specifically, in this article, we investigate the joint optimization of the IRS passive phase-shift matrix (PSM) and precoding matrix of the radar-aided basestation for the DRC system. The optimization is carried-out through maximizing the signal-to-noise ratio (SNR) at the radar receiver under both sensing and communication constraints, which turns out to be a nonconvex problem. In order to circumvent this challenging problem, an alternation optimization approach is employed to decouple the optimization variables and split this intractable problem into two subproblems. However, it is still challenging to obtain the optimal PSM due to the high power of the objective function and the unit-modulus constraints. To solve this problem, a majorization–minimization algorithm is conceived to transform the nonconvex problem to an easy to solve quadratic constraint quadratic programming problem. Simulation resultsdemonstrate that the IRS can help improving the performance of the DRC system in terms of the received SNR, and the proposed algorithm shows fast convergence.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Intelligent Reflecting Surface Aided Dual-Function Radar and Communication System",
+        "crossref_year": 2022,
+        "crossref_container": "IEEE Systems Journal"
+      }
+    },
+    {
+      "ref_id": "P29",
+      "title": "A Reconfigurable Intelligent Surface Aided Dual-Function Radar and Communication System",
+      "authors": [
+        "Shucheng Yan",
+        "Shu Cai",
+        "Wenchao Xia",
+        "Jun Zhang",
+        "Shuqiang Xia"
+      ],
+      "year": 2022,
+      "venue": "IEEE International Symposium on Joint Communications & Sensing (JC&S)",
+      "doi": "10.1109/jcs54387.2022.9743509",
+      "openalex_id": "https://openalex.org/W4220857417",
+      "openalex_type": "conference-paper",
+      "cited_by_count_openalex": 59,
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "This paper proposes a joint design of transmit beam-forming and reconfigurable intelligent surface (RIS) reflecting for radar sensing and single-user communications. The radar receiving signal-to-noise ratio (SNR) is employed as a performance metric of target estimation which we aim to maximize while guaranteeing a pre-defined SNR for the user communication. The obtained problem is non-convex, and we thus resort to alternating maximization as well as successive lower bound maximization methods to pursuit a stationary solution. Simulation results illustrate that with the aid of RIS, the proposed joint design indeed enhances radar detection performance. In particular, the radar receive SNR increases as the number of RIS elements increases.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "A Reconfigurable Intelligent Surface Aided Dual-Function Radar and Communication System",
+        "crossref_year": 2022,
+        "crossref_container": "2022 2nd IEEE International Symposium on Joint Communications &amp; Sensing (JC&amp;S)"
+      }
+    },
+    {
+      "ref_id": "P30",
+      "title": "Integrated Sensing and Communications With Reconfigurable Intelligent Surfaces: From signal modeling to processing",
+      "authors": [
+        "Sundeep Prabhakar Chepuri",
+        "Nir Shlezinger",
+        "Fan Liu",
+        "George C. Alexandropoulos",
+        "Stefano Buzzi",
+        "Yonina C. Eldar"
+      ],
+      "year": 2023,
+      "venue": "IEEE Signal Processing Magazine",
+      "doi": "10.1109/msp.2023.3279986",
+      "openalex_id": "https://openalex.org/W4386523619",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 262,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2211.01003",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Integrated sensing and communications (ISAC) are envisioned to be an integral part of future wireless networks, especially when operating at the millimeter-wave (mm-wave) and terahertz (THz) frequency bands. However, establishing wireless connections at these high frequencies is quite challenging, mainly due to the penetrating path loss that prevents reliable communication and sensing. Another emerging technology for next-generation wireless systems is reconfigurable intelligent surface (RIS), which refers to hardware-efficient planar structures capable of modifying harsh propagation environments. In this article, we provide a tutorial-style overview of the applications and benefits of RISs for sensing functionalities in general, and for ISAC systems in particular. We highlight the potential advantages when fusing these two emerging technologies, and identify for the first time that 1) joint sensing and communications (S&C) designs are most beneficial when the channels referring to these operations are coupled, and that 2) RISs offer the means for controlling this beneficial coupling. The usefulness of RIS-aided ISAC goes beyond the obvious individual gains of each of these technologies in both performance and power efficiency. We also discuss the main signal processing challenges and future research directions that arise from the fusion of these two emerging technologies.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Integrated Sensing and Communications With Reconfigurable Intelligent Surfaces: From signal modeling to processing",
+        "crossref_year": 2023,
+        "crossref_container": "IEEE Signal Processing Magazine"
+      }
+    },
+    {
+      "ref_id": "P31",
+      "title": "Beamforming in Integrated Sensing and Communication Systems With Reconfigurable Intelligent Surfaces",
+      "authors": [
+        "R. S. Prasobh Sankar",
+        "Sundeep Prabhakar Chepuri",
+        "Yonina C. Eldar"
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Wireless Communications",
+      "doi": "10.1109/twc.2023.3313938",
+      "openalex_id": "https://openalex.org/W4386824700",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 165,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2206.07679",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "We consider transmit beamforming and reflection pattern design in reconfigurable intelligent surface (RIS)-assisted integrated sensing and communication (ISAC) systems to jointly precode communication symbols and radar waveforms. We treat two settings of multiple users and targets. In the first, we use a single RIS to enhance the communication performance of the ISAC system and design beams with good cross-correlation properties to match a desired beampattern while guaranteeing a desired signal-to-interference-plus-noise ratio (SINR) for each user. In the second setting, we use two dedicated RISs to aid the ISAC system, wherein the beams are designed to maximize the worst-case target illumination power while guaranteeing a desired SINR for each user. We propose solvers based on alternating optimization as the design problems in both cases are non-convex optimization problems. Through numerical simulations, we demonstrate the advantages of RIS-assisted ISAC systems. In particular, we show that the proposed single-RIS assisted ISAC system improves the minimum user SINR while suffering from a moderate loss in radar target illumination power. On the other hand, the dual-RIS assisted ISAC system improves both minimum user SINR as well as worst-case target illumination power at the targets, especially when the users and targets are not directly visible to the ISAC transmitter.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Beamforming in Integrated Sensing and Communication Systems With Reconfigurable Intelligent Surfaces",
+        "crossref_year": 2024,
+        "crossref_container": "IEEE Transactions on Wireless Communications"
+      }
+    },
+    {
+      "ref_id": "P32",
+      "title": "Joint Active and Passive Beamforming Design for Reconfigurable Intelligent Surface Enabled Integrated Sensing and Communication",
+      "authors": [
+        "Zhe Xing",
+        "Rui Wang",
+        "Xiaojun Yuan"
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Communications",
+      "doi": "10.1109/tcomm.2023.3244246",
+      "openalex_id": "https://openalex.org/W4321021057",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 147,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2206.00525",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "To exploit the potential of the reconfigurable intelligent surface (RIS) in supporting integrated sensing and communication (ISAC), this paper proposes a novel joint active and passive beamforming design for RIS-enabled ISAC system in consideration of the target size. First, the detection probability for target sensing is derived in closed-form based on the illumination power on an approximated scattering surface area of the target, and a new concept of ultimate detection resolution (UDR) is defined for the first time to measure the target detection capability. Then, an optimization problem is formulated to maximize the signal-to-noise ratio (SNR) at the user-equipment (UE) under a minimum detection probability constraint. To solve this non-convex problem, a novel alternative optimization approach is developed. In this approach, the solutions of the communication and sensing beamformers are obtained by our proposed bisection-search based method. The optimal receive combining vector is derived from an equivalent Rayleigh-quotient problem. To optimize the RIS phase shifts, the Charnes-Cooper transformation is conducted to cope with the fractional objective, and a novel convexification process is proposed to convexify the detection probability constraint with matrix operations and a real-valued first-order Taylor expansion. After the convexification, a successive convex approximation (SCA) based algorithm is designed to yield a suboptimal phase-shift solution. Finally, the overall optimization algorithm is built, followed by detailed analyses on its computational complexity, convergence behavior and problem feasibility condition. Extensive simulations are carried out to testify the analytical properties of the proposed beamforming design, and to reveal two important trade-offs, namely, communication vs. sensing trade-off and UDR vs. sensing-duration trade-off. In comparison with several existing benchmarks, our proposed approach is validated to be superior when detecting targets with practical sizes.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Joint Active and Passive Beamforming Design for Reconfigurable Intelligent Surface Enabled Integrated Sensing and Communication",
+        "crossref_year": 2023,
+        "crossref_container": "IEEE Transactions on Communications"
+      }
+    },
+    {
+      "ref_id": "P33",
+      "title": "Joint Waveform and Discrete Phase Shift Design for RIS-Assisted Integrated Sensing and Communication System Under Cramer-Rao Bound Constraint",
+      "authors": [
+        "Xinyi Wang",
+        "Zesong Fei",
+        "Jingxuan Huang",
+        "Hanxiao Yu"
+      ],
+      "year": 2021,
+      "venue": "IEEE Transactions on Vehicular Technology",
+      "doi": "10.1109/tvt.2021.3122889",
+      "openalex_id": "https://openalex.org/W3209801506",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 294,
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "Integrated sensing and communication (ISAC) technique has been viewed as a promising component in future network. A major challenge for ISAC systems is that the constraint introduced by sensing functionality will constrain the degrees of freedom in waveform design and results in large multi-user interference (MUI), thus degrading the communication performance. In this paper, we study the employment of RIS in mitigating MUI in ISAC systems. For practical consideration, we investigate joint constant-modulus waveform and discrete RIS phase shift design, with the aim of minimizing MUI under the Cramer-Rao bound (CRB) constraint for direction of arrival (DOA) estimation. An alternating optimization algorithm is proposed to solve the formulated problem, and two schemes are proposed to deal with the discrete RIS phase shifts. Simulation results show that the proposed algorithm can dramatically improve the sum rate, and the performance under moderate phase shift quantization level is close to that under continuous phase shifts.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Joint Waveform and Discrete Phase Shift Design for RIS-Assisted Integrated Sensing and Communication System Under Cramer-Rao Bound Constraint",
+        "crossref_year": 2022,
+        "crossref_container": "IEEE Transactions on Vehicular Technology"
+      }
+    },
+    {
+      "ref_id": "P34",
+      "title": "Active RIS-Aided ISAC Systems: Beamforming Design and Performance Analysis",
+      "authors": [
+        "Zhiyuan Yu",
+        "Hong Ren",
+        "Cunhua Pan",
+        "Gui Zhou",
+        "Boshi Wang",
+        "Mianxiong Dong",
+        "Jiangzhou Wang"
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Communications",
+      "doi": "10.1109/tcomm.2023.3332856",
+      "openalex_id": "https://openalex.org/W4388692603",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 348,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2302.08934",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "This paper considers an active reconfigurable intelligent surface (RIS)-aided integrated sensing and communication (ISAC) system. We aim to maximize radar signal-to-interference-plus-noise-ratio (SINR) by jointly optimizing the beamforming matrix at a dual-function radar-communication (DFRC) base station (BS) and the reflecting coefficients at an active RIS subject to the quality of service (QoS) constraints of communication user equipments (UEs) and the transmit power constraints of active RIS and DFRC BS. To tackle the optimization problem, the majorization-minimization (MM) algorithm is applied to address the nonconvex radar SINR objective function, and the resulting quartic problem is solved by developing an semidefinite relaxation (SDR)-based approach. Moreover, we derive the scaling order of the radar SINR with a large number of reflecting elements. Next, the transmit power allocation problem and the deployment strategy of the active RIS are studied with a moderate number of reflecting elements. Finally, we validate the potential of the active RIS in ISAC systems compared to passive RIS. Additionally, we deliberate on several open problems that remain for future research.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Active RIS-Aided ISAC Systems: Beamforming Design and Performance Analysis",
+        "crossref_year": 2024,
+        "crossref_container": "IEEE Transactions on Communications"
+      }
+    },
+    {
+      "ref_id": "P35",
+      "title": "Joint Waveform and Beamforming Design for RIS-Aided ISAC Systems",
+      "authors": [
+        "Kai Zhong",
+        "Jinfeng Hu",
+        "Cunhua Pan",
+        "Minglong Deng",
+        "Jun Fang"
+      ],
+      "year": 2023,
+      "venue": "IEEE Signal Processing Letters",
+      "doi": "10.1109/lsp.2023.3242554",
+      "openalex_id": "https://openalex.org/W4320018439",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 218,
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "In this paper, we consider the problem of joint waveform and passive beamforming design for MIMO integrated sensing and communication (ISAC) systems, where a reconfigurable intelligent surface (RIS) is deployed to assist the downlink communication. The objective is to maximize the signal-to-interference-and-noise-ratio (SINR) for radar and meanwhile minimizing the multi-user interference for communication. To address this problem, a block coordinate descent (BCD) method is proposed. Specifically, given the fixed waveform, an Element-wise Closed-Form (ECF) technique is derived for the reflection coefficients optimization, where the high-dimensional problem is divided into multiple one-dimensional problems with closed-form solution. Then, given fixed reflection coefficients, a dinkelbatchs-ECF algorithm is developed to optimize the waveform. Simulation results show that the proposed method achieves joint sensing and communication improvement and presents a clear performance advantage over existing methods.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Joint Waveform and Beamforming Design for RIS-Aided ISAC Systems",
+        "crossref_year": 2023,
+        "crossref_container": "IEEE Signal Processing Letters"
+      }
+    },
+    {
+      "ref_id": "P36",
+      "title": "Secure Intelligent Reflecting Surface-Aided Integrated Sensing and Communication",
+      "authors": [
+        "Meng Hua",
+        "Qingqing Wu",
+        "Wen Chen",
+        "Octavia A. Dobre",
+        "Arnold Lee Swindlehurst"
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Wireless Communications",
+      "doi": "10.1109/twc.2023.3280179",
+      "openalex_id": "https://openalex.org/W4379116905",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 362,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2207.09095",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "In this paper, an intelligent reflecting surface (IRS) is leveraged to enhance the physical layer security of an integrated sensing and communication (ISAC) system in which the IRS is deployed to not only assist the downlink communication for multiple users, but also create a virtual line-of-sight (LoS) link for target sensing. In particular, we consider a challenging scenario where the target may be a suspicious eavesdropper that potentially intercepts the communication-user information transmitted by the base station (BS). To ensure the sensing quality while preventing the eavesdropping, dedicated sensing signals are transmitted by the BS. We investigate the joint design of the phase shifts at the IRS and the communication as well as radar beamformers at the BS to maximize the sensing beampattern gain towards the target, subject to the maximum information leakage to the eavesdropping target and the minimum signal-to-interference-plus-noise ratio (SINR) required by users. Based on the availability of perfect channel state information (CSI) of all involved user links and the potential target location of interest at the BS, two scenarios are considered and two different optimization algorithms are proposed. For the ideal scenario where the CSI of the user links and the potential target location are perfectly known at the BS, a penalty-based algorithm is proposed to obtain a high-quality solution. In particular, the beamformers are obtained with a semi-closed-form solution using Lagrange duality and the IRS phase shifts are solved for in closed form by applying the majorization-minimization (MM) method. On the other hand, for the more practical scenario where the CSI is imperfect and the potential target location is uncertain in a region of interest, a robust algorithm based on the $\\cal S$ -procedure and sign-definiteness approaches is proposed. Simulation results demonstrate the effectiveness of the proposed scheme in achieving a trade-off between the communication quality and the sensing quality, and also show the tremendous potential of IRS for use in sensing and improving the security of ISAC systems.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Secure Intelligent Reflecting Surface-Aided Integrated Sensing and Communication",
+        "crossref_year": 2024,
+        "crossref_container": "IEEE Transactions on Wireless Communications"
+      }
+    },
+    {
+      "ref_id": "P37",
+      "title": "Cramér-Rao Bound Optimization for Active RIS-Empowered ISAC Systems",
+      "authors": [
+        "Qi Zhu",
+        "Ming Li",
+        "Rang Liu",
+        "Qian Liu"
+      ],
+      "year": 2024,
+      "venue": "IEEE Transactions on Wireless Communications",
+      "doi": "10.1109/twc.2024.3384501",
+      "openalex_id": "https://openalex.org/W4394698864",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 107,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2309.09207",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Integrated sensing and communication (ISAC), which simultaneously performs sensing and communication functions within a shared frequency band and hardware platform, has emerged as a promising technology for future wireless systems. Nevertheless, the weak echo signal received by the low-sensitivity ISAC receiver significantly constrains sensing performance in scenarios involving obstructed targets. Active reconfigurable intelligent surface (RIS) has become a prospective solution by situationally manipulating the wireless propagations and amplifying the signals. In this paper, we investigate active RIS-empowered ISAC systems to enhance radar echo signal quality as well as communication performance. In particular, we focus on the joint design of the base station (BS) transmit precoding and the active RIS reflection beamforming to optimize the parameter estimation performance in terms of Cramér-Rao bound (CRB) subject to the communication users’ signal-to-interference-plus-noise ratio (SINR) requirements. An efficient algorithm based on alternating optimization, semidefinite relaxation (SDR), and majorization-minimization (MM) is proposed to solve the formulated challenging non-convex problem. Finally, simulation results validate the effectiveness of the developed algorithm and the potential of employing active RIS in ISAC systems to enhance direct-of-arrival (DoA) estimation performance.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Cramér-Rao Bound Optimization for Active RIS-Empowered ISAC Systems",
+        "crossref_year": 2024,
+        "crossref_container": "IEEE Transactions on Wireless Communications"
+      }
+    },
+    {
+      "ref_id": "P38",
+      "title": "Intelligent Reflecting Surface Enabled Integrated Sensing, Communication and Computation",
+      "authors": [
+        "Sai Xu",
+        "Yanan Du",
+        "Jiliang Zhang",
+        "Jinlong Liu",
+        "Jiangzhou Wang",
+        "Jie Zhang"
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Wireless Communications",
+      "doi": "10.1109/twc.2023.3296519",
+      "openalex_id": "https://openalex.org/W4385194743",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 56,
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "This paper proposes to leverage intelligent reflecting surface (IRS) to realize radio-frequency-chain-free uplink-transmissions (RFCF-UT) for an integrated sensing, communication and computation system. In this communication paradigm, IRS works as an information carrier, whose elements are capable of adjusting their amplitudes and phases to collaboratively portray an electromagnetic image like a dynamic quick response (QR) code, rather than a familiar reflection device. Meanwhile, a dual-functional radar-communication base station (BS) is used as a scanner to collect and recognize the information on each IRS carrying the data of its associated user equipment, while detecting the radar target. Based on the established system model, partial and binary data offloading strategies are respectively considered. By defining a performance metric named weighted throughput capacity (WTC), two maximization problems of WTC are formulated. According to the coupling degree of optimization variables in the objective function and the constraints, each optimization problem is firstly decomposed into two subproblems. Then, the methods of linear programming, fractional programming, integer programming and alternative optimization are developed to solve the subproblems. The simulation results demonstrate the achievable WTC of the considered system, thereby validating RFCF-UT.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Intelligent Reflecting Surface Enabled Integrated Sensing, Communication and Computation",
+        "crossref_year": 2024,
+        "crossref_container": "IEEE Transactions on Wireless Communications"
+      }
+    },
+    {
+      "ref_id": "P39",
+      "title": "Integrated Sensing and Communication Assisted Mobile Edge Computing: An Energy-Efficient Design via Intelligent Reflecting Surface",
+      "authors": [
+        "Ning Huang",
+        "Tianshun Wang",
+        "Yuan Wu",
+        "Qingqing Wu",
+        "Tony Q. S. Quek"
+      ],
+      "year": 2022,
+      "venue": "IEEE Wireless Communications Letters",
+      "doi": "10.1109/lwc.2022.3193706",
+      "openalex_id": "https://openalex.org/W4288062261",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 111,
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "In this letter, we propose an integrated sensing and communication (ISAC) assisted energy-efficient mobile edge computing (MEC). To address the performance degradation due to interference between the radar sensing and MEC, we leverage advanced intelligent reflecting surface (IRS) to improve both the performance of the radar sensing and MEC. We adopt the radar estimation information rate as a performance measure of the radar sensing and further characterize the mutual influence between computation offloading transmission in MEC and radar sensing by accounting for the assistance of IRS. An optimization problem is formulated to minimize the total energy consumption of all devices meanwhile satisfying both the radar estimation information rate requirement as well as the latency constraint for computation offloading. We propose an efficient algorithm to optimize the computing and communication resources. The simulation results demonstrate the effectiveness of our proposed scheme of IRS assisted ISAC MEC for energy minimization.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Integrated Sensing and Communication Assisted Mobile Edge Computing: An Energy-Efficient Design via Intelligent Reflecting Surface",
+        "crossref_year": 2022,
+        "crossref_container": "IEEE Wireless Communications Letters"
+      }
+    },
+    {
+      "ref_id": "P40",
+      "title": "Localization With Reconfigurable Intelligent Surface: An Active Sensing Approach",
+      "authors": [
+        "Zhongze Zhang",
+        "Tao Jiang",
+        "Wei Yu"
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Wireless Communications",
+      "doi": "10.1109/twc.2023.3344021",
+      "openalex_id": "https://openalex.org/W4390204467",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 52,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2312.09002",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "This paper addresses an uplink localization problem in which a base station (BS) aims to locate a remote user with the help of reconfigurable intelligent surfaces (RISs). We propose a strategy in which the user transmits pilots sequentially and the BS adaptively adjusts the sensing vectors, including the BS beamforming vector and multiple RIS reflection coefficients based on the observations already made, to eventually produce an estimated user position. This is a challenging active sensing problem for which finding an optimal solution involves searching through a complicated functional space whose dimension increases with the number of measurements. We show that the long short-term memory (LSTM) network can be used to exploit the latent temporal correlation between measurements to automatically construct scalable state vectors. Subsequently, the state vector is mapped to the sensing vectors for the next time frame via a deep neural network (DNN). A final DNN is used to map the state vector to the estimated user position. Numerical result illustrates the advantage of the active sensing design as compared to non-active sensing methods. The proposed solution produces interpretable results and is generalizable in the number of sensing stages. Remarkably, we show that a network with one BS and multiple RISs can outperform a comparable setting with multiple BSs.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Localization With Reconfigurable Intelligent Surface: An Active Sensing Approach",
+        "crossref_year": 2024,
+        "crossref_container": "IEEE Transactions on Wireless Communications"
+      }
+    },
+    {
+      "ref_id": "P41",
+      "title": "Reconfigurable Intelligent Surfaces for Localization: Position and Orientation Error Bounds",
+      "authors": [
+        "Ahmed Elzanaty",
+        "Anna Guerra",
+        "Francesco Guidi",
+        "Mohamed‐Slim Alouini"
+      ],
+      "year": 2021,
+      "venue": "IEEE Transactions on Signal Processing",
+      "doi": "10.1109/tsp.2021.3101644",
+      "openalex_id": "https://openalex.org/W3083154814",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 419,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2009.02818",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Next-generation cellular networks could witness the creation of smart radio environments (SREs), where walls and objects will be coated with reconfigurable intelligent surfaces (RISs) to strengthen the communication and localization performance. In fact, RISs have been recently introduced not only to overcome communication blockages due to obstacles but also for high-precision localization of mobile users in GPS denied environments, e.g., indoors. Towards such a vision, this paper presents the localization performance limits for communication scenarios where a single next generation NodeB base station (gNB), equipped with multiple antennas, infers the position and the orientation of a user equipment (UE) in a reconfigurable intelligent surface (RIS)-assisted smart radio environment (SRE). We consider a signal model that is valid also for near-field propagation conditions, as the usually adopted far-field assumption does not always hold, especially for large RISs. For the considered scenario, we derive the Cramér-Rao lower bound (CRLB) for assessing the ultimate localization and orientation performance of synchronous and asynchronous signalling schemes. In addition, we propose a closed-form RIS phase profile that well suits joint communication and localization, and we perform extensive numerical results to assess the performance of our scheme for various localization scenarios and for various RIS phase design. Numerical results show that the proposed scheme can achieve remarkable performance even in asynchronous signalling, and that the proposed phase design, based on signal-to-noise ratio (SNR), approaches the numerical optimal phase design that minimizes the CRLB.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Reconfigurable Intelligent Surfaces for Localization: Position and Orientation Error Bounds",
+        "crossref_year": 2021,
+        "crossref_container": "IEEE Transactions on Signal Processing"
+      }
+    },
+    {
+      "ref_id": "P42",
+      "title": "The Emergence of Multi-Functional and Hybrid Reconfigurable Intelligent Surfaces for Integrated Sensing and Communications - A Survey",
+      "authors": [
+        "Anton Tishchenko",
+        "Mohsen Khalily",
+        "Arman Shojaeifard",
+        "Fraser A. Burton",
+        "Emil Björnson",
+        "Marco Di Renzo",
+        "Rahim Tafazolli"
+      ],
+      "year": 2025,
+      "venue": "IEEE Communications Surveys & Tutorials",
+      "doi": "10.1109/comst.2024.3519785",
+      "openalex_id": "https://openalex.org/W4406170502",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 128,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "hybrid",
+        "oa_url": "https://doi.org/10.1109/comst.2024.3519785",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Reconfigurable intelligent surfaces (RIS) are positioned as one of the key enabling technologies for 6G networks as they can provide ubiquitous coverage for areas with blocked line-of-sight (LOS) links. However, to be successfully integrated into functional networks such structures will require the addition of sensors and other radio network elements, thereby resulting in a multi-functional RIS (MF-RIS). These structures are expected to be deployed for integrated sensing and communications (ISAC) and radar and communication coexistence (RCC) in 6G, which will enhance the performance of radio communication and enable a smart wireless environment (SWE) that is programmable and self-reconfigurable. This survey provides an up-to-date summary of the state of the art. It considers applications for MF-RISs and the challenges associated with their deployment.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "The Emergence of Multi-Functional and Hybrid Reconfigurable Intelligent Surfaces for Integrated Sensing and Communications - A Survey",
+        "crossref_year": 2025,
+        "crossref_container": "IEEE Communications Surveys &amp; Tutorials"
+      }
+    },
+    {
+      "ref_id": "P43",
+      "title": "Intelligent Reflecting Surface Assisted mmWave Integrated Sensing and Communication Systems",
+      "authors": [
+        "Zhengyu Zhu",
+        "Zheng Li",
+        "Zheng Chu",
+        "Yingying Guan",
+        "Qingqing Wu",
+        "Pei Xiao",
+        "Marco Di Renzo",
+        "Inkyu Lee"
+      ],
+      "year": 2024,
+      "venue": "IEEE Internet of Things Journal",
+      "doi": "10.1109/jiot.2024.3421319",
+      "openalex_id": "https://openalex.org/W4400188377",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 54,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://hal.science/hal-04644510v1/document",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "This article proposes an intelligent reflecting surface (IRS) assisted integrated sensing and communication (ISAC) system operating in the millimeter-wave band. Specifically, the ISAC system consists of a radar subsystem and a communication subsystem to detect multiple targets and communicate with the users simultaneously. The IRS is used to configure the radio propagation environment by changing the phase of the radio signal to enhance the communication transmission rate. In the proposed scheme, we first derive a closed-form solution for the radar signal covariance matrix to generate a radar beampattern in the angle of interest. Then, we jointly optimize the beamforming vector of the communication subsystem and the IRS phase shifts to enhance the communication transmission rate. To decouple the multiple variables to be optimized, the alternating optimization and quadratic transformation methods are applied to determine the communication beamforming vector and the IRS phase shifts. Specifically, we utilize the majorization minimization and the complex circle manifold methods to compute the IRS phase shifts. Simulation results verify the effectiveness of the proposed algorithm and demonstrate that an IRS can improve the performance of ISAC systems.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Intelligent Reflecting Surface Assisted mmWave Integrated Sensing and Communication Systems",
+        "crossref_year": 2024,
+        "crossref_container": "IEEE Internet of Things Journal"
+      }
+    },
+    {
+      "ref_id": "P44",
+      "title": "Secure Beamforming for RIS-Aided ISAC System With CRB Minimization",
+      "authors": [
+        "Shuo Yang",
+        "Chenhao Qi",
+        "Wei Ci",
+        "Wu Luo"
+      ],
+      "year": 2025,
+      "venue": "IEEE Communications Letters",
+      "doi": "10.1109/lcomm.2025.3562748",
+      "openalex_id": "https://openalex.org/W4409640936",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 21,
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "Since the security is an important issue in integrated sensing and communications (ISAC), especially when the targets also act as potential eavesdroppers, we investigate the secure beamforming design for the reconfigurable intelligent surface (RIS)-aided ISAC system. Aiming at minimizing the worst-case Cramér–Rao bound of the two-dimensional direction-of-arrival estimation of the eavesdropper, we consider the joint design of transmit beamforming and RIS phase shifts subject to the constraints of signal-to-interference-plus-noise ratio (SINR) of each user and the worst-case eavesdropping SINR. To solve this joint optimization problem, we propose an algorithm based on penalty dual decomposition. Numerical results demonstrate the effectiveness of the proposed algorithm.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Secure Beamforming for RIS-Aided ISAC System With CRB Minimization",
+        "crossref_year": 2025,
+        "crossref_container": "IEEE Communications Letters"
+      }
+    },
+    {
+      "ref_id": "P45",
+      "title": "RIS-Assisted Communication Radar Coexistence: Joint Beamforming Design and Analysis",
+      "authors": [
+        "Yinghui He",
+        "Yunlong Cai",
+        "Hao Mao",
+        "Guanding Yu"
+      ],
+      "year": 2022,
+      "venue": "IEEE Journal on Selected Areas in Communications",
+      "doi": "10.1109/jsac.2022.3155507",
+      "openalex_id": "https://openalex.org/W4221161002",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 237,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2201.07399",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Integrated sensing and communication (ISAC) has been regarded as one of the most promising technologies for future wireless communications. However, the mutual interference in the communication radar coexistence system cannot be ignored. Inspired by the studies of reconfigurable intelligent surface (RIS), we propose a double-RIS-assisted coexistence system where two RISs are deployed for enhancing communication signals and suppressing mutual interference. We aim to jointly optimize the beamforming of RISs and radar to maximize communication performance while maintaining radar detection performance. The investigated problem is challenging, and thus we transform it into an equivalent but more tractable form by introducing auxiliary variables. Then, we propose a penalty dual decomposition (PDD)-based algorithm to solve the resultant problem. Moreover, we consider two special cases: the large radar transmit power scenario and the low radar transmit power scenario. For the former, we prove that the beamforming design is only determined by the communication channel and the corresponding optimal joint beamforming strategy can be obtained in closed-form. For the latter, we minimize the mutual interference via the block coordinate descent (BCD) method. By combining the solutions of these two cases, a low-complexity algorithm is also developed. Finally, simulation results show that both the PDD-based and low-complexity algorithms outperform benchmark algorithms.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "RIS-Assisted Communication Radar Coexistence: Joint Beamforming Design and Analysis",
+        "crossref_year": 2022,
+        "crossref_container": "IEEE Journal on Selected Areas in Communications"
+      }
+    },
+    {
+      "ref_id": "P46",
+      "title": "Intelligent Reflecting Surface Meets OFDM: Protocol Design and Rate Maximization",
+      "authors": [
+        "Yifei Yang",
+        "Beixiong Zheng",
+        "Shuowen Zhang",
+        "Rui Zhang"
+      ],
+      "year": 2020,
+      "venue": "IEEE Transactions on Communications",
+      "doi": "10.1109/tcomm.2020.2981458",
+      "openalex_id": "https://openalex.org/W3011747750",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 851,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/1906.09956",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Intelligent reflecting surface (IRS) is a promising new technology for achieving both spectrum and energy efficient wireless communication systems in the future. However, existing works on IRS mainly consider frequency-flat channels and assume perfect knowledge of channel state information (CSI) at the transmitter. Motivated by the above, in this paper we study an IRS-enhanced orthogonal frequency division multiplexing (OFDM) system under frequency-selective channels and propose a practical transmission protocol with channel estimation. First, to reduce the overhead in channel training as well as exploit the channel spatial correlation, we propose a novel IRS elements grouping method, where each group consists of a set of adjacent IRS elements that share a common reflection coefficient. Based on this method, we propose a practical transmission protocol where only the combined channel of each group needs to be estimated, thus substantially reducing the training overhead. Next, with any given grouping and estimated CSI, we formulate the problem to maximize the achievable rate by jointly optimizing the transmit power allocation and the IRS passive array reflection coefficients. Although the formulated problem is non-convex and thus difficult to solve, we propose an efficient algorithm to obtain a high-quality suboptimal solution for it, by alternately optimizing the power allocation and the passive array coefficients in an iterative manner, along with a customized method for the initialization. Simulation results show that the proposed design significantly improves the OFDM link rate performance as compared to the case without using IRS. Moreover, it is shown that there exists an optimal size for IRS elements grouping which achieves the maximum achievable rate due to the practical trade-off between the training overhead and IRS passive beamforming flexibility.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Intelligent Reflecting Surface Meets OFDM: Protocol Design and Rate Maximization",
+        "crossref_year": 2020,
+        "crossref_container": "IEEE Transactions on Communications"
+      }
+    },
+    {
+      "ref_id": "P47",
+      "title": "OpenISAC: An Open-Source Real-Time Experimentation Platform for OFDM-ISAC",
+      "authors": [
+        "Zhiwen Zhou",
+        "Chaoyue Zhang",
+        "Xiaoli Xu",
+        "Yong Zeng"
+      ],
+      "year": 2026,
+      "venue": "IEEE Internet of Things Journal",
+      "doi": "10.1109/jiot.2026.3710751",
+      "openalex_id": "https://openalex.org/W7167636390",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 5,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2601.03535",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "Integrated sensing and communication (ISAC) is envisioned to be one of the key usage scenarios for the sixth-generation (6G) mobile communication networks. While significant progress has been achieved for the theoretical studies, the further advancement of ISAC is hampered by the lack of accessible, open-source, and real-time experimental platforms. To address this gap, we introduce OpenISAC, a versatile and high-performance open-source platform for real-time ISAC experimentation. OpenISAC utilizes orthogonal frequency division multiplexing (OFDM) waveform and implements crucial sensing functionalities, including both monostatic and bistatic delay-Doppler sensing. It is implemented as a fully open-source host-based real-time platform that combines high-speed C++ baseband processing with a Python interface for rapid prototyping, without relying on proprietary software or specialized FPGA development. The platform is built entirely on open-source software, leveraging the universal software radio peripheral (USRP) hardware driver (UHD) library, thus eliminating the need for any commercial licenses. It supports a wide range of software-defined radios, from the cost-effective USRP B200 series to the high-performance X400 series. The physical layer modulator and demodulator are implemented with C++ for high-speed processing, while the sensing data is streamed to a Python environment, providing a user-friendly interface for rapid prototyping and validation of sensing signal processing algorithms. It also includes practical features such as continuous-wave operation, flexible OFDM parameterization, and an optional over-the-air (OTA) synchronization capability for bistatic sensing without wired clock distribution. With flexible parameter selection and real-time communication and sensing operation, OpenISAC serves as a powerful and accessible tool for the academic and research communities to explore and innovate within the field of OFDM-ISAC.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "OpenISAC: An Open-Source Real-Time Experimentation Platform for OFDM-ISAC",
+        "crossref_year": 2026,
+        "crossref_container": "IEEE Internet of Things Journal"
+      }
+    },
+    {
+      "ref_id": "P48",
+      "title": "Implementation of OFDM-Based Downlink and Monostatic ISAC Testbed",
+      "authors": [
+        "Kyung-In Lee",
+        "Kae-Won Choi"
+      ],
+      "year": 2023,
+      "venue": "한국통신학회논문지",
+      "doi": "10.7840/kics.2023.48.12.1706",
+      "openalex_id": "https://openalex.org/W4390541542",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 0,
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "Integrated sensing and communication (ISAC) refers to the integration of communication and radar sensing, which have been considered independent areas. One of efficient way to realize ISAC is to add sensing functionality to existing communication systems. Therefore, this paper describes the implementation of an ISAC testbed with radar-imaging functionality added to an OFDM-based communication system. A downlink communication and monostatic sensing situation is assumed, where the user equipment receives data transmitted by the base station, and the base station detects the surrounding environment by receiving the reflected downlink signals. The testbed consists of an RF front-end part, which includes an mmWave up/down converter and RF switch for TDM MIMO radar implementation, an IF/baseband signal processing part that performs wideband OFDM communication/radar signal processing, and a digital control part that controls the phase-locked loop, mixer, and switch. In the IF/baseband signal processing part, basic CP-OFDM signal processing, channel estimation, and synchronization are performed, and two-dimensional radar imaging based on the back-projection algorithm is also performed. It is implemented on an FPGA for high-speed processing and is designed using the NI LabVIEW program. Using this testbed, the communication and radar-imaging performance were confirmed through experiments in the 28 GHz band.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "Implementation of OFDM-Based Downlink and Monostatic ISAC Testbed",
+        "crossref_year": 2023,
+        "crossref_container": "The Journal of Korean Institute of Communications and Information Sciences"
+      }
+    },
+    {
+      "ref_id": "P49",
+      "title": "FPGA Based OFDM MIMO Transmit Beamformer for Multi-Functional Software Defined Radars",
+      "authors": [
+        "Ahalya S Kumar",
+        "Nanditha Unnikrishnan",
+        "Ramkumar Raghu",
+        "R Rajesh"
+      ],
+      "year": 2024,
+      "venue": "IEEE Space, Aerospace and Defence Conference (SPACE)",
+      "doi": "10.1109/space63117.2024.10668277",
+      "openalex_id": "https://openalex.org/W4402510692",
+      "openalex_type": "conference-paper",
+      "cited_by_count_openalex": 4,
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "abstract_openalex": "Multifunctional MIMO Software Defined Radars are the state-of-the art in radar technology. Advancements in FPGAs, SoCs have enabled highly configurable and adaptable MIMO designs for improving the radar performance. We present an FPGA based OFDM-MIMO design for adaptive transmit-beamforming with capability for simultaneous scheduling of beams across OFDM sub-carriers for concurrent multi-mode MIMO operations of surveillance, SAR/ISAR imaging etc. The proposed design deviates from conventional multi-DDS design to single-DDS design for optimal FPGA resource-utilization. Our implementation in ZYNQ can be directly used in any SoC/RFSoC and is particularly useful in Airborne Radar Surveillance, automotive-radars and Integrated Sensing and Communication Systems.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "FPGA Based OFDM MIMO Transmit Beamformer for Multi-Functional Software Defined Radars",
+        "crossref_year": 2024,
+        "crossref_container": "2024 IEEE Space, Aerospace and Defence Conference (SPACE)"
+      }
+    },
+    {
+      "ref_id": "P50",
+      "title": "FPGA Implementation of an Efficient FFT Processor for FMCW Radar Signal Processing",
+      "authors": [
+        "Jinmoo Heo",
+        "Yongchul Jung",
+        "Seongjoo Lee",
+        "Yunho Jung"
+      ],
+      "year": 2021,
+      "venue": "Sensors",
+      "doi": "10.3390/s21196443",
+      "openalex_id": "https://openalex.org/W3202967485",
+      "openalex_type": "article",
+      "cited_by_count_openalex": 68,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://www.mdpi.com/1424-8220/21/19/6443/pdf?version=1632809085",
+        "any_repository_has_fulltext": true
+      },
+      "abstract_openalex": "This paper presents the design and implementation results of an efficient fast Fourier transform (FFT) processor for frequency-modulated continuous wave (FMCW) radar signal processing. The proposed FFT processor is designed with a memory-based FFT architecture and supports variable lengths from 64 to 4096. Moreover, it is designed with a floating-point operator to prevent the performance degradation of fixed-point operators. FMCW radar signal processing requires windowing operations to increase the target detection rate by reducing clutter side lobes, magnitude calculation operations based on the FFT results to detect the target, and accumulation operations to improve the detection performance of the target. In addition, in some applications such as the measurement of vital signs, the phase of the FFT result has to be calculated. In general, only the FFT is implemented in the hardware, and the other FMCW radar signal processing is performed in the software. The proposed FFT processor implements not only the FFT, but also windowing, accumulation, and magnitude/phase calculations in the hardware. Therefore, compared with a processor implementing only the FFT, the proposed FFT processor uses 1.69 times the hardware resources but achieves an execution time 7.32 times shorter.",
+      "verification": {
+        "source": "Crossref",
+        "verified": true,
+        "title_similarity": 1.0,
+        "crossref_title": "FPGA Implementation of an Efficient FFT Processor for FMCW Radar Signal Processing",
+        "crossref_year": 2021,
+        "crossref_container": "Sensors"
+      }
+    }
+  ]
+}
