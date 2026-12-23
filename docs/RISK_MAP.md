@@ -4,8 +4,10 @@
 
 | ID | Rủi ro | Xác suất | Tác động | Giảm thiểu | Owner | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
-| R-001 | `PLAN.md` chưa được điền đầy đủ (hiện đang trống) | Cao | Cao | Chờ người dùng cung cấp PLAN; mọi task ở `Bị chặn` cho tới khi có yêu cầu | cto-architect | Mở |
-| R-002 | Chưa chốt simulator (Icarus vs Verilator) cho D3 | Cao | Trung bình | Thử nghiệm / ADR quyết định trước khi viết testbench | cto-architect | Mở |
+| R-001 | `PLAN.md` chưa được điền đầy đủ (từng trống) | Cao | Cao | **Đóng (2026-12-24):** `PLAN.md` đã có 120 việc mức A + tùy chọn; đã sắp xếp lại thứ tự và khôi phục Phụ lục D (commit `62de3c5`, `1f39e11`); `docs/BOARD.md` đã điền 120 việc (commit `8052a8d`) | cto-architect | Đóng |
+| R-002 | Chưa chốt simulator (Icarus vs Verilator) cho D3 | Cao | Trung bình | **Đóng (2026-12-24):** chốt Icarus Verilog 12.0 (`docs/adr/ADR-001`); `test_cmul_T1_3` 32 vector PASS; Verilator 5.020 chỉ tùy chọn | cto-architect | Đóng |
+| R-003 | Thiếu logic analyzer; UART thô chưa mở được do user chưa thuộc nhóm `dialout` (board Arty A7-100 đã nhận qua JTAG) | Trung bình | Cao | Board đã kiểm tra qua JTAG (`xc7a100t_0`, `PART=xc7a100t`, IDCODE `0x13631093`, log `reports/jtag_probe.log`); với UART cần thêm user vào `dialout`/udev trước T9.1; mượn/mua logic analyzer cho T9.11–T9.12; vẫn làm các task G1–G6 trước | pm-scrum | Mở |
+| R-004 | Thiếu `chapters/` (báo cáo LaTeX lý thuyết chương 1–8) dù `PLAN.md` nhắc tới | Trung bình | Trung bình | Yêu cầu người dùng cung cấp bản gốc; nếu không có, tái dựng mô hình lý thuyết từ T3.7 có đối chiếu nguồn, không tự bịa | paper-editor | Mở |
 
 ## Hướng dẫn
 

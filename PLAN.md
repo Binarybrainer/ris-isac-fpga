@@ -15,7 +15,7 @@ Trạng thái (2026-12-23): đã có báo cáo LaTeX lý thuyết RIS (chương 
 | --- | --- | --- | --- |
 | D1 | Chọn board (T6.1) | 4 | **Đã chốt: Digilent Arty A7-100 (XC7A100T)** (2026-12-23) |
 | D2 | Có làm RIS vật lý không (T8.1) | 4 | **Đã quyết: hoãn**, không làm trong phạm vi hiện tại. Xét lại sau G6 (xem G7) |
-| D3 | Chọn trình mô phỏng RTL (T1.3) | 2 | **Còn mở.** Đề xuất Icarus Verilog (hoặc Verilator). Chốt xong ghi phiên bản vào T1.3 |
+| D3 | Chọn trình mô phỏng RTL (T1.3) | 2 | **Đã chốt: Icarus Verilog 12.0** (2026-12-24; ADR-001). Verilator 5.020 chỉ giữ tùy chọn (lint/tăng tốc), không phải runner chính thức |
 | G1 | Hết giai đoạn 1 | 2 | Clone repo chạy được `pytest` |
 | G2 | Hết giai đoạn 2 | 8 | Bảng 40+ bài và trang positioning được xem |
 | G3 | Hết giai đoạn 3 | 12 | Tài liệu mô hình 4–6 trang đối chiếu được với T3.7 |
@@ -514,7 +514,7 @@ Bài báo thứ nhất (G4): sau tháng 7–8, hội nghị hoặc letter dựa 
 
 ## Phụ lục A: Danh sách test theo công cụ
 
-Ghi chú: testbench viết bằng cocotb. **[Giả định]** A.2 dùng Icarus Verilog; D3 còn mở, nếu chọn Verilator thì bảng giữ nguyên, chỉ đổi trình chạy. Mỗi test ghi rõ tiêu chí pass.
+Ghi chú: testbench viết bằng cocotb. A.2 dùng **Icarus Verilog 12.0** (đã chốt D3, ADR-001); nếu sau này đổi runner thì bảng giữ nguyên, chỉ đổi trình chạy. Mỗi test ghi rõ tiêu chí pass.
 
 ### A.1 Python (pytest và script)
 
@@ -593,12 +593,10 @@ Chỉ một trình mô phỏng chính thức trong CI (theo D3).
 
 ## Phụ lục B: Việc còn mở
 
-Trạng thái D1–D3 xem bảng cổng quyết định. Còn mở:
+Trạng thái D1–D3 xem bảng cổng quyết định. Đã chốt: D3 = Icarus Verilog 12.0 (ADR-001); Vivado 2023.1 đã xác nhận hỗ trợ XC7A100T (T1.3). Còn mở:
 
-1. D3 (trình mô phỏng RTL), hạn tuần 2.
-2. Xác nhận Vivado bản miễn phí hỗ trợ XC7A100T (T1.3).
-3. Các chỗ đánh dấu **[Giả định]** / **[Cần xác nhận]** trong tài liệu (tham số 0.5, tần số mục tiêu T6.15, ngưỡng 90% giai đoạn 4, lịch G8 ở mục 12).
-4. Ngưỡng cổng G9 và ngưỡng H1–H10 (đều **[Giả định]**), SDR tham chiếu cho T4.23, chân nhận PPS trên Arty (H1), thông lượng Ethernet của Arty (T9.10).
+1. Các chỗ đánh dấu **[Giả định]** / **[Cần xác nhận]** trong tài liệu (tham số 0.5, tần số mục tiêu T6.15, ngưỡng 90% giai đoạn 4, lịch G8 ở mục 12).
+2. Ngưỡng cổng G9 và ngưỡng H1–H10 (đều **[Giả định]**), SDR tham chiếu cho T4.23, chân nhận PPS trên Arty (H1), thông lượng Ethernet của Arty (T9.10).
 
 ## Phụ lục D: Danh sách 30 hình cần có
 
