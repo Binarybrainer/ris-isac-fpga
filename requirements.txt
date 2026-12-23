@@ -1,0 +1,11 @@
+# Python 3.12.3 (xem README.md); cài bằng: .venv/bin/pip install -r requirements.txt
+# Mức A không dùng học máy nên không cài torch (PLAN T1.2 ghi "nếu dùng học máy").
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+cvxpy==1.10.0
+pytest==9.2.0
+cocotb==2.1.0
+fxpmath==0.4.10
+pandas==3.1.2
+h5py==3.16.0
