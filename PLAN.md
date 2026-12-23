@@ -1,3 +1,11 @@
+# Kế hoạch chi tiết: Testbed ISAC hỗ trợ RIS trên FPGA, kết hợp Digital Twin bằng Python
+
+Tài liệu chia công trình thành các giai đoạn, mỗi giai đoạn gồm việc cụ thể (mã T x.y), đầu ra và tiêu chí hoàn thành. Làm tuần tự; chỉ sang giai đoạn sau khi đạt tiêu chí giai đoạn trước.
+
+Lưu ý: tên bài báo, linh kiện, công cụ và số liệu tham khảo là gợi ý từ kiến thức chung, cần tự kiểm tra trước khi dùng. Chỗ đánh dấu **[Giả định]** là chưa được xác nhận, cần người dùng chốt.
+
+Trạng thái (2026-12-23): đã có báo cáo LaTeX lý thuyết RIS (chương 1–8, `chapters/`: mô hình SISO/MISO, tối ưu pha, lượng tử hóa pha). Chưa có mã mô phỏng, RTL. Board: **Digilent Arty A7-100 (XC7A100T)** (D1).
+
 * **Định nghĩa hoàn thành (DoD) chung:** có đầu ra trong repo (file, commit), có test hoặc tiêu chí kiểm tra đạt, có dòng trong nhật ký thí nghiệm (T1.4), và hình (nếu có) sinh bằng script.
 * Trạng thái mỗi việc: chưa bắt đầu / đang làm / xong / bị chặn. Ghi người phụ trách khi bắt đầu.
 
@@ -29,28 +37,6 @@ Tên làm việc: "Real-time RIS-assisted OFDM ISAC on FPGA: a hardware-aware al
 ### 0.2 Câu hỏi nghiên cứu (RQ)
 
 * RQ1: Với RIS pha rời rạc N phần tử, chiến lược chọn cấu hình nào đạt đánh đổi tốt nhất giữa tốc độ truyền thông (rate) và độ chính xác cảm biến (CRB hoặc RMSE của range, angle, Doppler)?
-# Kế hoạch chi tiết: Testbed ISAC hỗ trợ RIS trên FPGA, kết hợp Digital Twin bằng Python
-
-Tài liệu chia công trình thành các giai đoạn, mỗi giai đoạn gồm việc cụ thể (mã T x.y), đầu ra và tiêu chí hoàn thành. Làm tuần tự; chỉ sang giai đoạn sau khi đạt tiêu chí giai đoạn trước.
-
-Lưu ý: tên bài báo, linh kiện, công cụ và số liệu tham khảo là gợi ý từ kiến thức chung, cần tự kiểm tra trước khi dùng. Chỗ đánh dấu **[Giả định]** là chưa được xác nhận, cần người dùng chốt.
-
-Trạng thái (2026-12-23): đã có báo cáo LaTeX lý thuyết RIS (chương 1–8, `chapters/`: mô hình SISO/MISO, tối ưu pha, lượng tử hóa pha). Chưa có mã mô phỏng, RTL. Board: **Digilent Arty A7-100 (XC7A100T)** (D1).
-
-## Định hướng và giới hạn (nguồn chính; các mục khác chỉ tham chiếu về đây)
-
-* **Mức mục tiêu:** mức A (mục 0.4): mô phỏng Python, RTL, hiện thực và đo trên Arty A7-100, không có RF thực.
-* **RIS:** chỉ là mô hình (bảng pha và biên độ lượng tử hóa, tham số sai số giả định) nạp vào Python và FPGA. RIS vật lý là giai đoạn 8, tùy chọn (D2 đã hoãn, xét lại sau G6; cổng G7).
-* **Độ trễ (RQ3):** đo bằng bộ đếm chu kỳ, chỉ gồm xử lý số trên board, không gồm thời gian chuyển trạng thái của RIS thật.
-* **Đối chiếu (RQ4):** digital twin so với RTL (bit-exact) và với mô phỏng Python; không có đo RF.
-* **Thí nghiệm E1–E10:** mô phỏng và đo trên FPGA (giai đoạn 9). Thí nghiệm RF thực thuộc phần tùy chọn.
-* **Hai nhóm test:** (a) test chạy được **trước** khi có RIS và BS thật (Python, RTL, board, IQ giả lập): T4.20–T4.28 (mục 4.4) và T9.9–T9.15 (mục 9.4), nằm trên đường chính; (b) test chỉ chạy được **sau** khi có RIS và BS thật: H1–H10 (mục "Giai đoạn kiểm chứng phần cứng"), tùy chọn, chỉ làm khi qua cổng G9. Pass nhóm (a) không bảo đảm pass nhóm (b); nhóm (a) chỉ giảm rủi ro bằng cách đưa các hiện tượng phần cứng vào mô hình và chuẩn bị sẵn giao diện dữ liệu.
-* **Giới hạn phải nêu trong bài báo (L1–L4):** L1 không có đo RF; L2 RIS là mô hình; L3 không có ADC/DAC thực, "real-time" chỉ áp dụng cho xử lý số trên board; L4 độ trễ không gồm chuyển trạng thái RIS, công suất chỉ là ước lượng Vivado. Nêu thêm băng thông và số phần tử đã dùng.
-
-## Quy ước theo dõi
-
-* Mỗi việc ghi kèm **[Ước lượng: X ngày; Phụ thuộc: ...]**: số ngày làm việc của một người, là ước lượng ban đầu, xác nhận lại sau 2 tuần đầu.
-* Đệm: cộng 25% vào tổng mỗi giai đoạn.
 * RQ2: Bao nhiêu bit fixed-point là đủ cho chuỗi xử lý (ước lượng kênh, range-Doppler, chọn pha RIS) mà suy giảm hiệu năng dưới ngưỡng cho trước (ví dụ dưới 0,5 dB SNR hoặc dưới 5% RMSE)?
 * RQ3: Độ trễ xử lý vòng "đo, tính, cập nhật cấu hình RIS" trên FPGA (đo bằng bộ đếm chu kỳ, không gồm chuyển trạng thái RIS thật) là bao nhiêu, và nó giới hạn tốc độ di chuyển của mục tiêu hoặc người dùng đến mức nào (ước lượng từ mô hình)?
 * RQ4: Digital twin khớp với RTL và với mô phỏng Python đến mức nào (bit-exact cho khối số học, sai số dB cho chuỗi đầy đủ)? Mô hình RIS khớp với phần cứng thật đến đâu là giới hạn, không kiểm chứng trong phạm vi này.
@@ -84,6 +70,21 @@ Lưu ý: khoảng cách subcarrier phải nhất quán với băng thông và s�
 | Số ký hiệu OFDM mỗi khung | 64–128 | Đủ phân giải Doppler |
 | RIS (mô phỏng) | 8×8 = 64 phần tử, 1 bit (mở rộng 2 bit) | 64 bit điều khiển qua shift register. Đủ thấy hiệu ứng beamforming |
 | Anten (mô hình) | 1 Tx, 1–2 Rx (mức đầu), sau đó mở rộng | Giữ độ phức tạp thấp |
+
+## Định hướng và giới hạn (nguồn chính; các mục khác chỉ tham chiếu về đây)
+
+* **Mức mục tiêu:** mức A (mục 0.4): mô phỏng Python, RTL, hiện thực và đo trên Arty A7-100, không có RF thực.
+* **RIS:** chỉ là mô hình (bảng pha và biên độ lượng tử hóa, tham số sai số giả định) nạp vào Python và FPGA. RIS vật lý là giai đoạn 8, tùy chọn (D2 đã hoãn, xét lại sau G6; cổng G7).
+* **Độ trễ (RQ3):** đo bằng bộ đếm chu kỳ, chỉ gồm xử lý số trên board, không gồm thời gian chuyển trạng thái của RIS thật.
+* **Đối chiếu (RQ4):** digital twin so với RTL (bit-exact) và với mô phỏng Python; không có đo RF.
+* **Thí nghiệm E1–E10:** mô phỏng và đo trên FPGA (giai đoạn 9). Thí nghiệm RF thực thuộc phần tùy chọn.
+* **Hai nhóm test:** (a) test chạy được **trước** khi có RIS và BS thật (Python, RTL, board, IQ giả lập): T4.20–T4.28 (mục 4.4) và T9.9–T9.15 (mục 9.4), nằm trên đường chính; (b) test chỉ chạy được **sau** khi có RIS và BS thật: H1–H10 (mục "Giai đoạn kiểm chứng phần cứng"), tùy chọn, chỉ làm khi qua cổng G9. Pass nhóm (a) không bảo đảm pass nhóm (b); nhóm (a) chỉ giảm rủi ro bằng cách đưa các hiện tượng phần cứng vào mô hình và chuẩn bị sẵn giao diện dữ liệu.
+* **Giới hạn phải nêu trong bài báo (L1–L4):** L1 không có đo RF; L2 RIS là mô hình; L3 không có ADC/DAC thực, "real-time" chỉ áp dụng cho xử lý số trên board; L4 độ trễ không gồm chuyển trạng thái RIS, công suất chỉ là ước lượng Vivado. Nêu thêm băng thông và số phần tử đã dùng.
+
+## Quy ước theo dõi
+
+* Mỗi việc ghi kèm **[Ước lượng: X ngày; Phụ thuộc: ...]**: số ngày làm việc của một người, là ước lượng ban đầu, xác nhận lại sau 2 tuần đầu.
+* Đệm: cộng 25% vào tổng mỗi giai đoạn.
 
 ## Việc tiếp theo (2 tuần tới)
 
@@ -325,23 +326,7 @@ Không nằm trên đường găng; kế hoạch mức A hoàn thành mà không
     * Thiết kế mạch phân cực (bias) cho diode: điện trở hạn dòng, tụ chặn RF, cuộn chặn RF (RF choke).
     * Thiết kế mạch điều khiển: shift register (ví dụ dòng 74HC595, TPIC6B595) hoặc driver dòng, mức logic phù hợp với GPIO FPGA (có level shifter nếu cần).
     * Vẽ PCB nhiều lớp, chọn vật liệu nền (Rogers hoặc FR-4 ở tần số thấp), gửi gia công.
-* E4: Độ lợi thuật toán đề xuất so với baseline (ngẫu nhiên, codebook) ở nhiều vị trí người dùng, trong mô phỏng. **[Ước lượng: 3; Phụ thuộc: E3]**
-* E5: Cảm biến mô phỏng: đặt mục tiêu ở khoảng cách đã biết, đo range qua range-Doppler map; tính sai số so với tham số đặt. **[Ước lượng: 2; Phụ thuộc: E1]**
-* E6: Cảm biến mô phỏng có RIS: kiểm tra phát hiện mục tiêu bị che (NLoS) nhờ RIS; so P\_d giữa có RIS và không RIS. **[Ước lượng: 3; Phụ thuộc: E3, E5]**
-* E7: Mục tiêu chuyển động mô phỏng (vận tốc đã biết): đo Doppler và vận tốc, so với tham số đặt. **[Ước lượng: 2; Phụ thuộc: E5]**
-* E8: Độ trễ xử lý trên FPGA khi chạy chuỗi chọn pha: đo bằng bộ đếm chu kỳ, báo cáo trung bình và p99. Không bao gồm chuyển trạng thái RIS thật. **[Ước lượng: 2; Phụ thuộc: T9.1, T6.10]**
-* E9: Kiểm tra ổn định (soak test): chạy RTL và chuỗi trên board liên tục nhiều giờ, ghi tỉ lệ lỗi và trôi. **[Ước lượng: 3; Phụ thuộc: E4]**
-* E10: Lặp lại mỗi thí nghiệm ít nhất 20–30 lần (seed khác nhau), ghi trung bình, độ lệch chuẩn và khoảng tin cậy. **[Ước lượng: 5; Phụ thuộc: E4–E9]**
-
-### 9.3 Quản lý dữ liệu và đối chiếu
-
-* T9.5: Mỗi lần chạy lưu file (HDF5 hoặc `.npz`) kèm metadata: thời gian, cấu hình RIS mô phỏng, tham số mô hình, tần số xung nhịp, hash commit RTL và Python, phiên bản Vivado. Thêm test kiểm tra file có đủ trường. **[Ước lượng: 1; Phụ thuộc: liên tục]**
-* T9.6: Viết script `analyze_*.py` đọc dữ liệu và sinh hình tự động. **[Ước lượng: 2; Phụ thuộc: T9.5]**
-* T9.7: Đối chiếu digital twin (RQ4): so kết quả trên board với RTL mô phỏng và với Python (bit-exact cho khối số học, sai số dB cho chuỗi đầy đủ). Thêm test đơn vị cho bảng tham số RIS mô phỏng. **[Ước lượng: 3; Phụ thuộc: E10, T9.6]**
-* T9.8: Phân tích sai số: lập bảng ngân sách sai số (lượng tử hóa pha, lượng tử hóa số học, sai số tham số RIS giả định, sai số đồng hồ), gộp với bảng T4.27. **[Ước lượng: 2; Phụ thuộc: T9.7, T4.27]**
-
-* T9.16: Vẽ hình đo trên board và so với digital twin: CDF độ trễ (trung bình và p99), EVM theo SNR, đường cong BER. Dùng `analyze_*.py` (T9.6), cùng quy ước hình với T4.29. **[Ước lượng: 2; Phụ thuộc: T9.6, E8]**
-* Lắp ráp, kiểm tra thông mạch, kiểm tra từng ô bằng đo công suất phản xạ.
+    * Lắp ráp, kiểm tra thông mạch, kiểm tra từng ô bằng đo công suất phản xạ.
 * T8.3: Đo đặc tính RIS bằng máy phân tích mạng (VNA) hoặc SDR trong buồng hấp thụ: đo biên độ và pha phản xạ của mỗi trạng thái. Lưu thành bảng để nạp ngược vào mô hình (T3.4). **[Ước lượng: 5; Phụ thuộc: T8.2 hoặc RIS mượn]**
 * T8.4: Đo thời gian chuyển trạng thái (switching time) của RIS và công suất tiêu thụ. **[Ước lượng: 2; Phụ thuộc: T8.3]**
 * T8.5: Driver: FPGA nhận một mảng 64 bit → xuất ra RIS. Kiểm tra bằng logic analyzer. **[Ước lượng: 3; Phụ thuộc: T6.11, T8.3]**
@@ -366,9 +351,24 @@ Không có RF thực (xem mục Định hướng). Thí nghiệm gồm mô phỏ
 * E1: Loopback số trên FPGA: PC sinh OFDM, FPGA xử lý, so BER và EVM với Python. Mục tiêu EVM đạt ngưỡng của kiểu điều chế đã chọn. **[Ước lượng: 2; Phụ thuộc: T9.4]**
 * E2: Kênh mô phỏng không RIS tại các khoảng cách khác nhau; đối chiếu suy hao với mô hình đường truyền. **[Ước lượng: 2; Phụ thuộc: E1]**
 * E3: Quét codebook RIS mô phỏng (beam sweeping), vẽ bản đồ công suất theo cấu hình; so với dự đoán Python. **[Ước lượng: 3; Phụ thuộc: E2, T4.14]**
+* E4: Độ lợi thuật toán đề xuất so với baseline (ngẫu nhiên, codebook) ở nhiều vị trí người dùng, trong mô phỏng. **[Ước lượng: 3; Phụ thuộc: E3]**
+* E5: Cảm biến mô phỏng: đặt mục tiêu ở khoảng cách đã biết, đo range qua range-Doppler map; tính sai số so với tham số đặt. **[Ước lượng: 2; Phụ thuộc: E1]**
+* E6: Cảm biến mô phỏng có RIS: kiểm tra phát hiện mục tiêu bị che (NLoS) nhờ RIS; so P\_d giữa có RIS và không RIS. **[Ước lượng: 3; Phụ thuộc: E3, E5]**
+* E7: Mục tiêu chuyển động mô phỏng (vận tốc đã biết): đo Doppler và vận tốc, so với tham số đặt. **[Ước lượng: 2; Phụ thuộc: E5]**
+* E8: Độ trễ xử lý trên FPGA khi chạy chuỗi chọn pha: đo bằng bộ đếm chu kỳ, báo cáo trung bình và p99. Không bao gồm chuyển trạng thái RIS thật. **[Ước lượng: 2; Phụ thuộc: T9.1, T6.10]**
+* E9: Kiểm tra ổn định (soak test): chạy RTL và chuỗi trên board liên tục nhiều giờ, ghi tỉ lệ lỗi và trôi. **[Ước lượng: 3; Phụ thuộc: E4]**
+* E10: Lặp lại mỗi thí nghiệm ít nhất 20–30 lần (seed khác nhau), ghi trung bình, độ lệch chuẩn và khoảng tin cậy. **[Ước lượng: 5; Phụ thuộc: E4–E9]**
 * T9.17: Sinh các hình đo và hệ thống: (a) luồng dữ liệu PC–board và vòng HIL, chỉ ra nghẽn thông lượng; (b) range–Doppler map trên board, có và không RIS; (c) dạng sóng timing của shift register (logic analyzer) và kết quả tiêm lỗi; (d) phát lại IQ có lỗi (tỉ lệ khóa khung, EVM) và soak test theo thời gian; (e) ngân sách độ trễ đầu-cuối dạng thanh chồng; (f) hình riêng cho từng E1–E10 (ví dụ bản đồ công suất codebook ở E3, suy hao theo khoảng cách ở E2). **[Ước lượng: 4; Phụ thuộc: T9.14, T9.9, T9.11, T9.12, E3]**
 
 Tiêu chí hoàn thành: bộ hình kết quả cho E1–E10 có khoảng tin cậy, bảng đối chiếu digital twin với Python và RTL, và phần giới hạn L1–L4. Cổng G8.
+
+### 9.3 Quản lý dữ liệu và đối chiếu
+
+* T9.5: Mỗi lần chạy lưu file (HDF5 hoặc `.npz`) kèm metadata: thời gian, cấu hình RIS mô phỏng, tham số mô hình, tần số xung nhịp, hash commit RTL và Python, phiên bản Vivado. Thêm test kiểm tra file có đủ trường. **[Ước lượng: 1; Phụ thuộc: liên tục]**
+* T9.6: Viết script `analyze_*.py` đọc dữ liệu và sinh hình tự động. **[Ước lượng: 2; Phụ thuộc: T9.5]**
+* T9.7: Đối chiếu digital twin (RQ4): so kết quả trên board với RTL mô phỏng và với Python (bit-exact cho khối số học, sai số dB cho chuỗi đầy đủ). Thêm test đơn vị cho bảng tham số RIS mô phỏng. **[Ước lượng: 3; Phụ thuộc: E10, T9.6]**
+* T9.8: Phân tích sai số: lập bảng ngân sách sai số (lượng tử hóa pha, lượng tử hóa số học, sai số tham số RIS giả định, sai số đồng hồ), gộp với bảng T4.27. **[Ước lượng: 2; Phụ thuộc: T9.7, T4.27]**
+* T9.16: Vẽ hình đo trên board và so với digital twin: CDF độ trễ (trung bình và p99), EVM theo SNR, đường cong BER. Dùng `analyze_*.py` (T9.6), cùng quy ước hình với T4.29. **[Ước lượng: 2; Phụ thuộc: T9.6, E8]**
 
 ### 9.4 Test chuẩn bị cho phần cứng thật (nhóm a: chạy được trước khi có RIS và BS thật)
 
