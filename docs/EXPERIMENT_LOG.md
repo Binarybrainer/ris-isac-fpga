@@ -18,6 +18,9 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 | EXP-T1.3-01 | 2026-12-24 | T1.3 | Icarus Verilog 12.0 (stable); cocotb 2.1.0; Python 3.12.3; seed `20261224` | `d9ab839` | PASS 1/1 test, 32/32 vector; 0 failure/skip | `.venv/bin/python scripts/run_t1_3_cocotb.py`; `reports/junit_t1_3.xml` |
 | EXP-T1.3-02 | 2026-12-24 | T1.3 | Vivado 2023.1 (64-bit), part `xc7a100tcsg324-1`; RTL `rtl/cmul_smoke.v` | `d9ab839` | PASS tổng hợp/opt/place/route; exit 0; `VIVADO_T1_3_CHECK_OK`; 295 LUT, 0 FF, 0 DSP, 0 BRAM (dummy); timing NA do không có ràng buộc clock | `vivado -mode batch -nojournal -nolog -source hw/tcl/check_xc7a100t.tcl`; `reports/vivado_t1_3.log`, `reports/vivado_t1_3/{utilization,timing}.rpt` |
 | EXP-T1.3-03 | 2026-12-24 | T1.3 | Vivado `hw_server`; board USB FT2232H (Digilent); thao tác chỉ đọc | `d9ab839` | PASS nhận target `localhost:3121/xilinx_tcf/Digilent/210319AE1BC4A`; device `xc7a100t_0`; `PART=xc7a100t`; `IDCODE=0x13631093`; `JTAG_PROBE_DONE` | `vivado -mode batch -nojournal -nolog -source hw/tcl/probe_jtag.tcl`; `reports/jtag_probe.log` |
+| EXP-T1.4-01 | 2026-12-24 | T1.4 | Python 3.12.3; pytest 9.2.0; nhật ký Markdown | `136ba1a` | PASS 4/4 test validator; log hiện tại hợp lệ (`OK: docs/EXPERIMENT_LOG.md hợp lệ`); toàn bộ pytest 18 passed tại thời điểm commit | `.venv/bin/python scripts/validate_experiment_log.py docs/EXPERIMENT_LOG.md`; `.venv/bin/pytest tests/test_T1_4_experiment_log.py -q` |
+| EXP-T1.5-01 | 2026-12-24 | T1.5 | Python 3.12.3; numpy 2.5.5; matplotlib 3.11.2; seed gốc `20261224` | `c345d6a` | PASS 6/6 test: seed con ổn định, rng tái lập, PDF/PNG/JSON giống từng byte giữa hai lần lưu | `.venv/bin/pytest tests/test_T1_5_reproducibility.py -q`; `sim/repro.py`, `sim/plotting.py` |
+| EXP-T1.6-01 | 2026-12-24 | T1.6 | Bảng ngân sách mức A; board đã nhận qua JTAG (chỉ đọc) | `df57d59` | PASS 3/3 test nội dung bảng; không bịa giá, không mua RIS/SDR/RF | `.venv/bin/pytest tests/test_T1_6_budget.py -q`; `docs/BUDGET.md` |
 
 ## Chi tiết
 
@@ -63,3 +66,27 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 - **Kết quả:** mở target thành công, thấy device `xc7a100t_0`, `PART=xc7a100t`, `IDCODE=00010011011000110001000010010011` (`0x13631093`), `JTAG_PROBE_DONE`, exit 0.
 - **Ghi chú:** UART thô `/dev/ttyUSB1` chưa mở được bằng user hiện tại (`Permission denied`, user chưa thuộc nhóm `dialout`); chưa thấy logic analyzer trong `lsusb`.
 - **Bằng chứng:** `hw/tcl/probe_jtag.tcl`; `reports/jtag_probe.log`.
+
+### EXP-T1.4-01 — Kiểm tra định dạng nhật ký thí nghiệm
+
+- **Ngày:** 2026-12-24.
+- **Cấu hình:** Python 3.12.3, pytest 9.2.0; script `scripts/validate_experiment_log.py`.
+- **Commit:** `136ba1a` (`feat(T1.4): chuẩn hóa nhật ký thí nghiệm và script kiểm tra định dạng`).
+- **Kết quả:** `validate_experiment_log.py docs/EXPERIMENT_LOG.md` in `OK: docs/EXPERIMENT_LOG.md hợp lệ`, exit 0; `tests/test_T1_4_experiment_log.py` 4 passed (bắt lỗi ngày, commit, ID trùng, thiếu cột). Lần chạy đầu phát hiện validator quá chặt với ô commit có backtick/ghi chú; đã sửa cho phép hash ở đầu ô và giữ kiểm tra hash hợp lệ.
+- **Bằng chứng:** `scripts/validate_experiment_log.py`, `tests/test_T1_4_experiment_log.py`, `docs/CONVENTIONS.md`.
+
+### EXP-T1.5-01 — Quy ước seed cố định và hình tái lập
+
+- **Ngày:** 2026-12-24.
+- **Cấu hình:** Python 3.12.3, numpy 2.5.5, matplotlib 3.11.2; seed gốc `20261224`; backend `Agg`.
+- **Commit:** `c345d6a` (`feat(T1.5): quy ước seed cố định, sinh hình tái lập và tài liệu CONVENTIONS`).
+- **Kết quả:** 6/6 test PASS: `MASTER_SEED=20261224`; `derive_seed`/`make_rng` tái lập và tách theo nhãn; hai lần lưu cùng một hình cho PDF, PNG, JSON giống nhau từng byte; tên hình nguy hiểm bị từ chối.
+- **Bằng chứng:** `sim/repro.py`, `sim/plotting.py`, `tests/test_T1_5_reproducibility.py`, `docs/CONVENTIONS.md`.
+
+### EXP-T1.6-01 — Bảng ngân sách và danh sách mua sắm
+
+- **Ngày:** 2026-12-24.
+- **Cấu hình:** Mức A (Arty A7-100, không RIS vật lý/SDR); đối chiếu trạng thái board qua log JTAG T1.3.
+- **Commit:** `df57d59` (`docs(T1.6): bảng ngân sách và danh sách mua sắm mức A`).
+- **Kết quả:** 3/3 test PASS trên `docs/BUDGET.md`: có mục board, cáp USB, nguồn, logic analyzer; ghi nhận board+cáp đã có qua JTAG; không mua RIS/SDR/anten/buồng RF; giá để `[Cần khảo giá]`/`[Cần xác nhận]`, không bịa số tiền.
+- **Bằng chứng:** `docs/BUDGET.md`, `tests/test_T1_6_budget.py`.
