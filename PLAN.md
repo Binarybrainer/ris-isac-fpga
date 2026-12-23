@@ -36,12 +36,16 @@ Tên làm việc: "Real-time RIS-assisted OFDM ISAC on FPGA: a hardware-aware al
 
 ### 0.2 Câu hỏi nghiên cứu (RQ)
 
+> **Đã chốt tại T2.6 (ADR-002, 2026-12-24):** giữ 4 RQ dưới đây; RQ1 gắn với RIS pha rời rạc 1–2 bit + chuỗi OFDM-ISAC, RQ2 ngưỡng bit-width cụ thể chốt tại T5.5, RQ3 đo bằng `cycle_counter` trên FPGA (không gồm switching RIS), RQ4 yêu cầu bit-exact `mismatch_rate == 0` cho khối số học. Chi tiết và ánh xạ khoảng trống: `docs/adr/ADR-002-rq-contributions.md`.
+
 * RQ1: Với RIS pha rời rạc N phần tử, chiến lược chọn cấu hình nào đạt đánh đổi tốt nhất giữa tốc độ truyền thông (rate) và độ chính xác cảm biến (CRB hoặc RMSE của range, angle, Doppler)?
 * RQ2: Bao nhiêu bit fixed-point là đủ cho chuỗi xử lý (ước lượng kênh, range-Doppler, chọn pha RIS) mà suy giảm hiệu năng dưới ngưỡng cho trước (ví dụ dưới 0,5 dB SNR hoặc dưới 5% RMSE)?
 * RQ3: Độ trễ xử lý vòng "đo, tính, cập nhật cấu hình RIS" trên FPGA (đo bằng bộ đếm chu kỳ, không gồm chuyển trạng thái RIS thật) là bao nhiêu, và nó giới hạn tốc độ di chuyển của mục tiêu hoặc người dùng đến mức nào (ước lượng từ mô hình)?
 * RQ4: Digital twin khớp với RTL và với mô phỏng Python đến mức nào (bit-exact cho khối số học, sai số dB cho chuỗi đầy đủ)? Mô hình RIS khớp với phần cứng thật đến đâu là giới hạn, không kiểm chứng trong phạm vi này.
 
 ### 0.3 Đóng góp dự kiến (contributions)
+
+> **Đã chốt tại T2.6 (ADR-002):** C1–C3 giữ đúng phạm vi mức A; tiêu chí kiểm chứng và giới hạn L1–L4 ghi trong `docs/adr/ADR-002-rq-contributions.md`.
 
 * C1: Thuật toán chọn pha RIS rời rạc có độ phức tạp thấp, thân thiện với FPGA (ví dụ tìm kiếm theo codebook hoặc coordinate descent từng phần tử, không cần nghịch đảo ma trận).
 * C2: Kiến trúc FPGA pipeline cho OFDM-ISAC có RIS mô phỏng, trên Arty A7-100. Báo cáo tài nguyên (LUT, FF, DSP, BRAM) và tần số từ Vivado, độ trễ đo bằng bộ đếm chu kỳ. Công suất ước lượng từ Vivado, không đo thực.
