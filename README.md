@@ -40,10 +40,9 @@ mkdir -p reports
 - `sim/demo.py` chạy demo kiểm tra import và vài phép tính số học mẫu.
 - `scripts/run_t1_3_cocotb.py` chạy `test_cmul_T1_3` với Icarus Verilog 12.0 và ghi `reports/junit_t1_3.xml`.
 
-## Quy ước hình & seed (T1.5, sẽ bổ sung khi làm T4.29)
+## Quy ước hình & seed (T1.5)
 
-- Mọi hình trong bài báo phải sinh bằng script trong repo, seed cố định, xuất vào `paper/` hoặc `figures/`.
-- Mọi thí nghiệm ghi log T1.4 trong `docs/`.
+Xem [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md): seed gốc `MASTER_SEED = 20261224`, `sim/repro.py` sinh seed con theo nhãn, `sim/plotting.py` lưu PDF/PNG + metadata cố định byte vào `figures/`; mọi thí nghiệm ghi log T1.4 trong `docs/EXPERIMENT_LOG.md`.
 
 ## Trạng thái môi trường đã kiểm tra (2026-12-24)
 
