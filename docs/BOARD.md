@@ -7,10 +7,10 @@
 
 | Task | Gate | Owner | Status | Test Status | Test / Evidence | T1.4 Log | Commit | Last Update | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1.1 | G1 | cto-architect | Chưa bắt đầu | - | Cấu trúc thư mục + git log | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: — |
-| T1.2 | G1 | rtl-lead | Chưa bắt đầu | - | requirements.txt + venv; pytest smoke pass | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T1.1 |
-| T1.3 | G1 | rtl-lead | Chưa bắt đầu | - | test_cmul PASS; phiên bản Vivado/simulator | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: D3 |
-| T1.4 | G1 | pm-scrum | Chưa bắt đầu | - | Mẫu nhật ký T1.4 trong docs/ | - | - | 2026-12-24 | Ước lượng: 0,5 ngày; Phụ thuộc: T1.1 |
+| T1.1 | G1 | cto-architect | Bị chặn | PASS 4/4 | Cấu trúc thư mục + git log; `docs/handoffs/T1.1.md` | EXP-T1.1-01 | 142c923 | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: —; QA CONDITIONAL 2026-12-24: thiếu remote GitHub/GitLab hoặc waiver local-only (`docs/qa/2026-12-24-T1.1-T1.3.md`) |
+| T1.2 | G1 | rtl-lead | Xong | PASS 10/10 | requirements.txt + venv; pytest smoke pass; `docs/handoffs/T1.2.md` | EXP-T1.2-01 | cbda200 | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T1.1; không cài torch (mức A không ML); QA PASS 2026-12-24 |
+| T1.3 | G1 | rtl-lead | Xong | PASS 1/1 | test_cmul PASS; phiên bản Vivado/Icarus; `docs/handoffs/T1.3.md` | EXP-T1.3-01..03 | d9ab839 | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: D3; D3=Icarus 12.0; dummy chưa phải RTL sản xuất; QA PASS 2026-12-24 |
+| T1.4 | G1 | pm-scrum | Đang làm | - | `docs/EXPERIMENT_LOG.md` đã có mục T1.1–T1.3; chờ hoàn thiện/QA T1.4 | - | - | 2026-12-24 | Ước lượng: 0,5 ngày; Phụ thuộc: T1.1; chưa QA/đóng T1.4 |
 | T1.5 | G1 | isac-scientist | Chưa bắt đầu | - | Quy ước seed/hình ghi trong docs/ | - | - | 2026-12-24 | Ước lượng: 0,5 ngày; Phụ thuộc: T1.2 |
 | T1.6 | G1 | pm-scrum | Chưa bắt đầu | - | Bảng ngân sách/mua sắm (Arty A7-100) | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: — |
 | T2.1 | G2 | paper-editor | Chưa bắt đầu | - | Bảng so sánh bài báo (CSV/MD) | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T1.4 |
@@ -134,7 +134,7 @@
 | --- | --- | --- |
 | D1 | Đã chốt | Digilent Arty A7-100 (XC7A100T) |
 | D2 | Đã quyết: hoãn | Không làm RIS vật lý/giai đoạn 8 trong phạm vi mức A |
-| D3 | Chờ chốt ở T1.3 | Chọn trình mô phỏng RTL (Icarus Verilog hoặc Verilator) |
+| D3 | Đã chốt | Icarus Verilog 12.0 (ADR-001, 2026-12-24); Verilator 5.020 chỉ tùy chọn |
 
 ## Ngoài bảng (tùy chọn / ngoài mức A)
 
