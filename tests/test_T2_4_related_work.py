@@ -20,6 +20,11 @@ def test_T2_4_draft_length_and_sections() -> None:
         assert heading in text
     assert "bản nháp" in text.lower()
     assert "chưa đọc toàn văn" in text.lower()
+    assert "Bảng tóm tắt: Bài của tôi khác gì?" in text
+    tail = text[text.index("## 5.") :]
+    assert "| Tiêu chí |" in tail
+    assert "| --- | --- |" in tail
+    assert "Đề tài mức A này" in tail
 
 
 def test_T2_4_all_citations_exist_in_matrix_and_cover_wide_literature() -> None:

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import csv
+import html
 import json
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,6 +13,10 @@ LIT = ROOT / "paper" / "literature"
 REF_JSON = LIT / "references_verified.json"
 TITLES = LIT / "verified_titles.md"
 MATRIX = LIT / "matrix.csv"
+
+
+def _norm(text: str | None) -> str:
+    return unicodedata.normalize("NFKC", html.unescape(text or "")).strip().casefold()
 
 
 def test_T2_2_fifty_papers_with_dois_and_independent_verification() -> None:
@@ -31,6 +37,33 @@ def test_T2_2_fifty_papers_with_dois_and_independent_verification() -> None:
     for paper in crossref:
         assert paper["verification"]["title_similarity"] >= 0.92
         assert paper["verification"]["crossref_title"]
+        assert _norm(paper["verification"]["crossref_title"]) == _norm(paper["title"])
+        delta = paper["verification"]["crossref_year"] - paper["year"]
+        assert delta in (0, 1), f"{paper['ref_id']} lệch năm {delta}"
+    year_diffs = {
+        p["ref_id"]
+        for p in crossref
+        if p["verification"]["crossref_year"] != p["year"]
+    }
+    assert year_diffs == {
+        "P03", "P07", "P20", "P28", "P31",
+        "P33", "P34", "P36", "P38", "P40",
+    }
+    assert all(
+        p["verification"]["crossref_year"] - p["year"] == 1
+        for p in crossref
+        if p["ref_id"] in year_diffs
+    )
+    venue_exact = [p for p in crossref if p["verification"]["crossref_container"] == p["venue"]]
+    venue_norm = [
+        p for p in crossref
+        if _norm(p["verification"]["crossref_container"]) == _norm(p["venue"])
+    ]
+    assert len(venue_exact) == 43
+    assert len(venue_norm) == 45
+    assert {p["ref_id"] for p in crossref if p["ref_id"] not in {q["ref_id"] for q in venue_norm}} == {
+        "P27", "P29", "P48", "P49"
+    }
 
 
 def test_T2_2_verified_titles_markdown_lists_all_papers_and_all_dois() -> None:
@@ -52,3 +85,7 @@ def test_T2_2_titles_match_matrix_and_warn_abstract_only() -> None:
         assert row["title"] in text
     assert "chưa đọc toàn văn" in text
     assert "similarity=1.0" in text
+    assert "39/49" in text and "10/49" in text
+    assert "43/49" in text and "6/49" in text
+    for ref_id in ("P03", "P07", "P20", "P28", "P31", "P33", "P34", "P36", "P38", "P40"):
+        assert f"`{ref_id}`" in text

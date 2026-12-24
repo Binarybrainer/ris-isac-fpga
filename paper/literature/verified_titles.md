@@ -2,7 +2,10 @@
 
 - **Ngày xác minh:** 2026-12-24.
 - **Nguồn ban đầu:** OpenAlex API (`api.openalex.org/works`) — metadata + abstract.
-- **Xác minh độc lập:** Crossref REST API cho 49 DOI (tiêu đề khớp 49/49, similarity = 1.0; năm xuất bản khớp) và arXiv API cho 1 preprint (`1905.05130`, tiêu đề trùng khớp).
+- **Xác minh độc lập:** Crossref REST API cho 49 DOI (tiêu đề khớp 49/49, similarity = 1.0) và arXiv API cho 1 preprint (`1905.05130`, tiêu đề trùng khớp).
+  - **Năm:** 39/49 bài Crossref trùng năm OpenAlex; 10/49 bài lệch đúng 1 năm giữa năm online-first (Crossref) và năm số phát hành (OpenAlex). Danh sách dưới đây dùng năm OpenAlex; chi tiết 10 bài lệch ở cuối tệp.
+  - **Venue:** 43/49 bài trùng nguyên văn; 6/49 bài khác chuẩn hóa do HTML entity, tiền tố hội nghị hoặc tên tiếng Anh–Hàn; chi tiết ở cuối tệp.
+- **Trạng thái bằng chứng:** mới xác minh metadata/tiêu đề/DOI; mức đọc là abstract (xem `reading_notes.md`), **chưa đọc toàn văn**.
 - **Quy tắc trích dẫn:** dùng đúng tiêu đề, năm, venue và DOI dưới đây; không trích dẫn bài chưa có trong danh sách này khi chưa xác minh bổ sung.
 - **Lưu ý:** danh sách mới xác minh metadata/tiêu đề; mức đọc là abstract (xem `reading_notes.md`), chưa đọc toàn văn.
 
@@ -72,3 +75,10 @@ Tổng: **50 bài** trong 5 nhóm.
 - **[P48]** Kyung-In Lee, Kae-Won Choi (2023). *Implementation of OFDM-Based Downlink and Monostatic ISAC Testbed*. 한국통신학회논문지. DOI: `10.7840/kics.2023.48.12.1706` — Crossref: tiêu đề khớp (similarity=1.0).
 - **[P49]** Ahalya S Kumar, Nanditha Unnikrishnan, Ramkumar Raghu et al. (2024). *FPGA Based OFDM MIMO Transmit Beamformer for Multi-Functional Software Defined Radars*. IEEE Space, Aerospace and Defence Conference (SPACE). DOI: `10.1109/space63117.2024.10668277` — Crossref: tiêu đề khớp (similarity=1.0).
 - **[P50]** Jinmoo Heo, Yongchul Jung, Seongjoo Lee et al. (2021). *FPGA Implementation of an Efficient FFT Processor for FMCW Radar Signal Processing*. Sensors. DOI: `10.3390/s21196443` — Crossref: tiêu đề khớp (similarity=1.0).
+
+## Ghi chú xác minh năm và venue (kiểm từ `references_verified.json`)
+
+- **Năm lệch 1 năm giữa Crossref và OpenAlex (10/49 bài, dùng năm OpenAlex trong danh sách trên):**
+  `P03` 2019 vs 2020; `P07` 2020 vs 2021; `P20` 2021 vs 2022; `P28` 2021 vs 2022; `P31` 2023 vs 2024; `P33` 2021 vs 2022; `P34` 2023 vs 2024; `P36` 2023 vs 2024; `P38` 2023 vs 2024; `P40` 2023 vs 2024.
+- **Venue khác chuỗi nguyên văn (6/49 bài):** `P09` và `P42` khác do HTML entity (`&amp;` so với `&`); `P27`, `P29`, `P49` khác do Crossref thêm tiền tố năm/thứ tự hội nghị; `P48` Crossref dùng tên tiếng Anh `The Journal of Korean Institute of Communications and Information Sciences` trong khi OpenAlex dùng `한국통신학회논문지`.
+- **Nguồn xác minh tiêu đề:** 49/49 tiêu đề Crossref khớp hoàn toàn (similarity = 1.0); 1 tiêu đề arXiv khớp hoàn toàn.

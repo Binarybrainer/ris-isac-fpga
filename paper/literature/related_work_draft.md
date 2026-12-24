@@ -50,3 +50,18 @@ Từ 50 bài trên, có thể rút ra bốn khoảng trống có thể kiểm ch
 4. **Thiếu mã nguồn/dữ liệu tái lập cho RIS-ISAC.** Chỉ [P47] nêu mã nguồn mở nhưng không có RIS và chạy trên host PC/USRP; 49 bài còn lại không nêu mã nguồn trong abstract.
 
 Đóng góp của đề tài vì vậy được định vị là một **nghiên cứu mô phỏng–hiện thực số có đo lường** (không phải prototype RF): thuật toán chọn pha RIS rời rạc 1–2 bit cho OFDM-ISAC, pipeline fixed-point trên Arty A7-100, độ trễ đo bằng cycle counter, và digital twin Python bit-exact với RTL, kèm mã nguồn/dữ liệu công khai và giới hạn L1–L4 được nêu rõ. Chi tiết định vị và bảng so sánh nằm ở `positioning.md`; RQ/đóng góp được chốt tại `docs/adr/ADR-002-rq-contributions.md`.
+
+### Bảng tóm tắt: Bài của tôi khác gì?
+
+Bảng dưới đây chỉ so sánh trong phạm vi 50 bài đã khảo sát theo abstract (`matrix.csv`); các kết luận không mở rộng ra ngoài danh mục này.
+
+| Tiêu chí | RIS + ISAC tối ưu [P22–P45] | OFDM-ISAC/FPGA [P21, P47–P50] | Pha rời rạc [P33] | Đề tài mức A này |
+| --- | --- | --- | --- | --- |
+| Waveform | Đa số không nêu OFDM; [P22] dùng OFDM pulse | OFDM (trừ [P50] FMCW) | Constant-modulus, không OFDM | **OFDM-ISAC mô phỏng số** |
+| RIS | Thụ động/chủ động, chủ yếu pha liên tục | Không có RIS | RIS pha rời rạc (mô phỏng) | **RIS mô phỏng 8×8, pha rời rạc 1–2 bit** |
+| Thuật toán | AO/SDR/MM/SCA… độ phức tạp cao | FFT/beamformer/radar | AO + hai sơ đồ pha rời rạc | **Chọn pha rời rạc thân thiện FPGA** (không nghịch đảo ma trận) |
+| Hiện thực | Không (mô phỏng/lý thuyết) | Có FPGA/testbed, không RIS | Không | **Arty A7-100 (`xc7a100t`)**: RTL, tổng hợp/place/route, LUT/FF/DSP/BRAM |
+| Độ trễ | Không đo | Không có cycle counter cho RIS | Không | **`cycle_counter` cho vòng đo–tính–cập nhật cấu hình** (không gồm switching RIS) |
+| Fixed-point/DT | Không | Không bit-exact | Không | **Fixed-point + DT Python bit-exact với RTL** (`mismatch_rate == 0` cho khối số học) |
+| Mã nguồn/log | Không nêu | Chỉ [P47] mở | Không nêu | **Mã nguồn + seed cố định + golden vectors + log T1.4 có hash commit** |
+| Giới hạn | Không RF/phần cứng trong nhóm | Không RIS | Mô phỏng | **L1–L4/D1–D3:** không đo RF, RIS là mô hình, không ADC/DAC thực, công suất ước lượng Vivado |

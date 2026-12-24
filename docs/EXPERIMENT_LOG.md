@@ -21,10 +21,10 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 | EXP-T1.4-01 | 2026-12-24 | T1.4 | Python 3.12.3; pytest 9.2.0; nhật ký Markdown | `136ba1a` | PASS 4/4 test validator; log hiện tại hợp lệ (`OK: docs/EXPERIMENT_LOG.md hợp lệ`); toàn bộ pytest 18 passed tại thời điểm commit | `.venv/bin/python scripts/validate_experiment_log.py docs/EXPERIMENT_LOG.md`; `.venv/bin/pytest tests/test_T1_4_experiment_log.py -q` |
 | EXP-T1.5-01 | 2026-12-24 | T1.5 | Python 3.12.3; numpy 2.5.5; matplotlib 3.11.2; seed gốc `20261224` | `c345d6a` | PASS 6/6 test: seed con ổn định, rng tái lập, PDF/PNG/JSON giống từng byte giữa hai lần lưu | `.venv/bin/pytest tests/test_T1_5_reproducibility.py -q`; `sim/repro.py`, `sim/plotting.py` |
 | EXP-T1.6-01 | 2026-12-24 | T1.6 | Bảng ngân sách mức A; board đã nhận qua JTAG (chỉ đọc) | `df57d59` | PASS 3/3 test nội dung bảng; không bịa giá, không mua RIS/SDR/RF | `.venv/bin/pytest tests/test_T1_6_budget.py -q`; `docs/BUDGET.md` |
-| EXP-T2.1-01 | 2026-12-24 | T2.1 | Python 3.12.3; pytest 9.2.0; OpenAlex snapshot + Crossref/arXiv verify | `2581cfa` | PASS 3/3 test: ma trận 50 dòng, đủ cột bắt buộc, DOI/title khớp metadata đã xác minh, 16 cột nhất quán | `.venv/bin/pytest tests/test_T2_1_literature_matrix.py -q`; `paper/literature/matrix.csv`, `references_verified.json` |
-| EXP-T2.2-01 | 2026-12-24 | T2.2 | Python 3.12.3; Crossref 49 DOI + arXiv API 1905.05130 | `ee270cf` | PASS 3/3 test: 50 bài, 49 Crossref similarity=1.0 + 1 arXiv khớp tiêu đề; danh sách Markdown đủ ID/DOI/title | `.venv/bin/pytest tests/test_T2_2_verified_titles.py -q`; `paper/literature/verified_titles.md` |
+| EXP-T2.1-01 | 2026-12-24 | T2.1 | Python 3.12.3; pytest 9.2.0; OpenAlex snapshot + Crossref/arXiv verify | `2581cfa` | PASS 3/3 test: ma trận 50 dòng, đủ cột bắt buộc, DOI/title khớp metadata đã xác minh, 16 cột nhất quán; toàn bộ pytest tại commit này 30 passed (27 T1 + 3 T2.1) | `.venv/bin/pytest tests/test_T2_1_literature_matrix.py -q`; `paper/literature/matrix.csv`, `references_verified.json` |
+| EXP-T2.2-01 | 2026-12-24 | T2.2 | Python 3.12.3; Crossref 49 DOI + arXiv API 1905.05130 | `ee270cf` | PASS 3/3 test: 50 bài, 49 Crossref similarity=1.0 + 1 arXiv khớp tiêu đề; năm trùng 39/49, lệch đúng 1 năm ở 10/49 (online-first vs số phát hành); venue trùng chuỗi 43/49, khác chuẩn hóa 6/49 | `.venv/bin/pytest tests/test_T2_2_verified_titles.py -q`; `paper/literature/verified_titles.md` |
 | EXP-T2.3-01 | 2026-12-24 | T2.3 | Python 3.12.3; 50 abstract OpenAlex (chưa đọc toàn văn) | `a6eab82` | PASS 3/3 test: 50 ghi chú đủ 4 mục, đủ DOI, nêu rõ mức metadata+abstract, không bịa công thức | `.venv/bin/pytest tests/test_T2_3_reading_notes.py -q`; `paper/literature/reading_notes.md` |
-| EXP-T2.4-01 | 2026-12-24 | T2.4 | Python 3.12.3; bản nháp từ 50 abstract; 2422 từ | `267037b` | PASS 3/3 test: độ dài 3–5 trang ước tính, 5 mục, ≥35 bài được trích dẫn hợp lệ, nêu L1–L4 | `.venv/bin/pytest tests/test_T2_4_related_work.py -q`; `paper/literature/related_work_draft.md` |
+| EXP-T2.4-01 | 2026-12-24 | T2.4 | Python 3.12.3; bản nháp từ 50 abstract; 2730 từ (có bảng cuối) | `267037b` | PASS 3/3 test: độ dài 3–5 trang ước tính, 5 mục, bảng "Bài của tôi khác gì?", ≥35 bài được trích dẫn hợp lệ, nêu L1–L4 | `.venv/bin/pytest tests/test_T2_4_related_work.py -q`; `paper/literature/related_work_draft.md` |
 | EXP-T2.5-01 | 2026-12-24 | T2.5 | Python 3.12.3; số đếm từ `matrix.csv` | `d7cc8f0` | PASS 2/2 test: bảng "bài của tôi khác gì", số đếm 24/50, 24/24, 5/50, 15 dòng, 49/50 khớp ma trận; ghi rõ chưa có người duyệt | `.venv/bin/pytest tests/test_T2_5_positioning.py -q`; `paper/literature/positioning.md` |
 | EXP-T2.6-01 | 2026-12-24 | T2.6 | Python 3.12.3; ADR-002 + cập nhật `PLAN.md` mục 0.2–0.3 | `e17700e` | PASS 2/2 test: ADR-002 chốt RQ1–RQ4, C1–C3, G-1–G-4, L1–L4/D1–D3; PLAN trỏ ADR-002, không đổi phạm vi mức A | `.venv/bin/pytest tests/test_T2_6_rq_contributions.py -q`; `docs/adr/ADR-002-rq-contributions.md` |
 
@@ -102,7 +102,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 - **Ngày:** 2026-12-24.
 - **Cấu hình:** Python 3.12.3, pytest 9.2.0; metadata OpenAlex chụp 2026-12-24; xác minh Crossref/arXiv (xem EXP-T2.2-01).
 - **Commit:** `2581cfa` (`feat(T2.1): ma trận so sánh 50 bài và metadata đã xác minh`).
-- **Kết quả:** `paper/literature/matrix.csv` 50 dòng, 16 cột bắt buộc; 5 nhóm; 50 DOI duy nhất; tiêu đề/năm/venue/DOI khớp `references_verified.json`. Test `tests/test_T2_1_literature_matrix.py` 3 passed. Toàn bộ pytest tại thời điểm commit: 43 passed (16 test T2 mới + 27 test cũ).
+- **Kết quả:** `paper/literature/matrix.csv` 50 dòng, 16 cột bắt buộc; 5 nhóm; 50 DOI duy nhất; tiêu đề/năm/venue/DOI khớp `references_verified.json`. Test `tests/test_T2_1_literature_matrix.py` 3 passed. Toàn bộ pytest **tại commit `2581cfa`**: 30 passed (27 test T1 + 3 test T2.1); 43 passed là trạng thái HEAD sau khi thêm các test T2.2–T2.6 (đã sửa theo QA vòng 1).
 - **Bằng chứng:** `paper/literature/matrix.csv`, `paper/literature/references_verified.json`, `paper/literature/README.md`.
 
 ### EXP-T2.2-01 — Xác minh tiêu đề/DOI
@@ -110,7 +110,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 - **Ngày:** 2026-12-24.
 - **Cấu hình:** Python 3.12.3; OpenAlex API; Crossref REST API `/works/{doi}`; arXiv API `id_list=1905.05130`.
 - **Commit:** `ee270cf` (`feat(T2.2): danh sách 50 tiêu đề đã xác minh Crossref/arXiv`).
-- **Kết quả:** 49/49 DOI Crossref trả về đúng tiêu đề (similarity = 1.0; năm khớp); 1 preprint arXiv xác minh đúng tiêu đề RFocus; 50/50 bài có DOI; `verified_titles.md` liệt kê đủ 50 mã và DOI. Test `tests/test_T2_2_verified_titles.py` 3 passed.
+- **Kết quả:** 49/49 DOI Crossref trả về đúng tiêu đề (similarity = 1.0); 1 preprint arXiv xác minh đúng tiêu đề RFocus; 50/50 bài có DOI; `verified_titles.md` liệt kê đủ 50 mã và DOI. Năm: 39/49 bài Crossref trùng năm OpenAlex, 10/49 bài lệch đúng 1 năm (P03, P07, P20, P28, P31, P33, P34, P36, P38, P40 — online-first vs số phát hành, dùng năm OpenAlex trong danh sách); venue: 43/49 trùng nguyên văn, 6/49 khác chuẩn hóa (P09, P27, P29, P42, P48, P49). Test `tests/test_T2_2_verified_titles.py` 3 passed (đã bổ sung kiểm tra năm/venue theo QA vòng 1).
 - **Bằng chứng:** `paper/literature/references_verified.json`, `paper/literature/verified_titles.md`.
 
 ### EXP-T2.3-01 — Ghi chú đọc từ abstract
@@ -124,9 +124,9 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 ### EXP-T2.4-01 — Bản nháp related work
 
 - **Ngày:** 2026-12-24.
-- **Cấu hình:** Python 3.12.3; thống kê từ `related_work_draft.md` (2422 từ).
-- **Commit:** `267037b` (`docs(T2.4): bản nháp related work 3–5 trang`).
-- **Kết quả:** bản nháp 5 mục, 2422 từ (3–5 trang ước tính), trích dẫn ≥35 bài trong ma trận; mọi mã `[Pxx]` tồn tại; nêu rõ bằng chứng abstract và giới hạn L1–L4. Test `tests/test_T2_4_related_work.py` 3 passed.
+- **Cấu hình:** Python 3.12.3; thống kê từ `related_work_draft.md` (2730 từ sau khi bổ sung bảng cuối).
+- **Commit:** `267037b` (`docs(T2.4): bản nháp related work 3–5 trang`); bổ sung bảng cuối theo QA vòng 1 ở commit kế tiếp.
+- **Kết quả:** bản nháp 5 mục, 2730 từ (3–5 trang ước tính), có bảng cuối "Bài của tôi khác gì?", trích dẫn ≥35 bài trong ma trận; mọi mã `[Pxx]` tồn tại; nêu rõ bằng chứng abstract và giới hạn L1–L4. Test `tests/test_T2_4_related_work.py` 3 passed (kiểm thêm bảng cuối).
 - **Bằng chứng:** `paper/literature/related_work_draft.md`.
 
 ### EXP-T2.5-01 — Trang positioning
