@@ -1,11 +1,10 @@
 # Ghi chú đọc tài liệu (T2.3)
 
-- **Mức bằng chứng:** 38/50 bài đã được **đọc toàn văn PDF** (lưu tại `paper/literature/fulltext/`, không commit); mỗi ghi chú có dòng "Mức đọc" liệt kê mục đã đọc và số trang PDF. Các số trang lập từ vị trí trang trong text trích xuất nên có thể lệch 1 trang; các chi tiết đánh dấu **chưa xác minh** chưa được đối chiếu lại.
-- **12 bài chưa có toàn văn:** 10 bài đóng (không có bản open access) và P10, P13 (IEEE trả 404). Các ghi chú này vẫn **chưa đọc toàn văn PDF**, lập từ **metadata + abstract** (OpenAlex, chụp 2026-12-24), Không chép công thức không có trong abstract; mục "Công thức/ý chính (abstract)" chỉ ghi mô hình được abstract nêu tên; khi abstract không nêu công thức cụ thể thì ghi rõ "không nêu công thức cụ thể trong abstract", và hạn chế cần đọc toàn văn được đánh dấu **chưa xác minh toàn văn**.
+- **Mức bằng chứng:** 50/50 bài đã được **đọc toàn văn PDF** (lưu tại `paper/literature/fulltext/`, không commit); mỗi ghi chú có dòng "Mức đọc" liệt kê mục đã đọc và số trang PDF. Các số trang lập từ vị trí trang trong text trích xuất nên có thể lệch 1 trang; các chi tiết đánh dấu **chưa xác minh** chưa được đối chiếu lại.
+- **Không còn bài nào chỉ có abstract.** P17 đã có toàn văn (fulltext/P17.pdf); mục 'Mức đọc' ghi các phần đã đọc lướt.
+- **Quy tắc cho ghi chú chỉ dựa trên abstract (nếu có):** phải ghi rõ "chưa đọc toàn văn PDF", lập từ **metadata + abstract**; **Không chép công thức không có trong abstract**; khi abstract không nêu công thức cụ thể thì ghi "không nêu công thức cụ thể trong abstract"; hạn chế cần toàn văn được đánh dấu **chưa xác minh toàn văn**.
 - **Quy tắc chung:** Cột "Khoảng trống" là đối chiếu của đề tài mức A này, không phải tuyên bố của tác giả bài báo.
-- **Việc còn lại của T2.3:** lấy toàn văn 12 bài còn lại (cần quyền truy cập tổ chức) và QA xác nhận; đối chiếu các điểm nghi ngờ đã nêu trong từng ghi chú trước khi QA.
-
-## 1. RIS cơ bản / khảo sát
+- **Việc còn lại của T2.3:** lấy toàn văn P17; QA kiểm lại sau khi sửa các lỗi đã nêu trong báo cáo QA (P14, P31, P08, P45, P12, số trang) và các điểm mới (P13, P28, P49, P48).
 
 ### P01 — Di Renzo et al. (2020) — `10.1109/jsac.2020.3007211`
 - **Giả thiết:** RIS là bề mặt hai chiều gồm nhiều phần tử thụ động dưới bước sóng, điều khiển được bằng phần mềm; bài xem metasurface như một bề mặt vĩ mô có hàm liên tục (không xét từng phần tử rời rạc), và xét cả vùng trường gần lẫn trường xa (tr. 13, 64).
@@ -38,11 +37,11 @@
 - **Khoảng trống:** không có sensing hay radar, không có OFDM-ISAC, không có đánh giá độ trễ hay tài nguyên FPGA. Tổng quan chỉ nhắc FPGA ở mức điều khiển pha lượng tử hóa, không có số liệu phần cứng. Cung cấp bối cảnh pha rời rạc và lượng tử hóa cho đề tài.
 - **Mức đọc:** toàn văn PDF `fulltext/P09.pdf` (74 trang). Đã đọc phần giới thiệu, khung bài, mục III.A, mục IV (phần mô hình tối ưu), mục VII (kết luận và thách thức). Mục V và VI chỉ lược đọc, không đọc đủ.
 ### P10 — Rana et al. (2023) — `10.1109/access.2023.3261547`
-- **Giả thiết:** unit cell RIS có thể tune bằng PIN diode, varactor, MEMS, nhiệt, v.v.
-- **Công thức/ý chính (abstract):** tổng quan kỹ thuật phần cứng, bảng tham số, thách thức và khoảng trống phần cứng.
-- **Hạn chế:** chỉ khảo sát phần cứng; không mô hình ISAC hay kiểm chứng số.
-- **Khoảng trống:** liên hệ phần cứng 1-bit/2-bit với kiến trúc điều khiển shift-register trên FPGA.
-
+- **Giả thiết:** Bài tổng quan phần cứng, không có mô hình hệ thống mới. RIS gồm nhiều unit cell thụ động, mỗi phần tử đổi trở kháng bề mặt bằng công tắc (PIN diode, varactor, MEMS, nhiệt...). Bộ điều khiển có thể là FPGA hoặc vi điều khiển (tr. 2).
+- **Công thức/ý chính:** Hệ số phản xạ Γ = (Z_s − Z_0)/(Z_s + Z_0) (Eq. 1, tr. 4); hệ số truyền 1 + Γ = 2Z_s/(Z_s + Z_0) (Eq. 2, tr. 4); mỗi vùng bề mặt có trở kháng Z_sn riêng (Eq. 3, tr. 4). Phần III liệt kê và so sánh các loại RIS (reflectarray, transmitarray, công tắc RF, VO2, tinh thể lỏng, khuếch đại, cảm biến tích hợp). Mục V: PIN và varactor hoạt động hiệu quả tới khoảng 30 GHz, trên 30 GHz chèn suy hao lớn (tr. 16). RIS 1-bit dùng PIN, RIS 2-bit hoặc đa bit đang được nghiên cứu để tăng độ phân giải pha (tr. 17).
+- **Hạn chế:** Tác giả nêu: RIS truyền qua (transmissive) ít nghiên cứu (tr. 2); phần cứng trên 28 GHz còn hạn chế (tr. 17); phần cứng cho truyền năng lượng không dây và RIS đa chức năng (có cảm biến) còn rất ít (tr. 17). Bài không có mô hình ISAC và không có kiểm chứng số hay đo đạc của chính tác giả. Không đo được độ trễ điều khiển trong bài: chưa xác minh.
+- **Khoảng trống:** Bài không nêu tài nguyên, độ trễ hay kiến trúc điều khiển pha rời rạc trên FPGA theo thời gian thực. RIS đa chức năng (phản xạ kèm cảm biến) mới ở giai đoạn đầu (tr. 17). Cần nối phần cứng 1-bit/2-bit PIN với bộ điều khiển FPGA và đo chu kỳ đồng hồ.
+- **Mức đọc:** Đọc có chọn lọc PDF `fulltext/P10.pdf`. Các mục đã đọc: tóm tắt, I (giới thiệu, đóng góp), II (nguyên lý, Eq. 1–3), đầu III, IV, V, VI, VII. Phần III (liệt kê từng loại RIS, bảng so sánh) chỉ đọc lướt.
 ## 2. Prototype / đo lường RIS
 
 ### P05 — Dai et al. (2020) — `10.1109/access.2020.2977772`
@@ -82,11 +81,11 @@
 - **Khoảng trống:** chỉ có truyền thông và beamforming mmWave. Không có OFDM-ISAC, không báo cáo độ trễ điều khiển, không báo cáo tài nguyên FPGA. Điều khiển qua LAN hoặc USB, không đo thời gian chuyển trạng thái. Xác nhận 1-bit khả thi về vật lý; mức A có thể mô hình hóa 1–2 bit.
 - **Mức đọc:** toàn văn PDF `fulltext/P12.pdf` (10 trang). Đã đọc mục II, III (đầy đủ công thức), kết quả thực nghiệm ở mức tổng quan (mục IV, lướt), và kết luận. Danh mục tham khảo không đọc.
 ### P13 — Amri et al. (2021) — `10.1109/access.2021.3124319`
-- **Giả thiết:** RIS 1-bit hỗ trợ mmWave, dùng thuật toán beamforming thích nghi dựa trên compressive sensing.
-- **Công thức/ý chính (abstract):** thiết kế/chế tạo testbed 1-bit, đo BER/SNR và video streaming.
-- **Hạn chế:** chỉ communication; không ISAC, không nêu độ trễ phần cứng.
-- **Khoảng trống:** cần đánh đổi communication–sensing thay vì chỉ BER/SNR.
-
+- **Giả thiết:** RIS 1-bit 16×16 = 256 phần tử ở 5,8 GHz, mỗi phần tử một PIN diode (ON ≈ 0°, OFF ≈ 180°) (tr. 2, tr. 7–8). Đường trực tiếp TX–RX bị chặn; kênh RIS được ước lượng bằng tín hiệu đo ở máy thu, RIS không có cảm biến (tr. 5). Điều khiển bằng 8 cột, D-flip-flop, shift register và giải mã 8-bit, ghi trạng thái từ PC qua LabVIEW (tr. 8–9).
+- **Công thức/ý chính:** Mô hình trường tán xạ RIS (Eq. 1, tr. 4); lượng tử pha còn 2 mức (Eq. 4, tr. 4; ngưỡng đọc được không chắc chắn trong text trích xuất); mô hình nhận Y = hᵀG (Eq. 9, tr. 5). Thuật toán chính là matching pursuit (MP) trên biến đổi Fourier của kênh: chọn cột có tương quan lớn nhất với phần dư, cập nhật phần dư qua S lượt lặp (Eq. 13–19, tr. 6, Algorithm 1). Có chia sub-array để xử lý trường gần (tr. 6). Thí nghiệm dùng P = 32 mẫu huấn luyện (tr. 14), so với Hadamard cần 256 mẫu (tr. 11). BER và SNR theo Eq. 22–24 (tr. 11). Video FHD: SNR 14,54 dB → 27,19 dB, tức +12,65 dB (tr. 15).
+- **Hạn chế:** Tác giả nêu: pha 1-bit rời rạc (tr. 2); MP phụ thuộc độ thưa kênh, trường gần làm giảm độ thưa (tr. 5); cần tối thiểu số mẫu, 8 mẫu không hoạt động (tr. 14); phân cực chéo làm yếu chùm (tr. 11); thí nghiệm trong buồng hấp thụ RF, công suất thấp có chủ đích (tr. 9). Đã xác minh: abstract ghi BER QPSK mốc 4,69E-6, nhưng text không định nghĩa cấu hình mốc đó (chưa xác minh). Giới thiệu ghi quét −50° đến 50° (tr. 3), phần kết quả ghi 0° đến 50° (tr. 11): không khớp.
+- **Khoảng trống:** Không có radar hay ISAC, không có đánh đổi sensing–comm. Không báo cáo tài nguyên FPGA, độ trễ tính toán MP hay bit-exact. Điều khiển là PC/LabVIEW, không phải FPGA (tr. 9). Thời gian huấn luyện 0,3 ms → 0,02 ms phụ thuộc phần cứng, cách đo chưa mô tả (tr. 14).
+- **Mức đọc:** Đọc có chọn lọc PDF `fulltext/P13.pdf`. Các mục đã đọc: tóm tắt, I, II (A–B, Eq. 1–9), III (A–B, Algorithm 1, Eq. 10–19), IV (đơn vị ô, Eq. 20, bo điều khiển), VI (thiết lập và kết quả), VII. Phần V chỉ đọc thiết lập mô phỏng.
 ### P14 — Alamzadeh et al. (2021) — `10.1038/s41598-021-99722-x`
 - **Giả thiết:** meta-atom lai ở khoảng 19 GHz, có điện dung biến thiên. Một phần sóng tới được ghép qua vòng khe vào waveguide SIW để lấy mẫu cảm biến. Kích thước phần tử khoảng λ/4. Mô phỏng HFSS và mô phỏng mảng vô hạn, nguồn là một phát đơn (tr. 2–3).
 - **Công thức/ý chính:** tín hiệu cảm biến là pha sai giữa các phần tử lấy mẫu (tr. 4). Ước lượng góc tới (AoA) bằng từ điển 26 góc trong khoảng từ −57° đến 57°, với trọng số w = H g và chọn cột có khoảng cách Euclid nhỏ nhất (tr. 4). Sai số AoA dưới 2,4° (tr. 4). Giảm RF chain bằng lấy mẫu có mặt nạ ngẫu nhiên, đạt độ chính xác với 6 SIW (tr. 5–6) và thử với 24 mặt nạ waveguide (Fig. 7, tr. 7).
@@ -176,17 +175,17 @@
 - **Khoảng trống:** Pha RIS là modulus đơn vị liên tục, không có số bit lượng tử; không có OFDM; không có tài nguyên, độ trễ FPGA. Cần đánh giá codebook với pha rời rạc và đo chu kỳ phần cứng.
 - **Mức đọc:** toàn văn PDF `fulltext/P27.pdf`; các mục đã đọc: I, II, III (thiết kế codebook và Thm 1), V (kết luận). Mục IV (mô phỏng) chỉ đọc các câu tóm tắt và bảng tham số.
 ### P28 — Jiang et al. (2021) — `10.1109/jsyst.2021.3057400`
-- **Giả thiết:** IRS hỗ trợ DRC trong vùng đông đúc, path loss lớn; tối ưu phase shift matrix và precoding BS.
-- **Công thức/ý chính (abstract):** maximize radar SNR dưới ràng buộc sensing/comm; AO + majorization-minimization.
-- **Hạn chế:** mô phỏng; không nêu pha rời rạc, không có phần cứng.
-- **Khoảng trống:** cần giảm độ phức tạp và hiện thực số.
-
+- **Giả thiết:** Hệ DRC (radar-BS) có M = 18 anten (tr. 8) phát đồng thời tín hiệu radar và truyền tới một user đơn anten; IRS gồm N phần tử thụ động, |v_n| = 1, không khuếch đại, pha liên tục (Eq. 11c, tr. 4; tr. 3). Mục tiêu tối đa radar SNR (Eq. 11a) với ràng buộc SNR user ≥ Γ (Eq. 11b) và công suất phát P_r (Eq. 11d).
+- **Công thức/ý chính:** Radar SNR (Eq. 6, tr. 3); SNR user (Eq. 9, tr. 4); bài toán QCQP không lồi (Eq. 12, tr. 4). Nới lỏng SDR bỏ rank-one, kiểm tra hạng, rank-one decomposition (Eq. 13–14, tr. 4–5). Thuật toán chính: luân phiên tối ưu w và V (Algorithm 2, tr. 8). Tối ưu w: xấp xỉ Taylor bậc nhất (Eq. 15–18, tr. 5), đối ngẫu Lagrange và bisection (Eq. 19–25, tr. 5, Algorithm 1). Hội tụ trong khoảng 3 vòng (Fig. 2, tr. 8). Radar SNR tăng theo N (Fig. 3, tr. 9), giảm khi ngưỡng user tăng (Fig. 4, tr. 9).
+- **Hạn chế:** Tác giả nêu: pha rời rạc để dành cho công việc sau (tr. 3–4); kết quả chỉ mô phỏng (tr. 8–9). Bài tóm tắt viết IRS "null-out" hướng tới hệ truyền thông, nhưng mô hình chỉ ràng buộc SNR user (Eq. 11b, tr. 4), không có ràng buộc nulling: không khớp, đã xác minh. Độ phức tạp của bisection so với SDP: chỉ đọc được mức tương đối, số mũ trong text bị hỏng (chưa xác minh).
+- **Khoảng trống:** Không có pha 1–2 bit, không có tài nguyên hay độ trễ FPGA, không đo thực, không bit-exact. Bước lấy V từ SDP và lấy mẫu Gauss (tr. 8) cho pha liên tục; cần thêm bước lượng tử và đánh giá độ phức tạp trước khi dùng cho thời gian thực.
+- **Mức đọc:** Đọc có chọn lọc PDF `fulltext/P28.pdf`. Các mục đã đọc: tóm tắt, I (phần đầu), II (Eq. 1–14), III (A–B, Algorithm 1–2), IV (thiết lập và kết quả mô phỏng, không đọc chi tiết từng hình), V.
 ### P29 — Yan et al. (2022) — `10.1109/jcs54387.2022.9743509`
-- **Giả thiết:** DFRC single-user comm + radar target có RIS; tối ưu transmit beamforming và reflection.
-- **Công thức/ý chính (abstract):** maximize radar receive SNR dưới ràng buộc comm SNR; alternating maximization + successive lower bound maximization.
-- **Hạn chế:** mô phỏng; không nêu pha rời rạc/FPGA.
-- **Khoảng trống:** khớp bài toán đánh đổi rate/CRB nhưng thiếu bit-exact.
-
+- **Giả thiết:** BS MIMO DFRC (M = 16 trong mô phỏng) phục vụ một user đơn anten và một mục tiêu radar qua RIS N phần tử, |v_n| = 1, không khuếch đại, pha liên tục (Eq. 11c, tr. 3). Kênh BS–RIS Rician, kênh RIS–user và BS–user Rayleigh (Eq. 1–2, tr. 2). Kênh radar tổng hợp H = uuᴴ với u = GᴴVz + b (Eq. 8, tr. 2).
+- **Công thức/ý chính:** Radar SNR (Eq. 10, tr. 2); SNR user (Eq. 5, tr. 2); bài toán (11a–d) tr. 3. Cập nhật w có dạng đóng (Eq. 13, tr. 3). Cập nhật V: đưa về bài toán bậc bốn, xấp xỉ lặp theo SLBM (Eq. 24–26, tr. 4), nới rank-one thành SDP và lấy mẫu Gauss (Algorithm 1, tr. 3–4). Alg. 2 luân phiên hai bước. Hội tụ trong hai vòng (Fig. 2, tr. 4). Mô phỏng: IRS cải thiện không đáng kể, Alg. 2 khoảng 1 dB so với No-RIS (tr. 4); radar SNR tăng theo N (Fig. 7, tr. 5). Đóng góp đường p2+p3 khoảng 8 dB, p4 dưới −10 dB (Fig. 3, tr. 4).
+- **Hạn chế:** Tác giả nêu: giả thiết pha liên tục, không có ràng buộc pha rời rạc (tr. 3); chỉ có mô phỏng (tr. 4–5); phương pháp chỉ cho nghiệm dừng (tr. 5). Mở rộng (nhiều mục tiêu) để sau này (tr. 5–6). Chưa xác minh điều kiện hội tụ chặt của SLBM ngoài mô phỏng.
+- **Khoảng trống:** Không có lượng tử pha 1–2 bit, vì SDP và lấy mẫu Gauss cho pha liên tục (tr. 3). Không có tài nguyên hay độ trễ FPGA, không đo thực, không bit-exact. Bài đáp ứng bài toán đánh đổi radar SNR với ràng buộc SNR user, nhưng thiếu phần rời rạc hóa và hiện thực số.
+- **Mức đọc:** Đọc có chọn lọc PDF `fulltext/P29.pdf`. Các mục đã đọc: tóm tắt, I, II (Eq. 1–11), III (Eq. 12–26, Algorithm 1–2), IV (thiết lập và kết quả, Fig. 2–10), V. Không đọc tài liệu tham khảo.
 ### P30 — Chepuri et al. (2023) — `10.1109/msp.2023.3279986`
 - **Giả thiết:** Bài tổng quan (tutorial) về RIS cho ISAC, lấy mô hình MIMO ISAC cơ bản làm ví dụ. RIS là mảng thụ động điều khiển kênh sensing và kênh truyền thông; khi hai kênh được ghép (coupled), thiết kế chung có lợi (Mục II–IV).
 - **Công thức/ý chính:** Mô hình điều khiển RIS có hai dạng: rời rạc (nhị phân, PIN diode) và liên tục (varactor) (Mục II.A). Ví dụ tối ưu pha RIS là Eq. (25)–(26), tr. 27: cực tiểu hàm f(θ) với |θ_i| = 1, giải bằng gradient rồi chiếu về modulus đơn vị. Eq. (27) thiết kế beamformer cực tiểu CRB với ràng buộc SNR tối thiểu cho truyền thông. Hình 8 (tr. 27) là kết quả lấy từ tài liệu [46].
@@ -206,11 +205,11 @@
 - **Khoảng trống:** chưa có pha rời rạc, lượng tử bit-exact, OFDM, tài nguyên FPGA hay độ trễ đo được. Pd cần tích phân trên bề mặt mục tiêu và vòng bisection lồng SCA, nên tải tính toán lớn khi chạy thời gian thực. Dùng UDR/Pd làm metric bổ sung; metric chính của mức A vẫn là rate và CRB.
 - **Mức đọc:** toàn văn PDF `fulltext/P32.pdf` (đọc có chọn lọc): tóm tắt, giới thiệu, mô hình và bài toán (tr. 1–11), thuật toán và điều kiện khả thi (tr. 12–21), kết luận (tr. 28); phần mô phỏng và phụ lục chỉ lướt.
 ### P33 — Wang et al. (2021) — `10.1109/tvt.2021.3122889`
-- **Giả thiết:** RIS-ISAC dùng waveform constant-modulus và **phase shift rời rạc**; ràng buộc CRB cho DOA.
-- **Công thức/ý chính (abstract):** tối thiểu MUI dưới ràng buộc CRB; AO + hai sơ đồ pha rời rạc; kết quả cho thấy lượng tử hóa vừa phải gần với pha liên tục.
-- **Hạn chế:** mô phỏng; abstract không nêu số bit cụ thể; không có FPGA/OFDM.
-- **Khoảng trống:** đây là neo trực tiếp cho thuật toán pha rời rạc; mức A thêm OFDM, fixed-point, RTL và đo độ trễ.
-
+- **Giả thiết:** BS dùng ULA N ăng-ten (N=20 khi mô phỏng), U user một ăng-ten, RIS L phần tử với pha lượng tử đều b bit (F = {0, Δ, …}, Δ = 2π/2^b; tr. 2). Kênh khối không đổi trong một khung, CSI hoàn hảo; mô phỏng dùng kênh Gaussian phức i.i.d. (tr. 4). Radar chỉ xét đường LOS, tiếng vọng BS–RIS–mục tiêu bị bỏ qua (Remark 1, tr. 2); tự giao thoa full-duplex giả định được khử (Remark 2, tr. 2). CRB của mỗi hướng tính với các hướng mục tiêu khác cố định (eq. 8, tr. 2). Ràng buộc hằng biên độ (eq. 11a, 13a, tr. 2–3): text trích xuất ghi biên độ là P/N, khả năng thiếu căn bậc hai — chưa xác minh từ PDF gốc.
+- **Công thức/ý chính:** Tối thiểu năng lượng MUI ||H̃X − S||²_F (eq. 3, 6, 11) làm proxy cho sum-rate (eq. 4–5, tr. 2), ràng buộc CRB_k ≤ ε_k (eq. 10, tr. 3). Giải luân phiên: (i) X bằng hàm phạt chính xác (eq. 15–17) và tối ưu Riemannian steepest descent trên đa tạp tròn (eq. 19–23, tr. 3–4); (ii) Θ bằng scheme 1 (bỏ ràng buộc rời rạc, làm tròn về mức gần nhất, eq. 26–30, tr. 4) hoặc scheme 2 (cập nhật tuần tự từng phần tử, eq. 31–32, tr. 4). Độ phức tạp tác giả nêu (tr. 4): gradient O(M²NU); scheme 1 O(N_i,1·N²L); scheme 2 O(N_i,2·L³·2^b).
+- **Hạn chế:** Bài không có mục hạn chế riêng. Đã xác minh: chỉ mô phỏng toán học, không có thời gian chạy; hội tụ dựa trên tiêu chí dừng, không chứng minh tối ưu toàn cục; khởi tạo theo heuristic (x0 đồng pha, θ0 = 1, tr. 4); scheme 1 kém scheme 2 khi b=2 (tr. 5).
+- **Khoảng trống:** Chưa có ước lượng tài nguyên, độ trễ hay thiết kế phần cứng cho pha rời rạc; không có bit-exact; độ phức tạp chỉ ở mức biểu thức tiệm cận; CRB đánh giá bằng MUSIC chỉ trong mô phỏng (tr. 5).
+- **Mức đọc:** toàn văn PDF `fulltext/P33.pdf`; các mục đã đọc: tóm tắt, giới thiệu, mô hình hệ thống (II), bài toán và thuật toán (III–IV, gồm scheme 1/2 và độ phức tạp), mô phỏng (V), kết luận (VI).
 ### P34 — Yu et al. (2023) — `10.1109/tcomm.2023.3332856`
 - **Giả thiết:** active RIS (mỗi phần tử có một bộ khuếch đại) hỗ trợ hệ DFRC; kênh BS–RIS Rician, kênh BS–mục tiêu bị chặn nên sensing đi qua bốn chặng BS–RIS–mục tiêu–RIS–BS (tr. 3); UE truyền thông có ràng buộc SINR tối thiểu; giới hạn biên độ khuếch đại và công suất phát của RIS (Eq. 10–11, tr. 4); triệt SI lý tưởng; CSI hoàn hảo trừ phần kiểm tra CSI không chắc chắn (mục VI-F).
 - **Công thức/ý chính:** SINR radar = Tr(B R Bᴴ J⁻¹) (Eq. 14, tr. 6); bài toán (18) cực đại SINR radar với SINR_k ≥ γ, công suất BS và RIS (tr. 6). Dùng MM để minorize hàm SINR (Lemma 1, Eq. 19, tr. 6–7), sau đó SDR cho ma trận phát R và chứng minh khả thi bằng ZF (Lemma 2, Eq. 30, Phụ lục B). Pha RIS xử lý qua biến đổi bậc bốn thành dạng SOS với Lemma 3 (Eq. 42, tr. 9–10). Kết luận (mục VIII, tr. 15): SINR radar tăng theo bậc N với số phần tử lớn; với N vừa phải cần chọn công suất RIS cẩn thận.
@@ -218,11 +217,11 @@
 - **Khoảng trống:** không có pha rời rạc, không OFDM, không đo FPGA hay độ trễ. Vòng MM–SDR với ma trận PSD N×N nặng cho thời gian thực. Active RIS nằm ngoài phạm vi mức A, nên dùng bài này để tham chiếu về mô hình bốn chặng.
 - **Mức đọc:** toàn văn PDF `fulltext/P34.pdf` (đọc có chọn lọc): tóm tắt, giới thiệu, mô hình hệ thống (tr. 1–4), bài toán và thuật toán MM–SDR (tr. 4–10), mục VI–VII (tr. 13–14), kết luận (tr. 15); chứng minh trong phụ lục và số liệu mô phỏng chỉ lướt, chưa xác minh chi tiết công thức scaling.
 ### P35 — Zhong et al. (2023) — `10.1109/lsp.2023.3242554`
-- **Giả thiết:** MIMO ISAC downlink có RIS; chung thiết kế waveform và passive beamforming.
-- **Công thức/ý chính (abstract):** maximize radar SINR + giảm MUI; block coordinate descent, element-wise closed-form, Dinkelbach-ECF.
-- **Hạn chế:** mô phỏng; không nêu pha rời rạc/OFDM/FPGA.
-- **Khoảng trống:** ECF từng phần tử gần với coordinate descent thân thiện FPGA; cần lượng tử hóa+bit-exact.
-
+- **Giả thiết:** BS M ăng-ten, K user một ăng-ten, RIS L phần tử, N snapshot (tr. 2). Kênh tới user H̃_bu = H_bu + H_ru Φ H_br (eq. 1–2, tr. 2); mô phỏng dùng kênh Rayleigh với hệ số β = 0.5 (tr. 4). Dạng sóng hằng biên độ |s_m(n)| = 1 và pha RIS liên tục |θ_l| = 1 (eq. 7, tr. 2); không có bước lượng tử pha. Radar có nhiễu/giao thoa tín hiệu phụ thuộc (SINR eq. 6, tr. 2). Tham số mô phỏng: M = N = 16, L = 80, K = 4, hướng mục tiêu 15°, giao thoa ở {−40°, −20°, 30°} với 30 dB, σ² = 0 dB (tr. 4).
+- **Công thức/ý chính:** Hàm mục tiêu f = (1−ρ)/SINR(S) + ρ·P_MUI(S, Θ), ρ ∈ [0, 1] (eq. 7, tr. 2). Giải bằng BCD: (i) Θ theo Element-wise Closed-Form, mỗi phần tử có nghiệm đóng theo góc (eq. 10–14, tr. 3); (ii) S bằng Dinkelbach biến đổi tỉ số SINR (Lemma 1, eq. 18–21, tr. 3), sau đó ECF cho từng phần tử s_i (eq. 22–27, tr. 4). Độ phức tạp tác giả nêu (tr. 4): O(L²) cho bước Θ và O((MN)²) cho bước S mỗi vòng.
+- **Hạn chế:** Bài không có mục hạn chế riêng. Đã xác minh: pha liên tục, không có lượng tử; so sánh chỉ với [8] (không RIS) và [16] (RIS cảm biến) (tr. 4). Tuyên bố hội tụ (tr. 4) dựa trên dãy đơn điệu của BCD, không có đảm bảo tối ưu toàn cục. Các con số ở ρ = 0.9 (+7.4 bit/s/Hz, +1.8 dB SINR, −3.3 dB sidelobe) không nêu rõ baseline — chưa xác minh.
+- **Khoảng trống:** Chưa có pha rời rạc, tài nguyên FPGA, độ trễ phần cứng hay bit-exact; độ phức tạp chỉ là biểu thức lý thuyết, không đo; mục tiêu radar là SINR và beampattern, không phải CRB/DOA.
+- **Mức đọc:** toàn văn PDF `fulltext/P35.pdf`; các mục đã đọc: tóm tắt, giới thiệu, mô hình hệ thống (II), bài toán và thuật toán BCD (III), kết quả mô phỏng (IV), kết luận (V).
 ### P36 — Hua et al. (2023) — `10.1109/twc.2023.3280179`
 - **Giả thiết:** IRS (M phần tử, pha modulus đơn vị) hỗ trợ BS lưỡng chức năng; K người dùng một anten; một mục tiêu có thể là kẻ nghe trộm (tr. 3); kênh IRS–mục tiêu LoS theo ULA/UPA (Eq. 4, tr. 3); trường hợp (A) CSI và vị trí mục tiêu biết hoàn hảo, trường hợp (B) CSI sai số bị chặn và vị trí mục tiêu thuộc một vùng (tr. 4, Eq. 9–11).
 - **Công thức/ý chính:** beampattern mục tiêu P = gᴴ(Σ wc wcᴴ + Σ wr wrᴴ)g (Eq. 6, tr. 3); bài toán (8) cực đại beampattern với SINR_k ≥ γ và giới hạn rò rỉ tới mục tiêu (8b–8e, tr. 3). Trường hợp (A): phạt penalty, đối ngẫu Lagrange và MM, SDP cho các khối (Alg. 1, Eq. 13–35, tr. 4–6). Trường hợp (B): bài toán robust, chuyển thành LMI (Alg. 2, Eq. 40–80, tr. 6–9). Mô phỏng (mục V, tr. 10–11) cho thấy đường beampattern đúng hướng và mainlobe rộng hơn khi CSI lỗi.
@@ -236,17 +235,17 @@
 - **Khoảng trống:** chưa có pha rời rạc, OFDM, FPGA hay độ trễ đo được. Active RIS nằm ngoài mức A, nhưng CRB DoA là metric tham chiếu hữu ích. Vòng AO với SDR rank-one không phù hợp thời gian thực mức A nếu không đơn giản hóa.
 - **Mức đọc:** toàn văn PDF `fulltext/P37.pdf` (đọc có chọn lọc): tóm tắt, giới thiệu (tr. 1–2), mô hình và CRB (tr. 3–5), thuật toán AO–SDR (tr. 5–8), mô phỏng và kết luận (tr. 9–11). Các chứng minh trong phụ lục chỉ lướt.
 ### P38 — Xu et al. (2023) — `10.1109/twc.2023.3296519`
-- **Giả thiết:** IRS hỗ trợ ISAC + computation, uplink RF-chain-free; IRS vừa mang dữ liệu vừa giúp BS quét ảnh điện từ.
-- **Công thức/ý chính (abstract):** bài toán maximize weighted throughput capacity; phân rã + linear/fractional/integer programming + AO.
-- **Hạn chế:** mô phỏng; không nêu ràng buộc pha rời rạc/FPGA.
-- **Khoảng trống:** ứng dụng MEC/computation ngoài phạm vi mức A.
-
+- **Giả thiết:** BS DFRC N = Nt + Nr + Nc ăng-ten (phát, thu radar, thu tín hiệu UE); K UE, mỗi UE có IRS L phần tử và đơn vị tính toán; một mục tiêu radar; kênh phẳng và cố định trong một khung (tr. 3–4). IRS tạo "dữ liệu" bằng hệ số phản xạ phức, |v_kl| ≤ 1 (C2, tr. 4). Dòng tín hiệu mới giả định Gaussian độc lập, nên kết quả là cận trên (chú thích 2, tr. 3). Tốc độ R = B log(1+γ) là cận trên xấp xỉ (chú thích 3, tr. 4). Máy chủ có tính toán vô hạn; bỏ qua thời gian tính toán và truyền kết quả (tr. 4). C7 lập lịch khoảng nửa số UE được truyền mỗi khe (tr. 5).
+- **Công thức/ý chính:** Mục tiêu WTC cho partial offloading C_po và binary offloading C_bo (tr. 4), tổng có trọng số của radar, truyền thông và tính toán. P1 (partial) được tách thành P1.1 (tuyến tính, thời gian) và P1.2 (Lagrangian dual + quadratic transform, tr. 5). AO bốn bước: cập nhật λ, μ; x theo eq. (5)–(6); V bằng SDP bỏ rank-one rồi phục hồi bằng SVD; w theo eq. (7)–(8) (tr. 6–7). P2 (binary) thêm biến nguyên α_k ∈ {0,1} và giải bằng ghép cặp có trọng số (P2.5, tr. 8).
+- **Hạn chế:** Tác giả nêu chỉ số radar "không có ý nghĩa vật lý" (tr. 4). Đã xác minh: sau khi bỏ ràng buộc rank-one (C13, tr. 6), nghiệm phục hồi không có chặn khoảng cách tối ưu; độ phức tạp P1.5 theo IPM chỉ phụ thuộc K và L (tr. 7). Bảng I (tham số) không trích được từ text — chưa xác minh giá trị. Cách làm tròn về 4 và 8 mức pha rời rạc không được mô tả trong text trích xuất — chưa xác minh.
+- **Khoảng trống:** Đây là IRS làm bộ phát thụ động (RFCF-UT), không phải RIS-ISAC định vị DOA; không có ngưỡng CRB; không có FPGA, không đo độ trễ hay tài nguyên; SDP và IPM không phù hợp thời gian thực; pha rời rạc chỉ 2–3 bit trong mô phỏng, không kiểm tra bit-exact.
+- **Mức đọc:** toàn văn PDF `fulltext/P38.pdf`; các mục đã đọc: tóm tắt, giới thiệu và đóng góp, mô hình hệ thống và công thức (II), tối ưu P1/P2 và độ phức tạp (III–IV), mô phỏng (V, hình 2–7), kết luận (VI), phụ lục (VII).
 ### P39 — Huang et al. (2022) — `10.1109/lwc.2022.3193706`
-- **Giả thiết:** ISAC hỗ trợ MEC, IRS cải thiện radar sensing và offloading; tối thiểu tổng năng lượng dưới ràng buộc radar estimation rate và latency.
-- **Công thức/ý chính (abstract):** phân bổ tài nguyên tính toán/truyền thông, mô phỏng số.
-- **Hạn chế:** mô phỏng; không có FPGA/pha rời rạc; không nêu OFDM.
-- **Khoảng trống:** MEC ngoài phạm vi; nhắc rằng metric năng lượng nên báo cáo riêng.
-
+- **Giả thiết:** BS ISAC M = 3 ăng-ten (mô phỏng), K = 5 ECU một ăng-ten, IRS N phần tử pha liên tục; máy chủ biên ECS đặt tại BS (tr. 2, 4). Radar dùng kỹ thuật trừ "predicted return" và SIC cho tín hiệu truyền thông (tr. 2–3). Bài toán EM: tối thiểu tổng năng lượng ECU với T_k ≤ T_max (eq. 10), R_rad ≥ R_min (eq. 11), R_k^off·t ≥ l_k (eq. 12), 0 ≤ l_k ≤ L_k^tot (eq. 13), Σf^ECS ≤ f_total (eq. 14) (tr. 3). Bỏ qua thời gian trả kết quả về ECU (tr. 2).
+- **Công thức/ý chính:** Tốc độ radar R_rad (eq. 4, tr. 2) và SNR_rad (eq. 5, tr. 2); tốc độ offload (eq. 9, tr. 3); năng lượng E_k = κ(L−l)(f^ECU)² + p_k t (eq. 7, tr. 2). BCD: (a) với f cố định, chuyển thành DC qua Lemma 1–2, U = uu^H, thay rank-one bằng Tr(U) − ||U||₂ ≥ 0 (eq. 26), giải DC (eq. 28), phục hồi pha bằng SVD (tr. 4); (b) với Θ cố định, f^ECU = λ_k(L−l)/T_max (eq. 29) và bài toán còn lại được giải bằng CVX (eq. 31, tr. 4).
+- **Hạn chế:** Bài không có mục hạn chế riêng. Đã xác minh: ràng buộc (27), l_k/t − B log2(1+z_k) ≤ 0, được gọi là lồi (tr. 4). Theo kiểm tra của tôi, l/t không lồi theo (l, t) (Hessian xác định âm), nên lập luận này cần kiểm chứng lại — chưa xác minh. Phục hồi rank-one bằng SVD không có chặn khoảng cách (tr. 4). So sánh chỉ với "không IRS" và "pha ngẫu nhiên" (tr. 5).
+- **Khoảng trống:** Không có pha rời rạc, tài nguyên FPGA, độ trễ phần cứng hay đo thời gian chạy; DC + CVX chạy offline; không có bit-exact; ước lượng radar theo [10] là thông tin tương hỗ, không đo CRB/DOA.
+- **Mức đọc:** toàn văn PDF `fulltext/P39.pdf`; các mục đã đọc: tóm tắt, giới thiệu, mô hình và bài toán (II), thuật toán BCD với các bổ đề và mệnh đề (III), mô phỏng (IV), kết luận (V).
 ### P40 — Zhang et al. (2023) — `10.1109/twc.2023.3344021`
 - **Giả thiết:** uplink định vị với BS và nhiều RIS; UE một anten gửi pilot tuần tự; pha RIS modulus đơn vị (Eq. 1, 9, tr. 3–4); BS có chuỗi RF hạn chế (tr. 4); kênh LoS cộng tán xạ mô hình hóa theo vector lái (Eq. 6–7, tr. 4); bỏ qua đa đường bậc cao khi nhận quan sát.
 - **Công thức/ý chính:** mô hình quan sát y(t) (Eq. 8, tr. 4); mạng LSTM với các cổng quên, vào, ra (Eq. 13–14, tr. 5); hàm mục tiêu E‖p̂ − p‖² (Eq. 12a, tr. 5) và huấn luyện bằng Adam (Eq. 20, tr. 6); mạng DNN cuối ánh xạ trạng thái sang vector beamforming, hệ số phản xạ và ước lượng vị trí (Eq. 16, 19, tr. 6). Lựa chọn vector sensing chủ động dựa trên BCRLB có điều kiện (Eq. 24–26, tr. 7). Kết luận (mục VII, tr. 13): sensing chủ động cải thiện định vị đáng kể.
@@ -272,11 +271,11 @@
 - **Khoảng trống:** không có FPGA, không có tài nguyên hay độ trễ phần cứng, không có đo thực. Mô hình không dùng OFDM. Pha rời rạc chỉ mô phỏng bằng số bit, không bit-exact.
 - **Mức đọc:** toàn văn PDF `fulltext/P43.pdf`; các mục đã đọc: tóm tắt và giới thiệu (tr. 1–3), mô hình và bài toán (tr. 3–5), kết quả mô phỏng (tr. 8–9), kết luận (tr. 9). Tr. 6–7 chỉ xem tiêu đề thuật toán.
 ### P44 — Yang et al. (2025) — `10.1109/lcomm.2025.3562748`
-- **Giả thiết:** RIS-ISAC bảo mật, target đồng thời là eavesdropper; tối thiểu worst-case CRB 2D DoA.
-- **Công thức/ý chính (abstract):** joint transmit beamforming + RIS phase dưới ràng buộc SINR user/eavesdrop; penalty dual decomposition.
-- **Hạn chế:** mô phỏng; không nêu pha rời rạc/FPGA; abstract không nêu OFDM.
-- **Khoảng trống:** bảo mật ngoài mức A; CRB 2D vẫn tham chiếu.
-
+- **Giả thiết:** Hệ RIS-ISAC đơn ô: BS có M ăng-ten phục vụ K người dùng đơn ăng-ten (K < M), RIS có N phần tử. Mục tiêu vừa là radar vừa là kẻ nghe trộm, bị che khuất nên không có đường LoS với BS (tr. 2). Ước lượng DoA 2D không hoàn hảo, sai số trong khoảng ±Δh, ±Δv (tr. 2). Tín hiệu cảm biến không được người dùng biết (tr. 2).
+- **Công thức/ý chính:** Bài toán cực tiểu CRB DoA 2D tệ nhất của kẻ nghe trộm (Eq. 12a), ràng buộc SINR người dùng (12b), SINR nghe trộm tối đa (12c), công suất (12d) và modulus đơn vị của pha RIS (12e), tất cả ở tr. 3. CRB lấy từ ma trận Fisher (Eq. 8–11). Tập góc liên tục được xấp xỉ bằng lưới S_h × S_v (Eq. 13–14). Giải bằng penalty dual decomposition (Alg. 1, tr. 4). Vòng trong dùng SDR, sau đó Proposition 1 đưa nghiệm hạng 1 về dạng đóng (Eq. 23, tr. 4). Cập nhật V, V1, F, U theo Eq. 25–27 (tr. 4). Độ phức tạp đa thức, số mũ 6,5 (tr. 4); ký hiệu chi tiết chưa xác minh do trích xuất lỗi.
+- **Hạn chế:** Tác giả nêu việc mở rộng sang ước lượng khoảng cách và Doppler của kẻ nghe trộm là công việc tương lai (tr. 5). Kết quả chỉ là mô phỏng với M = 6, L = 100 và khoảng cách 5/20/30 m (tr. 4). Độ phức tạp và độ tối ưu chỉ tham chiếu PDD, không đo thực (tr. 4).
+- **Khoảng trống:** Pha RIS là liên tục (Eq. 12e); "rời rạc" trong bài chỉ là lưới góc DoA, không phải pha phần tử. Không có OFDM (mô hình theo L khe thời gian), không có FPGA, không có số liệu tài nguyên, độ trễ hay bit-exact, không có đo thực.
+- **Mức đọc:** toàn văn PDF `fulltext/P44.pdf` (5 trang); các mục đã đọc: tóm tắt và giới thiệu (tr. 1), mô hình và công thức (tr. 2), bài toán, PDD và Proposition 1 (tr. 3–4), mô phỏng và kết luận (tr. 4–5), phụ lục chứng minh (tr. 5).
 ### P45 — He et al. (2022) — `10.1109/jsac.2022.3155507`
 - **Giả thiết:** hệ coexistence radar–comm có hai RIS: RIS 1 gần máy phát để giảm nhiễu lên radar, RIS 2 gần máy thu để triệt nhiễu radar. Radar có M = 12 ăng-ten, truyền thông dùng ăng-ten đơn, kênh Rician. Các kênh được giả định biết đầy đủ qua bộ điều khiển trung tâm (chú thích 3, tr. 3), và liên kết TX–RIS 2–radar bị bỏ qua (chú thích 4, tr. 3).
 - **Công thức/ý chính:** bài toán tối đa SINR truyền thông với ràng buộc SINR radar, công suất radar và modulus đơn vị của RIS (Eq. 10a–d, tr. 4). Thuật toán PDD (Alg. 1, tr. 4–5), vòng trong dùng CCCP và BCD. Trường hợp công suất radar thấp dùng BCD (Eq. 47, Alg. 3, tr. 9). Pha rời rạc theo Eq. 50–51 (tr. 12), kết quả Fig. 12 cho thấy từ 3 bit trở lên gần pha liên tục. Mô phỏng ở 2,4 GHz với 100 phần tử mỗi RIS (tr. 9).
@@ -298,17 +297,17 @@
 - **Khoảng trống:** không có RIS. Không có tài nguyên FPGA hay cycle counter, nên không đo độ trễ xác định. Đây là baseline mã nguồn mở cho OFDM-ISAC. Mã nguồn công bố tại `github.com/zhouzhiwen2000/OpenISAC` (tr. 1, 3).
 - **Mức đọc:** toàn văn PDF `fulltext/P47.pdf`; các mục đã đọc: giới thiệu và mô hình (tr. 1–3), đồng bộ và kiến trúc (tr. 11), đo CPU và thời gian (tr. 13), kết luận (tr. 15). Các trang khác chỉ quét từ khóa.
 ### P48 — Lee & Choi (2023) — `10.7840/kics.2023.48.12.1706`
-- **Giả thiết:** testbed OFDM ISAC 28 GHz, downlink comm + monostatic radar, TDM MIMO, RF front-end mmWave + IF/baseband + digital control.
-- **Công thức/ý chính (abstract):** CP-OFDM, channel estimation, sync, 2D radar imaging bằng back-projection trên FPGA, thiết kế NI LabVIEW.
-- **Hạn chế:** không có RIS; abstract không nêu tài nguyên FPGA/cycle counter; phần mềm LabVIEW không nêu mã nguồn mở.
-- **Khoảng trống:** chứng minh khả thi FPGA cho ISAC; thiếu báo cáo tài nguyên/bit-exact/độ trễ cập nhật RIS.
-
+- **Giả thiết:** Testbed OFDM ở 28 GHz, băng thông 650 MHz (tr. 6). UE nhận downlink, BS dùng phản xạ để làm radar monostatic. Radar TDM-MIMO 2 phát × 2 thu bằng công tắc SP2T, tạo L = 4 kênh ảo (tr. 2, 5). Khung vô tuyến 10 ms, mỗi subframe 1 ms có 26 slot, slot 38,46 µs (tr. 3). Không có RIS.
+- **Công thức/ý chính:** Mô hình ảnh radar h_l = P_l Γ + n_l (Eq. 4, tr. 5). P_l là ma trận M×K chứa pha truyền lan theo lưới (Eq. 6). Ghép các kênh được H = PΓ̃ + n (Eq. 8), nhân P^H cho P^H H = P^H P Γ̃ + P^H n (Eq. 9). Ảnh là độ lớn của P^H H, và chỉ chính xác khi P^H P tỉ lệ đơn vị (tr. 5–6). Hiệu chỉnh trễ phần cứng d̃ = d + d_calibrate (Eq. 10, tr. 6). Đồng bộ PSS với decimation 16 (tr. 4). Băng 1,6 GHz đạt được bằng 16 bước song song ở xung 100 MHz (tr. 4). Truyền thông 64QAM: SNR khoảng 24 dB, BER khoảng 10^-3 (tr. 6).
+- **Hạn chế:** Tác giả nêu ít ăng-ten làm các lưới cách đều ảnh hưởng lẫn nhau, độ phân giải góc thấp (tr. 7). Ảnh có bóng ma (Fig. 18, 20; tr. 6–7). Hướng tiếp theo là compressed sensing và frequency-hopping (tr. 8). Bài không báo số tài nguyên FPGA, cycle count hay độ trễ đo được. Thí nghiệm chỉ có ba môi trường với hai phản xạ kim loại (tr. 6–7).
+- **Khoảng trống:** Không có RIS, không có pha rời rạc, không có tài nguyên hay độ trễ đo được, không có bit-exact. Abstract nói back-projection chạy trên FPGA, nhưng thân bài không tách rõ phần nào chạy trên FPGA và phần nào trên LabVIEW host (chưa xác minh).
+- **Mức đọc:** toàn văn PDF `fulltext/P48.pdf` (8 trang), đã xem trang 5–6 để đọc Eq. 4–10; các mục đã đọc: tóm tắt, giới thiệu, mục 2 (phần cứng, khung, DSP, ảnh radar), mục 3 (kết quả truyền thông và ảnh radar), kết luận (tr. 8). Hình kiến trúc và ảnh kết quả không đọc chi tiết.
 ### P49 — Kumar et al. (2024) — `10.1109/space63117.2024.10668277`
-- **Giả thiết:** radar MIMO software-defined đa chức năng (surveillance, SAR/ISAR), FPGA Zynq/SoC.
-- **Công thức/ý chính (abstract):** OFDM-MIMO transmit beamforming với single-DDS, lập lịch beam theo subcarrier.
-- **Hạn chế:** chỉ radar/beamformer; không có RIS hay sensing/comm đồng thời; abstract không nêu số tài nguyên.
-- **Khoảng trống:** cho thấy hướng tài nguyên FPGA cho beamformer OFDM, nhưng thiếu đo latency/bit-exact và RIS.
-
+- **Giả thiết:** Bộ phát MIMO-OFDM radar đa kênh M kênh, N sóng mang con, mỗi sóng mang có thể quét về một hướng riêng (tr. 2). Tham số: N = M = 8, f_sig = 1 MHz, f_L = 10 MHz, f_H = 80 MHz, T_p = 8 µs, p = 2 µs, T_d = 590 µs (tr. 4). Nền tảng ZC706 (tr. 3). Không có RIS, không có sensing và truyền thông đồng thời.
+- **Công thức/ý chính:** OFDM S(n) = Σ X(k)e^{j2πkn/N} (Eq. 1, tr. 1). Pha của sóng mang n kênh m là φ_{m,n} = 2π d_x (m−1) sin(θ_n)/λ (Eq. 5, tr. 2), cho phép quét mỗi sóng mang theo hướng khác. Kiến trúc single-DDS: một DDS tạo tín hiệu đơn tần, qua FIFO bất đồng bộ đưa vào IFFT (tr. 3). Pha tra từ file .coe vào M FIFO độ sâu N (tr. 3). f_H = N·f_L (tr. 3). Kết quả: băng 80 MHz được chia cho hai hướng −20° và 45° (tr. 4).
+- **Hạn chế:** Kết quả là dữ liệu bắt bằng ILA rồi xử lý FFT 2D trong MATLAB (tr. 4), không phát RF và không đo trên không. Tác giả nêu tài nguyên cao do dùng N khối FFT, BRAM lớn (tr. 5). Cấu hình động qua GUI/AXI DMA mới là hướng tương lai (tr. 3). Mô tả ZC706 là "Zynq Virtex Ultrascale FPGA" (tr. 3) mâu thuẫn với phần cứng ZC706 thông thường (chưa xác minh). Tr. 4 cho T_d = 590 µs, nhưng T_d = N_p·T_p với T_p = 8 µs cho N_p = 73,75, không nguyên (Eq. 2, tr. 2).
+- **Khoảng trống:** Không có RIS. Không có số LUT/BRAM/DSP hay độ trễ đo được, không có bit-exact. Độ rộng bit pha trong file .coe không nêu (chưa xác minh), trong khi đây là điểm cần để chuyển sang pha RIS rời rạc. ISAC mới được nêu là khả năng tiềm năng (tr. 3).
+- **Mức đọc:** toàn văn PDF `fulltext/P49.pdf` (5 trang), đã xem trang 2–3 để đọc Eq. 2–5; các mục đã đọc: tóm tắt, giới thiệu, mô hình (tr. 1–2), kiến trúc và khối phần cứng (tr. 2–3), kết quả, kết luận (tr. 4–5). Hình kết quả 4–6 chỉ đọc qua text trích xuất và chú thích.
 ### P50 — Heo et al. (2021) — `10.3390/s21196443`
 - **Giả thiết:** xử lý FFT cho radar FMCW với độ dài biến đổi 64–4096 bằng thuật toán mixed-radix, bốn kênh. Số biểu diễn là half-precision floating-point (HFP, 16 bit) để tránh suy giảm SQNR của fixed-point (tr. 3, mục 3.1).
 - **Công thức/ý chính:** kiến trúc gồm WMU (cửa sổ), BFU (butterfly), MPU (magnitude/phase), ACU (tích lũy), có RAM cho FFT, cửa sổ và tích lũy (tr. 6). Thuật toán CFAR và tích lũy RDM theo trục range/Doppler (tr. 5–6). Đơn vị arctangent (Hình 6, tr. 11). Kết quả FPGA Zynq UltraScale+: 10.891 LUT, 6.365 FF, 20 DSP; tốn gấp 1,69 lần BFU (Bảng 3, tr. 11). Thời gian windowing, 2D FFT, magnitude và tích lũy giảm 7,32 lần so với Xilinx FFT (kết luận, tr. 14).
