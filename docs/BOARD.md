@@ -7,7 +7,7 @@
 
 | Task | Gate | Owner | Status | Test Status | Test / Evidence | T1.4 Log | Commit | Last Update | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1.1 | G1 | cto-architect | Bị chặn | PASS 4/4 | Cấu trúc thư mục + git log; `docs/handoffs/T1.1.md` | EXP-T1.1-01 | 142c923 | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: —; QA CONDITIONAL 2026-12-24: thiếu remote GitHub/GitLab hoặc waiver local-only (`docs/qa/2026-12-24-T1.1-T1.3.md`) |
+| T1.1 | G1 | cto-architect | Chờ duyệt (QA) | PASS 8/8 | Remote `main` khớp local `3819a66`; 8 test + validator PASS; `docs/handoffs/T1.1.md` | EXP-T1.1-03 | 3819a66 | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: —; QA recheck CONDITIONAL: hồ sơ theo dõi cần commit/push rồi recheck (`docs/qa/2026-12-24-T1.1-T1.3.md`) |
 | T1.2 | G1 | rtl-lead | Xong | PASS 10/10 | requirements.txt + venv; pytest smoke pass; `docs/handoffs/T1.2.md` | EXP-T1.2-01 | cbda200 | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T1.1; không cài torch (mức A không ML); QA PASS 2026-12-24 |
 | T1.3 | G1 | rtl-lead | Xong | PASS 1/1 | test_cmul PASS; phiên bản Vivado/Icarus; `docs/handoffs/T1.3.md` | EXP-T1.3-01..03 | d9ab839 | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: D3; D3=Icarus 12.0; dummy chưa phải RTL sản xuất; QA PASS 2026-12-24 |
 | T1.4 | G1 | pm-scrum | Xong | PASS 4/4 | `scripts/validate_experiment_log.py`; `tests/test_T1_4_experiment_log.py`; `docs/handoffs/T1.4.md`; `docs/qa/2026-12-24-T1.4-T1.6.md` | EXP-T1.4-01 | 136ba1a | 2026-12-24 | Ước lượng: 0,5 ngày; Phụ thuộc: T1.1; QA PASS 2026-12-24; G1 chưa đóng do T1.1 bị chặn |
