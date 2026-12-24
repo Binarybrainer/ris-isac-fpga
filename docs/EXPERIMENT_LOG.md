@@ -15,7 +15,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 | --- | --- | --- | --- | --- | --- | --- |
 | EXP-T1.1-01 | 2026-12-24 | T1.1 | Python 3.12.3; pytest 9.2.0; repo local `main` | `142c923` | PASS 4/4 test cấu trúc; clone sạch (sau pull) pytest 14/14 PASS | `.venv/bin/pytest tests/test_T1_1_structure.py -q`; log tại `docs/EXPERIMENT_LOG.md` |
 | EXP-T1.1-02 | 2026-12-24 | T1.1 | `origin` GitHub HTTPS cấu hình tại local; nhánh `main`; không lưu credential | `3819a66` | BLOCKED: GitHub từ chối push vì thiếu username/token; chưa có nhánh remote được liệt kê | `git ls-remote --exit-code --heads https://github.com/Binarybrainer/ris-isac-fpga.git` (exit 2); `git push -u origin main` (authentication failed); `.venv/bin/pytest tests/test_T1_1_structure.py -q` (4 passed) |
-| EXP-T1.1-03 | 2026-12-24 | T1.1 | Remote SSH `origin`; Python 3.12.3; pytest 9.2.0; `main` | `3819a66` | PASS 8/8 tests; remote `main` trùng local HEAD; QA recheck CONDITIONAL, hồ sơ cần commit/push | `git ls-remote origin refs/heads/main`; `.venv/bin/pytest tests/test_T1_1_structure.py tests/test_T1_4_experiment_log.py -q`; validator nhật ký |
+| EXP-T1.1-03 | 2026-12-24 | T1.1 | Remote SSH `origin`; Python 3.12.3; pytest 9.2.0; `main` | `5a85f36` | PASS 8/8 tests; remote `main` trùng; QA recheck PASS; đóng T1.1 | `git ls-remote origin refs/heads/main`; `.venv/bin/pytest tests/test_T1_1_structure.py tests/test_T1_4_experiment_log.py -q`; full pytest 43/43; demo; validator |
 | EXP-T1.2-01 | 2026-12-24 | T1.2 | Python 3.12.3; `.venv`; 9 gói pin trong `requirements.txt` | `cbda200` (kiểm tra lại ở `142c923`) | `pip check`: no broken requirements; pytest 14/14 PASS; `sim/demo.py` exit 0; cài từ requirements trong clone sạch thành công | `.venv/bin/pytest --junitxml=reports/junit.xml -q`; `.venv/bin/python sim/demo.py`; `reports/junit.xml` |
 | EXP-T1.3-01 | 2026-12-24 | T1.3 | Icarus Verilog 12.0 (stable); cocotb 2.1.0; Python 3.12.3; seed `20261224` | `d9ab839` | PASS 1/1 test, 32/32 vector; 0 failure/skip | `.venv/bin/python scripts/run_t1_3_cocotb.py`; `reports/junit_t1_3.xml` |
 | EXP-T1.3-02 | 2026-12-24 | T1.3 | Vivado 2023.1 (64-bit), part `xc7a100tcsg324-1`; RTL `rtl/cmul_smoke.v` | `d9ab839` | PASS tổng hợp/opt/place/route; exit 0; `VIVADO_T1_3_CHECK_OK`; 295 LUT, 0 FF, 0 DSP, 0 BRAM (dummy); timing NA do không có ràng buộc clock | `vivado -mode batch -nojournal -nolog -source hw/tcl/check_xc7a100t.tcl`; `reports/vivado_t1_3.log`, `reports/vivado_t1_3/{utilization,timing}.rpt` |
@@ -53,9 +53,9 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 ### EXP-T1.1-03 — Xác minh push SSH
 
 - **Ngày:** 2026-12-24.
-- **Cấu hình:** Remote SSH `origin`; local branch `main`; commit `3819a66`.
-- **Kết quả:** Người dùng xác nhận push thành công; kiểm tra độc lập thấy `refs/heads/main` trên remote trùng commit local. T1.1 chuyển sang `Chờ duyệt (QA)`, chưa đánh dấu `Xong`.
-- **Bằng chứng:** `.venv/bin/pytest tests/test_T1_1_structure.py tests/test_T1_4_experiment_log.py -q` → 8 passed; `.venv/bin/python scripts/validate_experiment_log.py docs/EXPERIMENT_LOG.md` → OK; `git ls-remote origin refs/heads/main`.
+- **Cấu hình:** Remote SSH `origin`; local branch `main`; commit chứa hồ sơ QA `5a85f36`.
+- **Kết quả:** `refs/heads/main` trên remote trùng local; 8 test mục tiêu PASS, full pytest 43/43, demo và validator PASS. QA độc lập recheck kết luận PASS; T1.1 được đóng.
+- **Bằng chứng:** `.venv/bin/pytest tests/test_T1_1_structure.py tests/test_T1_4_experiment_log.py -q`; full pytest 43/43 (QA); `.venv/bin/python sim/demo.py` (QA); `.venv/bin/python scripts/validate_experiment_log.py docs/EXPERIMENT_LOG.md`; `git ls-remote origin refs/heads/main`.
 
 ### EXP-T1.2-01 — Môi trường Python cố định phiên bản
 
