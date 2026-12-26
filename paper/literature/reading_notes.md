@@ -107,11 +107,11 @@
 ## 3. ISAC cơ bản
 
 ### P17 — Sturm & Wiesbeck (2011) — `10.1109/jproc.2011.2131110`
-- **Giả thiết:** cùng băng tần cho radar và thông tin, dùng waveform phase-coded; xét yêu cầu radar dynamic range cao, DOA đa anten.
-- **Công thức/ý chính (abstract):** thiết kế waveform, xử lý radar, mô phỏng hệ thống và kết quả đo hệ RadCom.
-- **Hạn chế:** không dùng OFDM như trọng tâm và không có RIS; bài kinh điển nền tảng.
-- **Khoảng trống:** kết hợp waveform ISAC với RIS rời rạc và hiện thực FPGA.
-
+- **Giả thiết:** Bài tổng quan (invited) về RadCom (BRadCom) cho ô tô ở băng 24 GHz ISM, dùng một dạng sóng chung cho truyền thông và radar, truyền dữ liệu tùy ý mà radar vẫn xử lý được. Kênh được mô hình hóa bằng điểm tán xạ và ray-tracing; suy hao tính theo LOS; giả định khoảng cách radar tối đa 200 m (mục IV.C, tr. 14).
+- **Công thức/ý chính:** Tín hiệu đơn sóng mang (1) x(t) = Σ a(i) g(t − iT) (tr. 4); OFDM (2) với sóng mang f_n = n/T (3) (tr. 4–5); phương trình radar (35), truyền thông (36), SNR (37), tầm cực đại (38)–(40) (tr. 21–22). Xử lý OFDM theo ký hiệu điều chế cho Doppler, độ lợi xử lý G_P = N_c·N_sym (27) (tr. 13). Ước lượng góc MUSIC với 4 anten (mục V, tr. 18–20). Kết luận: OFDM cho dải động cao, độc lập dữ liệu; DSSS cho đa người dùng (mục VII, tr. 23).
+- **Hạn chế:** DSSS giới hạn dải động khoảng 40 dB và tích phân bị giới hạn bởi Doppler; ước lượng vận tốc rất tốn tính toán (mục III, tr. 10). OFDM kiểu tương quan có mơ hồ Doppler (tr. 10). DBF số hóa đòi hỏi tính toán rất lớn (tr. 18). MUSIC phức tạp hơn do phân rã riêng (tr. 21). Tầm radar DSSS thấp hơn OFDM (bảng 4, tr. 22). Chưa xác minh chi tiết hiệu năng demonstrator (tr. 16).
+- **Khoảng trống:** Bài không có RIS: tìm "reconfigurable", "RIS", "intelligent reflecting" không có kết quả đúng (chỉ khớp chữ trong tên tác giả). Không có pha rời rạc, không có tài nguyên hay độ trễ FPGA, không có định dạng số cố định hay bit-exact; demonstrator đo đường thực không phải FPGA thời gian thực.
+- **Mức đọc:** toàn văn PDF `fulltext/P17.pdf`; các mục đã đọc: tóm tắt, giới thiệu, mục II (phương trình 1–3), III và IV (đọc kỹ phần tóm tắt và công thức), V, VI, VII; tham khảo đọc lướt. Đọc lướt: III.B–C, IV.B, IV.D.
 ### P18 — Liu et al. (2020) — `10.1109/tcomm.2020.2973976`
 - **Giả thiết:** BS massive MIMO mmWave dùng kiến trúc lai analog-số (HAD, N_RF chuỗi RF nhỏ hơn Nt), phục vụ UE đa anten và đồng thời dò K mục tiêu; một phần mục tiêu cũng là tán xạ của kênh truyền thông; TDD. Mô phỏng: Nt = 64, N_RF = 16, Nr = 10, K = 8, L = 4 (Mục VIII).
 - **Công thức/ý chính:** Mô hình echo radar Eq. (1), (3) và kênh mmWave Saleh–Valenzuela Eq. (4) (tr. 10). Giai đoạn 1 (Mục V, tr. 12): pilot LFM trực giao với ma trận hiệp phương sai R_s = (P/Nt)I (Eq. 10), cho beampattern đẳng hướng Eq. (11) để dò toàn không gian và ước lượng kênh. Giai đoạn 2 (Mục VI): thiết kế F_RF, F_BB để tạo chùm hướng tới mục tiêu và cân bằng kênh, với ràng buộc modulus đơn vị trên F_RF không lồi (tr. 12). Giai đoạn 3 (Mục VII): theo dõi góc mục tiêu và giải mã UL bằng SIC.
