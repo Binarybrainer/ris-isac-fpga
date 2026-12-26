@@ -60,16 +60,16 @@
 | T4.30 | G4 | isac-scientist | Chưa bắt đầu | - | Hình bổ sung (a)–(h) từ script | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T4.21, T4.22, T4.15 |
 | T5.1 | G5 | cto-architect | Chưa bắt đầu | - | Sơ đồ khối 8 khối (hình) | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T4.19 |
 | T5.2 | G5 | cto-architect | Chưa bắt đầu | - | Phân chia FPGA/PC + ADR | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T5.1 |
-| T5.3 | G5 | dt-quant-lead | Chưa bắt đầu | - | fixedpoint/ mô hình fixed-point | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T5.2 |
-| T5.4 | G5 | dt-quant-lead | Chưa bắt đầu | - | Quét bit-width + SQNR/BER/RMSE | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T5.3 |
+| T5.3 | G5 | dt-quant-lead | Chờ duyệt (QA) | PASS 2060/2060; pytest 6/6 | fixedpoint/ mô hình fixed-point | - | - | 2026-12-26 | Handoff docs/handoffs/T5.3.md; bằng chứng ở ~/isac-ris-fpga; Ước lượng: 3 ngày; Phụ thuộc: T5.2 |
+| T5.4 | G5 | dt-quant-lead | Đang làm | — | Quét bit-width + SQNR/BER/RMSE | - | - | 2026-12-26 | Phân tích giải tích 9/11 bit; chưa quét SQNR/BER; handoff docs/handoffs/T5.4.md |
 | T5.5 | G5 | dt-quant-lead | Chưa bắt đầu | - | Bảng bit-width chốt | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T5.4 |
 | T5.6 | G5 | dt-quant-lead | Chưa bắt đầu | - | Thay chia/căn bằng LUT/CORDIC | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T5.5 |
-| T5.7 | G5 | dt-quant-lead | Chưa bắt đầu | - | tb/vectors golden .npy/.hex + test | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T5.5 |
+| T5.7 | G5 | dt-quant-lead | Chờ duyệt (QA) | PASS 2060/2060; mutation FAIL | tb/vectors golden .npy/.hex + test | - | - | 2026-12-26 | Handoff docs/handoffs/T5.7.md; vector .hex (PLAN ghi .npy); Ước lượng: 2 ngày; Phụ thuộc: T5.5 |
 | T5.8 | G5 | dt-quant-lead | Chưa bắt đầu | - | Ước lượng DSP/BRAM so XC7A100T | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T5.5 |
 | T6.1 | G6 | cto-architect | Chưa bắt đầu | - | Đối chiếu tài nguyên XC7A100T (D1 đã chốt) | - | - | 2026-12-24 | Ước lượng: 0 (đã xong) ngày; Phụ thuộc: T5.8 |
 | T6.2 | G6 | rtl-lead | Chưa bắt đầu | - | Script Tcl dựng dự án + IP | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T6.1 |
 | T6.3 | G6 | rtl-lead | Chưa bắt đầu | - | Quy ước AXI-Stream/AXI-Lite | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T6.2 |
-| T6.4 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/cmul + cocotb test_cmul PASS | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T6.3, T5.7 |
+| T6.4 | G6 | rtl-lead | Chờ duyệt (QA) | PASS tb_cmul (Verilog) | rtl/cmul + cocotb test_cmul PASS | - | - | 2026-12-26 | Handoff docs/handoffs/T6.4.md; chưa có cocotb test_cmul; Ước lượng: 3 ngày; Phụ thuộc: T6.3, T5.7 |
 | T6.5 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/fft + test SQNR | - | - | 2026-12-24 | Ước lượng: 5 ngày; Phụ thuộc: T6.4 |
 | T6.6 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/ofdm + test vector Python | - | - | 2026-12-24 | Ước lượng: 5 ngày; Phụ thuộc: T6.5 |
 | T6.7 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/range_doppler + test RD map | - | - | 2026-12-24 | Ước lượng: 6 ngày; Phụ thuộc: T6.6 |
@@ -79,11 +79,11 @@
 | T6.11 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/ris_ctrl + test shift register/latch | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T6.10 |
 | T6.12 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/pc_if + test DMA/BRAM | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T6.8 |
 | T6.13 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/sync + test cập nhật trong CP/khung | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T6.6 |
-| T6.14 | G6 | rtl-lead | Chưa bắt đầu | - | CI cocotb tất cả khối PASS/FAIL | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: từng khối |
-| T6.15 | G6 | rtl-lead | Chưa bắt đầu | - | Vivado WNS/WHS ≥0 + CDC | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T6.12 |
-| T6.16 | G6 | rtl-lead | Chưa bắt đầu | - | Vivado report LUT/FF/DSP/BRAM/power | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T6.15 |
+| T6.14 | G6 | rtl-lead | Chờ duyệt (QA) | pytest 6 passed | CI cocotb tất cả khối PASS/FAIL | - | - | 2026-12-26 | Handoff docs/handoffs/T6.14.md; chưa có CI; Ước lượng: 2 ngày; Phụ thuộc: từng khối |
+| T6.15 | G6 | rtl-lead | Chờ duyệt (QA) | WNS 2.084 ns / WHS 0.144 ns; timing met | Vivado WNS/WHS ≥0 + CDC | - | - | 2026-12-26 | Handoff docs/handoffs/T6.15.md; chưa đánh giá CDC; Ước lượng: 3 ngày; Phụ thuộc: T6.12 |
+| T6.16 | G6 | rtl-lead | Chờ duyệt (QA) | LUT 98, FF 115, DSP 0, BRAM 0 | Vivado report LUT/FF/DSP/BRAM/power | - | - | 2026-12-26 | Handoff docs/handoffs/T6.16.md; chưa có báo cáo công suất; Ước lượng: 2 ngày; Phụ thuộc: T6.15 |
 | T7.1 | G6 | hil-integrator | Chưa bắt đầu | - | tb/ tự động sinh vector + chạy RTL + so | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T6.14 |
-| T7.2 | G6 | hil-integrator | Chưa bắt đầu | - | scripts/mismatch.py → mismatch_rate | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T7.1 |
+| T7.2 | G6 | hil-integrator | Chờ duyệt (QA) | mismatch 0/2060 | scripts/mismatch.py → mismatch_rate | - | - | 2026-12-26 | Handoff docs/handoffs/T7.2.md; chưa có scripts/mismatch.py; Ước lượng: 2 ngày; Phụ thuộc: T7.1 |
 | T7.3 | G6 | hil-integrator | Chưa bắt đầu | - | 1000 kịch bản, báo cáo lệch | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T7.2 |
 | T7.4 | G6 | hil-integrator | Chưa bắt đầu | - | Test biên bão hòa/tràn/0/mất khung | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T7.3 |
 | T7.5 | G6 | hil-integrator | Chưa bắt đầu | - | So BER/RMSE RTL vs float | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T7.4 |
