@@ -43,3 +43,29 @@ def test_T2_3_notes_have_no_fabricated_formula_claims_for_abstract_only() -> Non
     # Các bài không nêu công thức trong abstract phải nói rõ thay vì bịa công thức.
     for phrase in ("không nêu công thức cụ thể trong abstract", "abstract không nêu công thức"):
         assert phrase in text
+
+
+def _entries(text: str) -> dict[str, str]:
+    parts = re.split(r"(?m)^(?=### P\d{2} —)", text)
+    out: dict[str, str] = {}
+    for p in parts:
+        m = re.match(r"### (P\d{2}) —", p)
+        if m:
+            out[m.group(1)] = p
+    return out
+
+
+def test_T2_3_each_entry_has_one_reading_level_and_fulltext_citation() -> None:
+    entries = _entries(NOTES.read_text(encoding="utf-8"))
+    assert len(entries) == 50
+    for pid, block in entries.items():
+        assert block.count("- **Mức đọc:**") == 1, f"{pid}: cần đúng một dòng Mức đọc"
+        if "chưa đọc toàn văn PDF" not in block:
+            assert f"fulltext/{pid}.pdf" in block, f"{pid}: thiếu trích dẫn fulltext/{pid}.pdf"
+
+
+def test_T2_3_header_count_matches_entries() -> None:
+    text = NOTES.read_text(encoding="utf-8")
+    entries = _entries(text)
+    assert "50/50 bài đã được **đọc toàn văn PDF**" in text
+    assert len(entries) == 50
