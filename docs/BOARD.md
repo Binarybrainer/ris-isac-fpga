@@ -61,7 +61,7 @@
 | T5.1 | G5 | cto-architect | Chưa bắt đầu | - | Sơ đồ khối 8 khối (hình) | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T4.19 |
 | T5.2 | G5 | cto-architect | Chưa bắt đầu | - | Phân chia FPGA/PC + ADR | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T5.1 |
 | T5.3 | G5 | dt-quant-lead | Chờ duyệt (QA) | PASS 2060/2060; pytest 6/6 | fixedpoint/ mô hình fixed-point | - | - | 2026-12-26 | Handoff docs/handoffs/T5.3.md; bằng chứng ở ~/isac-ris-fpga; Ước lượng: 3 ngày; Phụ thuộc: T5.2 |
-| T5.4 | G5 | dt-quant-lead | Đang làm | — | Quét bit-width + SQNR/BER/RMSE | - | - | 2026-12-26 | Phân tích giải tích 9/11 bit; chưa quét SQNR/BER; handoff docs/handoffs/T5.4.md |
+| T5.4 | G5 | dt-quant-lead | Đang làm | — | Quét bit-width + SQNR/BER/RMSE | - | - | 2026-12-26 | Phân tích giải tích 9/11 bit; chưa quét SQNR/BER; handoff docs/handoffs/T5.4.md; Ước lượng: 4 ngày; Phụ thuộc: T5.3 |
 | T5.5 | G5 | dt-quant-lead | Chưa bắt đầu | - | Bảng bit-width chốt | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T5.4 |
 | T5.6 | G5 | dt-quant-lead | Chưa bắt đầu | - | Thay chia/căn bằng LUT/CORDIC | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T5.5 |
 | T5.7 | G5 | dt-quant-lead | Chờ duyệt (QA) | PASS 2060/2060; mutation FAIL | tb/vectors golden .npy/.hex + test | - | - | 2026-12-26 | Handoff docs/handoffs/T5.7.md; vector .hex (PLAN ghi .npy); Ước lượng: 2 ngày; Phụ thuộc: T5.5 |
