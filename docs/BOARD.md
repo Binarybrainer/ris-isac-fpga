@@ -69,7 +69,7 @@
 | T6.1 | G6 | cto-architect | Chưa bắt đầu | - | Đối chiếu tài nguyên XC7A100T (D1 đã chốt) | - | - | 2026-12-24 | Ước lượng: 0 (đã xong) ngày; Phụ thuộc: T5.8 |
 | T6.2 | G6 | rtl-lead | Chưa bắt đầu | - | Script Tcl dựng dự án + IP | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T6.1 |
 | T6.3 | G6 | rtl-lead | Chưa bắt đầu | - | Quy ước AXI-Stream/AXI-Lite | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T6.2 |
-| T6.4 | G6 | rtl-lead | Chờ duyệt (QA) | PASS tb_cmul (Verilog) | rtl/cmul + cocotb test_cmul PASS | - | - | 2026-12-26 | Handoff docs/handoffs/T6.4.md; chưa có cocotb test_cmul; Ước lượng: 3 ngày; Phụ thuộc: T6.3, T5.7 |
+| T6.4 | G6 | rtl-lead | Đang làm | PASS tb_cmul (Verilog) | rtl/cmul + cocotb test_cmul PASS | - | - | 2026-12-26 | BLOCK theo QA 2026-12-26 (docs/qa/2026-12-26-T5.3-T7.2.md); Handoff docs/handoffs/T6.4.md; chưa có cocotb test_cmul; Ước lượng: 3 ngày; Phụ thuộc: T6.3, T5.7 |
 | T6.5 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/fft + test SQNR | - | - | 2026-12-24 | Ước lượng: 5 ngày; Phụ thuộc: T6.4 |
 | T6.6 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/ofdm + test vector Python | - | - | 2026-12-24 | Ước lượng: 5 ngày; Phụ thuộc: T6.5 |
 | T6.7 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/range_doppler + test RD map | - | - | 2026-12-24 | Ước lượng: 6 ngày; Phụ thuộc: T6.6 |
@@ -79,7 +79,7 @@
 | T6.11 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/ris_ctrl + test shift register/latch | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T6.10 |
 | T6.12 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/pc_if + test DMA/BRAM | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T6.8 |
 | T6.13 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/sync + test cập nhật trong CP/khung | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T6.6 |
-| T6.14 | G6 | rtl-lead | Chờ duyệt (QA) | pytest 6 passed | CI cocotb tất cả khối PASS/FAIL | - | - | 2026-12-26 | Handoff docs/handoffs/T6.14.md; chưa có CI; Ước lượng: 2 ngày; Phụ thuộc: từng khối |
+| T6.14 | G6 | rtl-lead | Đang làm | pytest 6 passed | CI cocotb tất cả khối PASS/FAIL | - | - | 2026-12-26 | BLOCK theo QA 2026-12-26 (docs/qa/2026-12-26-T5.3-T7.2.md); Handoff docs/handoffs/T6.14.md; chưa có CI; Ước lượng: 2 ngày; Phụ thuộc: từng khối |
 | T6.15 | G6 | rtl-lead | Chờ duyệt (QA) | WNS 2.084 ns / WHS 0.144 ns; timing met | Vivado WNS/WHS ≥0 + CDC | - | - | 2026-12-26 | Handoff docs/handoffs/T6.15.md; chưa đánh giá CDC; Ước lượng: 3 ngày; Phụ thuộc: T6.12 |
 | T6.16 | G6 | rtl-lead | Chờ duyệt (QA) | LUT 98, FF 115, DSP 0, BRAM 0 | Vivado report LUT/FF/DSP/BRAM/power | - | - | 2026-12-26 | Handoff docs/handoffs/T6.16.md; chưa có báo cáo công suất; Ước lượng: 2 ngày; Phụ thuộc: T6.15 |
 | T7.1 | G6 | hil-integrator | Chưa bắt đầu | - | tb/ tự động sinh vector + chạy RTL + so | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T6.14 |
