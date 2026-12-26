@@ -1,5 +1,5 @@
 // Self-checking testbench for cmul (pipelined). Expected: output = product of inputs,
-// visible DLAT=2 edges after the input sample is applied. Prints PASS/FAIL.
+// visible DLAT=3 edges after the input sample is applied. Prints PASS/FAIL.
 `timescale 1ns/1ps
 module tb_cmul;
     localparam DLAT = 3;

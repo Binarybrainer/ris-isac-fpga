@@ -1,7 +1,7 @@
 """cocotb test for rtl/cmul.v (T6.4): bit-exact against a Python complex product.
 
 Run: python tests/cocotb/test_cmul.py   (needs cocotb 2.x and iverilog)
-Output of cmul is checked DLAT=2 edges after each input sample is applied.
+Output of cmul is checked DLAT=3 edges after each input sample is applied.
 """
 import random
 from pathlib import Path
