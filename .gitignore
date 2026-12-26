@@ -1,3 +1,5 @@
+build/
+tests/cocotb/results.xml
 __pycache__/
 *.py[cod]
 .pytest_cache/
