@@ -80,8 +80,8 @@
 | T6.12 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/pc_if + test DMA/BRAM | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T6.8 |
 | T6.13 | G6 | rtl-lead | Chưa bắt đầu | - | rtl/sync + test cập nhật trong CP/khung | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T6.6 |
 | T6.14 | G6 | rtl-lead | Chờ duyệt (QA) | scripts/ci.sh ALL PASS (chạy tay) | CI cocotb tất cả khối PASS/FAIL | - | - | 2026-12-26 | Handoff docs/handoffs/T6.14.md; chưa có CI tự động; commit 3ef7522 |
-| T6.15 | G6 | rtl-lead | Chờ duyệt (QA) | WNS 2.084 ns / WHS 0.144 ns; timing met | Vivado WNS/WHS ≥0 + CDC | - | - | 2026-12-26 | Handoff docs/handoffs/T6.15.md; chưa đánh giá CDC; Ước lượng: 3 ngày; Phụ thuộc: T6.12 |
-| T6.16 | G6 | rtl-lead | Chờ duyệt (QA) | LUT 98, FF 115, DSP 0, BRAM 0 | Vivado report LUT/FF/DSP/BRAM/power | - | - | 2026-12-26 | Handoff docs/handoffs/T6.16.md; chưa có báo cáo công suất; Ước lượng: 2 ngày; Phụ thuộc: T6.15 |
+| T6.15 | G6 | rtl-lead | Chờ duyệt (QA) | WNS 2.733 ns / WHS 0.131 ns; CDC: không cảnh báo | Vivado WNS/WHS ≥0 + CDC | - | - | 2026-12-26 | Handoff docs/handoffs/T6.15.md; chưa nạp lại bản vòng cuối |
+| T6.16 | G6 | rtl-lead | Chờ duyệt (QA) | LUT 127, FF 177, DSP 2, BRAM 0; công suất 0.103 W (Medium) | Vivado report LUT/FF/DSP/BRAM/power | - | - | 2026-12-26 | Handoff docs/handoffs/T6.16.md; DSP 2 là ngoại lệ PM |
 | T7.1 | G6 | hil-integrator | Chưa bắt đầu | - | tb/ tự động sinh vector + chạy RTL + so | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T6.14 |
 | T7.2 | G6 | hil-integrator | Chờ duyệt (QA) | mismatch 0/2060 | scripts/mismatch.py → mismatch_rate | - | - | 2026-12-26 | Handoff docs/handoffs/T7.2.md; chưa có scripts/mismatch.py; Ước lượng: 2 ngày; Phụ thuộc: T7.1 |
 | T7.3 | G6 | hil-integrator | Chưa bắt đầu | - | 1000 kịch bản, báo cáo lệch | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T7.2 |
