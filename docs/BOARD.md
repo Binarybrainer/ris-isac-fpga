@@ -34,25 +34,25 @@
 | T4.4 | G4 | isac-scientist | Xong | 9 passed | sim/radar.py, tests/test_T4_4_radar.py; `docs/handoffs/T4.4.md` | EXP-T4.4-02 | 0e1d03e | 2026-12-27 | Ước lượng theo PLAN; QA lần 4 PASS, xem `docs/qa/2026-12-27-T4-r4.md`; QA độc lập; T4.7 hồi quy. |
 | T4.5 | G4 | isac-scientist | Chờ duyệt (QA) | 6 passed | sim/estimation.py, tests/test_T4_5_estimation.py; `docs/handoffs/T4.5.md` | EXP-T4.5-01 | d259196 | 2026-12-27 | Ước lượng theo PLAN; QA lần 4 CONDITIONAL (nhãn đã sửa ở 4ec1df1), xem `docs/qa/2026-12-27-T4-r4.md`; QA độc lập; T4.10 RMSE vs CRB. |
 | T4.6 | G4 | isac-scientist | Chờ duyệt (QA) | 11 passed | sim/metrics.py, tests/test_T4_6_metrics.py; `docs/handoffs/T4.6.md` | EXP-T4.6-01 | fb2632e, 462279b | 2026-12-27 | Ước lượng theo PLAN; QA lần 4 CONDITIONAL (nhãn đã sửa ở 4ec1df1), xem `docs/qa/2026-12-27-T4-r4.md`; QA độc lập; T4.10 dùng CRB. |
-| T4.7 | G4 | isac-scientist | Chưa bắt đầu | - | pytest hồi quy seed cố định | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T4.6 |
+| T4.7 | G4 | isac-scientist | Chờ duyệt (QA) | PASS 4/4 | pytest hồi quy seed cố định; `docs/handoffs/T4.7.md` | EXP-T4.7-01 | 66aa538 | 2026-12-27 | Ước lượng: 2 ngày; Phụ thuộc: T4.6; QA CONDITIONAL |
 | T4.8 | G4 | isac-scientist | Xong | 8 passed; b=1..4 khớp −3,92; −0,91; −0,22; −0,056 dB | tests/test_T4_8_sinc2.py; `docs/handoffs/T4.8.md` | EXP-T4.8-01 | 41abe94 | 2026-12-27 | Ước lượng theo PLAN; QA lần 4 PASS, xem `docs/qa/2026-12-27-T4-r4.md`; QA độc lập. |
 | T4.9 | G4 | isac-scientist | Xong | 2 passed; độ dốc log-log 2,0000 | tests/test_T4_9_gain.py; `docs/handoffs/T4.9.md` | EXP-T4.9-01 | 9f6d067 | 2026-12-27 | Ước lượng theo PLAN; QA lần 4 PASS, xem `docs/qa/2026-12-27-T4-r4.md`; QA độc lập. |
-| T4.10 | G4 | isac-scientist | Chưa bắt đầu | - | Test RMSE vs CRB | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T4.5 |
+| T4.10 | G4 | isac-scientist | Chờ duyệt (QA) | PASS 3/3 | Test RMSE vs CRB; `docs/handoffs/T4.10.md` | EXP-T4.10-01 | 66aa538 | 2026-12-27 | Ước lượng: 2 ngày; Phụ thuộc: T4.5; QA CONDITIONAL |
 | T4.11 | G4 | isac-scientist | Chưa bắt đầu | - | Validation notebook | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T4.8–T4.10 |
-| T4.12 | G4 | isac-scientist | Chưa bắt đầu | - | Baseline pha ngẫu nhiên | - | - | 2026-12-24 | Ước lượng: 0,5 ngày; Phụ thuộc: T4.3 |
-| T4.13 | G4 | isac-scientist | Chưa bắt đầu | - | Baseline căn pha + lượng tử hóa | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T4.12 |
-| T4.14 | G4 | isac-scientist | Chưa bắt đầu | - | Baseline codebook/beam sweeping | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T4.13 |
+| T4.12 | G4 | isac-scientist | Chờ duyệt (QA) | PASS 3/3 | Baseline pha ngẫu nhiên; `docs/handoffs/T4.12.md` | EXP-T4.12-01 | 66aa538 | 2026-12-27 | Ước lượng: 0,5 ngày; Phụ thuộc: T4.3; QA CONDITIONAL |
+| T4.13 | G4 | isac-scientist | Chờ duyệt (QA) | PASS 5/5 | Baseline căn pha + lượng tử hóa; `docs/handoffs/T4.13.md` | EXP-T4.13-01 | 66aa538 | 2026-12-27 | Ước lượng: 1 ngày; Phụ thuộc: T4.12; QA CONDITIONAL |
+| T4.14 | G4 | isac-scientist | Chờ duyệt (QA) | 8 passed, 2 xfailed | sim/codebook.py, tests/test_T4_14_codebook.py; `docs/handoffs/T4.14.md` | EXP-T4.14-01 | - | 2026-12-27 | Ước lượng: 2 ngày; Phụ thuộc: T4.13; QA CONDITIONAL; chưa commit; kênh chính LoS chọn hậu nghiệm; ngưỡng [Giả định]; phát hiện random-phase vi phạm ở os=2,4 |
 | T4.15 | G4 | isac-scientist | Chưa bắt đầu | - | sim/proposed.py coordinate descent + test | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T4.14 |
 | T4.16 | G4 | isac-scientist | Chưa bắt đầu | - | J(phi) + quét w → Pareto | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T4.15 |
 | T4.17 | G4 | isac-scientist | Chưa bắt đầu | - | AO/SDR (cvxpy) upper bound | - | - | 2026-12-24 | Ước lượng: 5 ngày; Phụ thuộc: T4.15 |
 | T4.18 | G4 | isac-scientist | Chưa bắt đầu | - | Monte Carlo ≥500–1000 + CI | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T4.16 |
 | T4.19 | G4 | isac-scientist | Chưa bắt đầu | - | Bộ thí nghiệm chính cho bài báo | - | - | 2026-12-24 | Ước lượng: 5 ngày; Phụ thuộc: T4.18 |
-| T4.20 | G4 | isac-scientist | Chưa bắt đầu | - | sim/impairments.py RIS sai lệch | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T4.3 |
-| T4.21 | G4 | isac-scientist | Chưa bắt đầu | - | Coupling + phụ thuộc góc tới | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T4.20 |
+| T4.20 | G4 | isac-scientist | Chờ duyệt (QA) | PASS 27/27 | sim/impairments.py RIS sai lệch; `docs/handoffs/T4.20.md` | EXP-T4.20-01 | chưa commit (code trong 088fd3f; delta/drift/sweep chưa commit) | 2026-12-27 | Ước lượng: 3 ngày; Phụ thuộc: T4.3; QA lại PASS; chờ PM chốt Xong sau commit |
+| T4.21 | G4 | isac-scientist | Chờ duyệt (QA) | PASS 10/10 | Coupling + phụ thuộc góc tới; `docs/handoffs/T4.21.md` | EXP-T4.21-01 | chưa commit (code trong 088fd3f; sửa sau chưa commit) | 2026-12-27 | Ước lượng: 4 ngày; Phụ thuộc: T4.20; QA lại PASS; chờ PM chốt Xong sau commit |
 | T4.22 | G4 | isac-scientist | Chưa bắt đầu | - | Kênh chuẩn 38.901/ray tracing + clutter | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T4.2, T3.1 |
-| T4.23 | G4 | isac-scientist | Chưa bắt đầu | - | Mô hình lỗi BS/SDR (datasheet/giả định) | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T4.1 |
+| T4.23 | G4 | isac-scientist | Chờ duyệt (QA) | PASS 75/75 | Mô hình lỗi BS/SDR (datasheet/giả định); `docs/handoffs/T4.23.md` | EXP-T4.23-01 | chưa commit (code trong 088fd3f; sửa sau chưa commit) | 2026-12-27 | Ước lượng: 4 ngày; Phụ thuộc: T4.1; QA lại PASS; chờ PM chốt Xong sau commit |
 | T4.24 | G4 | isac-scientist | Chưa bắt đầu | - | Sai số điều khiển RIS (jitter/mất lệnh) | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T4.20, T4.15 |
-| T4.25 | G4 | isac-scientist | Chưa bắt đầu | - | Sai số ước lượng kênh từ pilot | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T4.5 |
+| T4.25 | G4 | isac-scientist | Chờ duyệt (QA) | PASS 6/6 | Sai số ước lượng kênh từ pilot; `docs/handoffs/T4.25.md` | EXP-T4.25-01 | chưa commit (code trong 088fd3f; sửa sau chưa commit) | 2026-12-27 | Ước lượng: 2 ngày; Phụ thuộc: T4.5; QA lại PASS; chờ PM chốt Xong sau commit |
 | T4.26 | G4 | isac-scientist | Chưa bắt đầu | - | Báo cáo phân vị p10/mean | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T4.18 |
 | T4.27 | G4 | isac-scientist | Chưa bắt đầu | - | Bảng ngân sách sai lệch dB | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T4.20–T4.26 |
 | T4.28 | G4 | isac-scientist | Chưa bắt đầu | - | Test twin sai, p10 ≥80% | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T4.26 |
@@ -60,8 +60,8 @@
 | T4.30 | G4 | isac-scientist | Chưa bắt đầu | - | Hình bổ sung (a)–(h) từ script | - | - | 2026-12-24 | Ước lượng: 4 ngày; Phụ thuộc: T4.21, T4.22, T4.15 |
 | T5.1 | G5 | cto-architect | Chưa bắt đầu | - | Sơ đồ khối 8 khối (hình) | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T4.19 |
 | T5.2 | G5 | cto-architect | Chưa bắt đầu | - | Phân chia FPGA/PC + ADR | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T5.1 |
-| T5.3 | G5 | dt-quant-lead | Chờ duyệt (QA) | PASS 2060/2060; pytest 6/6 | fixedpoint/ mô hình fixed-point | - | - | 2026-12-26 | Handoff docs/handoffs/T5.3.md; bằng chứng ở ~/isac-ris-fpga; Ước lượng: 3 ngày; Phụ thuộc: T5.2 |
-| T5.4 | G5 | dt-quant-lead | Đang làm | — | Quét bit-width + SQNR/BER/RMSE | - | - | 2026-12-26 | Phân tích giải tích 9/11 bit; chưa quét SQNR/BER; handoff docs/handoffs/T5.4.md; Ước lượng: 4 ngày; Phụ thuộc: T5.3 |
+| T5.3 | G5 | dt-quant-lead | Chờ duyệt (QA) | PASS 2060/2060; pytest 6/6 | fixedpoint/ mô hình fixed-point | - | - | 2026-12-26 | Handoff docs/handoffs/T5.3.md; bằng chứng ở ~/isac-ris-fpga; Ước lượng: 3 ngày; Phụ thuộc: T5.2; Quyết định ADR-003: FFT trong phạm vi |
+| T5.4 | G5 | dt-quant-lead | Đang làm | — | Quét bit-width + SQNR/BER/RMSE | - | - | 2026-12-26 | Phân tích giải tích 9/11 bit; chưa quét SQNR/BER; handoff docs/handoffs/T5.4.md; Ước lượng: 4 ngày; Phụ thuộc: T5.3; RQ2: AND (ADR-003) |
 | T5.5 | G5 | dt-quant-lead | Chưa bắt đầu | - | Bảng bit-width chốt | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T5.4 |
 | T5.6 | G5 | dt-quant-lead | Chưa bắt đầu | - | Thay chia/căn bằng LUT/CORDIC | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T5.5 |
 | T5.7 | G5 | dt-quant-lead | Chờ duyệt (QA) | PASS 2060/2060; mutation FAIL | tb/vectors golden .npy/.hex + test | - | - | 2026-12-26 | Handoff docs/handoffs/T5.7.md; vector .hex (PLAN ghi .npy); Ước lượng: 2 ngày; Phụ thuộc: T5.5 |
