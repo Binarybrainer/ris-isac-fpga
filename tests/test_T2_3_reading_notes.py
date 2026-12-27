@@ -101,3 +101,9 @@ def test_T2_3_header_count_matches_entries() -> None:
     flagged = [pid for pid, b in entries.items() if NO_PDF_TAG in b]
     assert flagged == [], f"Mục còn nhãn chưa kiểm chứng: {flagged}"
     assert "**P19 đọc toàn bộ text layer trừ tài liệu tham khảo**" in text
+
+
+def test_T2_3_no_review_or_process_wording_in_notes():
+    text = (Path(__file__).resolve().parents[1] / "paper/literature/reading_notes.md").read_text(encoding="utf-8")
+    for phrase in ["ghi chú cũ", "Đã sửa", "Lập luận cũ", "Đối chiếu bản cũ", "chấp nhận đọc", "xác nhận ghi chú"]:
+        assert phrase not in text, phrase
