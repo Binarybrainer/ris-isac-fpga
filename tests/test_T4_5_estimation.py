@@ -1,4 +1,14 @@
-"""Kiem tra T4.5: sim/estimation.py (LS/MMSE, range-Doppler FFT)."""
+"""Kiem tra T4.5: sim/estimation.py (LS/MMSE, range-Doppler FFT).
+
+Nguon nguong:
+  - 0,5 bin (RD va goc): gioi han lam tron cua luoi FFT (ly thuyet); sai so thuc do ~0,23 bin.
+    Cau hinh SNR 30 dB, 5 seed, M=32, K=256, N=16, luoi goc 64N la [Gia dinh] (chon tuy y, khong co nguon).
+  - LS khong nhieu: atol 1e-12 la sai so lam tron so thuc [Gia dinh].
+  - MMSE <= LS (SNR 0 dB, 300 lan lap, khong dem): dua tren ly thuyet MMSE toi uu ve MSE trung binh voi
+    thong ke kenh dung; 300 lan va seed 11 la [Gia dinh]. Khong co nguong thong ke (khong 4*SE), nen co the
+    nhay voi seed.
+  - Test chi kiem estimate_range_doppler (luoi nguyen + parabol); estimate_range_doppler_zp duoc kiem o T4.10.
+"""
 
 from __future__ import annotations
 

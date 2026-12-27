@@ -1,4 +1,10 @@
-"""Kiểm tra T4.6: sim/metrics.py (BER, EVM, rate, RMSE, P_d, CRB)."""
+"""Kiểm tra T4.6: sim/metrics.py (BER, EVM, rate, RMSE, P_d, CRB).
+
+Nguồn kỳ vọng: giá trị tính tay (BER 2/8, EVM 5 %, rate log2(1+γ), RMSE sqrt(4/3)) và công thức CRB
+Liu et al. 2022 Eq. 23. Dung sai rel=1e-12 là sai số làm tròn số thực ([Giả định], không có nguồn).
+Dung sai 1e-9 của Q/Q_inv và pd(0)=Pfa là [Giả định]: giới hạn hội tụ của bisection trong sim/metrics.py,
+không phải ngưỡng từ PLAN/tài liệu. Lưới p và Pfa chọn tùy ý để phủ đuôi/giữa/gần 1 ([Giả định]).
+"""
 
 from __future__ import annotations
 

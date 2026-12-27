@@ -2,7 +2,7 @@
 
 Mo hinh: M=32 ky hieu, K=256 subcarrier, Δf = 1 (don vi chuan hoa), mot muc tieu tre 37,4 bin,
 Doppler 5,3 bin (cung cau hinh T4.5). Echo tu sim/radar.simulate_echo, uoc luong tu
-sim/estimation.estimate_range_doppler (co noi suy parabol).
+sim/estimation.estimate_range_doppler_zp (luoi min pad=8 + noi suy parabol).
 
 CRB (sim/metrics.crb_delay, Liu et al. 2022 Eq. 23): CRB_tau = 1/(8 pi^2 beta^2 gamma_tot).
   - gamma_tot = M*K*10^(SNR/10): SNR tren moi mau (|a|=1, sigma2 = 10^(-SNR/10)), tong tren M*K mau.
@@ -10,13 +10,18 @@ CRB (sim/metrics.crb_delay, Liu et al. 2022 Eq. 23): CRB_tau = 1/(8 pi^2 beta^2 
     phuc chua biet, nen dung phuong sai tap trung; neu coi bien do biet thi dung trung binh binh phuong].
   - Doi don vi: CRB va RMSE tre tinh bang giay: tau = n_tau/(K*Δf).
 
-Nguong dat TRUOC khi chay (khong chon theo so do):
+LUU Y TRUNG THUC ve thu tu thoi gian: bo uoc luong BAN DAU (estimate_range_doppler, luoi nguyen + parabol)
+da bi doi sang estimate_range_doppler_zp SAU KHI thay thien lech (bias) cua no o SNR cao. Do do cac
+nguong duoi day KHONG phai "dat truoc hoan toan": bo uoc luong da duoc chinh theo ket qua do. Chi
+phan luoi SNR / so lan lap / seed la co dinh truoc khi do.
   - SNR luoi: -5, 0, 5, 10, 15, 20 dB; 200 lan lap moi SNR; seed make_rng("T4.10/snr<SNR>").
-  - Kiem 1: RMSE >= 0,5*sqrt(CRB) (ly do: uoc luong co thien lech nen khong bi chan cung boi CRB
-    theo Cramer-Rao, nhung duoi 0,5 lan la bat thuong; neu xay ra can xem lai mo hinh/uoc luong).
-  - Kiem 2: RMSE giam khi SNR tang: moi buoc RMSE[i+1] <= 1,1*RMSE[i] (dem 10 % cho sai so Monte Carlo
-    ~5 % voi 200 lan lap), va RMSE o SNR cao nhat < RMSE o SNR thap nhat.
-PLAN yeu cau "RMSE chạm gần CRB o SNR cao"; test nay KHONG dat nguong do do rieng, ket qua duoc bao cao.
+  - Kiem 1: RMSE >= 0,5*sqrt(CRB) [Gia dinh: he so 0,5 khong co nguon; la chan duoi de bat loi mo hinh
+    vi uoc luong co thien lech nen khong bi chan cung boi CRB; duoi 0,5 lan la bat thuong].
+  - Kiem 2: RMSE giam khi SNR tang: RMSE[i+1] <= 1,1*RMSE[i] [Gia dinh: 10 % la dem cho sai so Monte Carlo
+    ~5 % voi 200 lan lap, khong co nguon], va RMSE o SNR cao nhat < RMSE o SNR thap nhat.
+  - Kiem 3 (PLAN T4.10 "RMSE cham gan CRB o SNR cao"): voi SNR >= 15 dB, RMSE <= 2*sqrt(CRB). He so 2 lay
+    tu tieu chi H8 trong PLAN ("RMSE <= 2*sqrt(CRB)"), ma chinh PLAN danh dau [Gia dinh]. Gia tri do duoc
+    luc viet: ty so RMSE/sqrt(CRB) = 0,96-1,09 tren toan luoi SNR (chay `python tests/test_T4_10_rmse_crb.py`).
 """
 
 from __future__ import annotations
@@ -43,6 +48,8 @@ SNR_GRID_DB = (-5.0, 0.0, 5.0, 10.0, 15.0, 20.0)
 N_TRIALS = 200
 CRB_FLOOR = 0.5
 MONO_SLACK = 1.1
+NEAR_CRB_FACTOR = 2.0  # [Gia dinh] theo H8 trong PLAN
+HIGH_SNR_DB = 15.0
 
 
 def _wrap(err: float, period: float) -> float:
@@ -87,6 +94,16 @@ def test_rmse_decreases_with_snr() -> None:
     for a, b in zip(rmse, rmse[1:]):
         assert b <= MONO_SLACK * a, f"RMSE tang bat thuong: {a:.3e} -> {b:.3e}"
     assert rmse[-1] < rmse[0]
+
+
+def test_rmse_near_crb_at_high_snr() -> None:
+    high = [s for s in SNR_GRID_DB if s >= HIGH_SNR_DB]
+    assert high
+    for snr in high:
+        r = RESULTS[snr]
+        assert r["rmse_s"] <= NEAR_CRB_FACTOR * r["crb_s"], (
+            f"SNR {snr} dB: RMSE/sqrt(CRB) = {r['ratio']:.3g} > {NEAR_CRB_FACTOR}"
+        )
 
 
 if __name__ == "__main__":  # bao cao so do, khong dung cho assert

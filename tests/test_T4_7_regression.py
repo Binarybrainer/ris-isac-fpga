@@ -1,8 +1,8 @@
 """Kiem tra T4.7: hoi quy seed co dinh cho chuoi mo phong sim/ (waveform, channel, ris, metrics).
 
 Loai kiem tra:
-  - test_golden_*: LOAI HOI QUY (regression). Gia tri GOLDEN duoc tinh MOT LAN bang chinh
-    run_chain() voi seed co dinh, roi khoa lai. Chung KHONG kiem tra tinh dung cua cong thuc;
+  - test_golden_*: LOAI HOI QUY (regression). Gia tri golden nam o tests/golden/T4_7_golden.json,
+    do scripts/gen_golden_T4_7.py sinh tu chinh run_chain() voi seed co dinh, roi khoa lai. Chung KHONG kiem tra tinh dung cua cong thuc;
     chung chi phat hien thay doi vo y trong ma khi sua code. Doi gia tri phai la quyet dinh co chu y.
   - test_behaviour_*: kiem tra hanh vi that (khong so voi chinh no): khoi phuc OFDM, BER = 0 khi
     khong nhieu, sai so luong tu hoa pha <= pi/2^b.
@@ -10,11 +10,13 @@ Loai kiem tra:
 Tai lap: MASTER_SEED tu sim/repro.py; moi buoc dung nhan rieng qua repro.make_rng.
 Cau hinh: QPSK, M=8 ky hieu, K=64 subcarrier, CP=16, kenh 8 tap PDP exp(-l/2), RIS N=16 pha b=2 bit,
 SNR 10 dB (nhieu CN(0, sigma2) voi sigma2 = 10^(-SNR/10), Es = 1).
+Tai sinh golden: ./.venv/bin/python scripts/gen_golden_T4_7.py
 Dung sai golden: 1e-12 tuyet doi (so thuc, cung may va cung phien ban numpy).
 """
 
 from __future__ import annotations
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -39,14 +41,12 @@ N_RIS, B_BITS = 16, 2
 SNR_DB = 10.0
 TOL = 1e-12
 
-# Gia tri tham chieu, tinh bang run_chain() voi seed repro.MASTER_SEED (lenh tai lap: xem docstring).
-GOLDEN: dict[str, float] = {
-    'ber': 0.0478515625,
-    'evm_pct': 86.58026063517966,
-    'rate_bps_hz': 2.795315593120852,
-    'rmse_ls_mag': 0.20112113168197512,
-    'ris_ratio': 0.803307966167002,
-}
+# Golden luu o file tham chieu (PLAN T4.7), do scripts/gen_golden_T4_7.py sinh tu run_chain().
+GOLDEN_PATH = ROOT / "tests" / "golden" / "T4_7_golden.json"
+
+
+def load_golden() -> dict[str, float]:
+    return json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))["values"]
 
 
 def run_chain(snr_db: float | None = SNR_DB, seed: int = repro.MASTER_SEED) -> dict[str, float]:
@@ -100,10 +100,11 @@ def run_chain(snr_db: float | None = SNR_DB, seed: int = repro.MASTER_SEED) -> d
 
 
 def test_golden_values_match_reference() -> None:
-    assert GOLDEN, "GOLDEN rong: chua chot gia tri tham chieu"
+    golden = load_golden()
+    assert golden, "golden rong: chay scripts/gen_golden_T4_7.py"
     got = run_chain()
-    assert set(got) == set(GOLDEN)
-    for key, ref in GOLDEN.items():
+    assert set(got) == set(golden)
+    for key, ref in golden.items():
         assert abs(got[key] - ref) <= TOL, f"{key}: {got[key]!r} khac golden {ref!r}"
 
 

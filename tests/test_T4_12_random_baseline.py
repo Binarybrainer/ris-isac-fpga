@@ -2,7 +2,9 @@
 
 Lý thuyết: E|Σ g_n φ_n h_n|² = Σ|g_n|²|h_n|² khi φ_n độc lập đều pha (công thức,
 không phải kiểm trên dữ liệu đo). Phần Monte Carlo đi qua ris.apply_ris thật.
-Ngưỡng 4·SE (sai số chuẩn ước lượng từ mẫu) là ngưỡng thống kê đặt trước.
+Ngưỡng 4·SE (SE = sai số chuẩn ước lượng từ mẫu): [Giả định] quy ước thống kê (~99,99 % hai phía
+nếu trung bình mẫu xấp xỉ chuẩn); không có nguồn trong PLAN. Ngưỡng 5σ ở test phân bố pha cũng là
+[Giả định] cùng loại. Seed/TRIALS cố định trong file.
 """
 
 from __future__ import annotations

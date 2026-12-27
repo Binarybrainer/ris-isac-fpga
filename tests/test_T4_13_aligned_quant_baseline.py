@@ -5,6 +5,8 @@ Phân loại:
 - Hành vi thật: căn pha đi qua ris.apply_ris; tỉ lệ công suất trên lưới pha tất định.
 - Công thức hữu hạn-N (có nhãn): kênh ngẫu nhiên unit-modulus, pha lỗi độc lập
   ⇒ E[|Σ e^{je_n}|²]/N² = 1/N + (1−1/N)·sinc²(π/2^b). Đây là lý thuyết, không phải tham chiếu cứng.
+- Ngưỡng 4·SE (test hữu hạn-N): [Giả định] quy ước thống kê (~99,99 % hai phía, trung bình mẫu xấp xỉ chuẩn);
+  SE ước lượng từ mẫu; không có nguồn trong PLAN. TOL_DB = 0,01 dB: [Giả định], xem chú thích ở hằng số.
 """
 
 from __future__ import annotations
@@ -23,6 +25,9 @@ import t3_checks  # noqa: E402
 
 TWO_PI = 2.0 * np.pi
 SEED = 20240613
+# [Giả định] 0,01 dB: dung sai cho so sánh lưới tất định với sinc² (không có nguồn trong PLAN; PLAN chỉ
+# cho -3,92; -0,91; -0,22; -0,056 dB làm tròn). Được DÙNG ở test_..._matches_sinc2. Sai lệch đo: 3,5e-3 dB
+# (N=64, do hiệu ứng hữu hạn N), 8,5e-7 dB (N=4096).
 TOL_DB = 0.01
 
 

@@ -1,0 +1,14 @@
+{
+  "_meta": {
+    "generator": "scripts/gen_golden_T4_7.py (run_chain trong tests/test_T4_7_regression.py)",
+    "master_seed": 20261224,
+    "snr_db": 10.0
+  },
+  "values": {
+    "ber": 0.0478515625,
+    "evm_pct": 86.58026063517966,
+    "rate_bps_hz": 2.795315593120852,
+    "ris_ratio": 0.803307966167002,
+    "rmse_ls_mag": 0.20112113168197512
+  }
+}
