@@ -1,0 +1,63 @@
+"""Kiem tra T4.5: sim/estimation.py (LS/MMSE, range-Doppler FFT)."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "sim"))
+
+import estimation as est  # noqa: E402
+import radar as rd  # noqa: E402
+from waveform import qam_map  # noqa: E402
+
+K_CH, L_CH, DECAY = 64, 8, 2.0
+
+
+def _qpsk(n: int, seed: int) -> np.ndarray:
+    return qam_map(np.random.default_rng(seed).integers(0, 2, 2 * n), 4)
+
+
+def test_ls_noiseless_recovers_channel_exactly() -> None:
+    H = est.draw_channel(K_CH, L_CH, DECAY, np.random.default_rng(3))
+    x_p = _qpsk(K_CH, 4)
+    assert np.allclose(est.ls_estimate(x_p * H, x_p), H, atol=1e-12)
+
+
+def test_mmse_not_worse_than_ls_low_snr() -> None:
+    rng = np.random.default_rng(11)
+    R = est.freq_covariance(K_CH, L_CH, DECAY)
+    sigma2 = 1.0  # SNR tham chieu 0 dB vi E|H_k|^2 = 1
+    mse_ls = mse_mmse = 0.0
+    trials = 300
+    for t in range(trials):
+        H = est.draw_channel(K_CH, L_CH, DECAY, rng)
+        x_p = _qpsk(K_CH, 100 + t)
+        y_p = est.observe_pilot(H, x_p, sigma2, rng)
+        mse_ls += np.mean(np.abs(est.ls_estimate(y_p, x_p) - H) ** 2)
+        mse_mmse += np.mean(np.abs(est.mmse_estimate(y_p, x_p, R, sigma2) - H) ** 2)
+    assert mse_mmse / trials <= mse_ls / trials
+
+
+def test_rd_error_below_one_bin_high_snr() -> None:
+    M, K = 32, 256
+    tau_true, dop_true = 37.4, 5.3  # bin thap phan, kiem tra sai so < 1 bin
+    worst = 0.0
+    for seed in range(5):
+        X = qam_map(np.random.default_rng(seed).integers(0, 2, 2 * M * K), 4).reshape(M, K)
+        Y = rd.simulate_echo(X, [(1.0, tau_true, dop_true)], snr_db=30, rng=np.random.default_rng(50 + seed))
+        d_hat, n_hat = est.estimate_range_doppler(Y, X)
+        e_d = abs((d_hat - dop_true + M / 2) % M - M / 2)
+        e_n = abs((n_hat - tau_true + K / 2) % K - K / 2)
+        worst = max(worst, e_d, e_n)
+    assert worst < 1.0
+
+
+def test_rd_integer_bin_exact_without_refinement() -> None:
+    M, K = 32, 256
+    X = qam_map(np.random.default_rng(9).integers(0, 2, 2 * M * K), 4).reshape(M, K)
+    Y = rd.simulate_echo(X, [(1.0, 37, 5)])
+    assert est.estimate_range_doppler(Y, X, refine=False) == (5.0, 37.0)
