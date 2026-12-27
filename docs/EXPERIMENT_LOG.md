@@ -33,15 +33,15 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 | EXP-T2.4-02 | 2026-12-27 | T2.4 | Python 3.12.3; viết lại từ ghi chú toàn văn T2.3 (`reading_notes.md`); sửa tác giả P34/P35 và mô tả P02 | `c481630` | PASS 3/3 test T2.4 (độ dài, mục, trích dẫn ∈ ma trận, bảng cuối, từ khóa); chờ QA độc lập | `.venv/bin/pytest tests/test_T2_4_related_work.py -q` |
 | EXP-T2.5-01 | 2026-12-24 | T2.5 | Python 3.12.3; số đếm từ `matrix.csv` | `d7cc8f0` | PASS 2/2 test cấu trúc/số đếm; QA BLOCK cho G2 vì chưa có xác nhận người duyệt | `.venv/bin/pytest tests/test_T2_5_positioning.py -q`; `paper/literature/positioning.md`; QA recheck |
 | EXP-T2.6-01 | 2026-12-24 | T2.6 | Python 3.12.3; ADR-002 + cập nhật `PLAN.md` mục 0.2–0.3 | `e17700e` | PASS 2/2 test: ADR-002 chốt RQ1–RQ4, C1–C3, G-1–G-4, L1–L4/D1–D3; PLAN trỏ ADR-002, không đổi phạm vi mức A | `.venv/bin/pytest tests/test_T2_6_rq_contributions.py -q`; `docs/adr/ADR-002-rq-contributions.md` |
-| EXP-T3.1-01 | 2026-12-27 | T3.1 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `4c7abdd` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
-| EXP-T3.2-01 | 2026-12-27 | T3.2 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `4c7abdd` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
-| EXP-T3.3-01 | 2026-12-27 | T3.3 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `4c7abdd` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
-| EXP-T3.4-01 | 2026-12-27 | T3.4 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `4c7abdd` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
-| EXP-T3.5-01 | 2026-12-27 | T3.5 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `4c7abdd` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
-| EXP-T3.6-01 | 2026-12-27 | T3.6 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `4c7abdd` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
-| EXP-T3.7-01 | 2026-12-27 | T3.7 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `4c7abdd` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
-| EXP-T3.8-01 | 2026-12-27 | T3.8 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `4c7abdd` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
-| EXP-T3.9-01 | 2026-12-27 | T3.9 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `4c7abdd` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
+| EXP-T3.1-01 | 2026-12-27 | T3.1 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `e991865` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
+| EXP-T3.2-01 | 2026-12-27 | T3.2 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `e991865` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
+| EXP-T3.3-01 | 2026-12-27 | T3.3 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `e991865` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
+| EXP-T3.4-01 | 2026-12-27 | T3.4 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `e991865` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
+| EXP-T3.5-01 | 2026-12-27 | T3.5 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `e991865` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
+| EXP-T3.6-01 | 2026-12-27 | T3.6 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `e991865` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
+| EXP-T3.7-01 | 2026-12-27 | T3.7 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `e991865` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
+| EXP-T3.8-01 | 2026-12-27 | T3.8 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `e991865` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
+| EXP-T3.9-01 | 2026-12-27 | T3.9 | Python 3.12.3; số tham chiếu từ công thức trong `tests/test_T3_model.py` | `e991865` | PASS 5/5 test T3 (số và cấu trúc); chưa có QA độc lập | `.venv/bin/pytest tests/test_T3_model.py -q` |
 
 ## Chi tiết
 
@@ -171,7 +171,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 
 - **Ngày:** 2026-12-27.
 - **Cấu hình:** Python 3.12.3; tham số trong `paper/model/system_model.md`.
-- **Commit:** `4c7abdd`.
+- **Commit:** `e991865`.
 - **Kết quả:** Kiểm tra cấu trúc tài liệu (`test_T3_model.py`), chưa có kiểm số riêng cho hình học.
 - **Bằng chứng:** `paper/model/system_model.md`, `tests/test_T3_model.py`.
 
@@ -179,7 +179,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 
 - **Ngày:** 2026-12-27.
 - **Cấu hình:** Python 3.12.3; tham số trong `paper/model/system_model.md`.
-- **Commit:** `4c7abdd`.
+- **Commit:** `e991865`.
 - **Kết quả:** Kiểm băng thông; kênh chưa mô phỏng số.
 - **Bằng chứng:** `paper/model/system_model.md`, `tests/test_T3_model.py`.
 
@@ -187,7 +187,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 
 - **Ngày:** 2026-12-27.
 - **Cấu hình:** Python 3.12.3; tham số trong `paper/model/system_model.md`.
-- **Commit:** `4c7abdd`.
+- **Commit:** `e991865`.
 - **Kết quả:** Chưa có kiểm số; mô hình chỉ viết ở mức công thức.
 - **Bằng chứng:** `paper/model/system_model.md`, `tests/test_T3_model.py`.
 
@@ -195,7 +195,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 
 - **Ngày:** 2026-12-27.
 - **Cấu hình:** Python 3.12.3; tham số trong `paper/model/system_model.md`.
-- **Commit:** `4c7abdd`.
+- **Commit:** `e991865`.
 - **Kết quả:** Tham số chưa nạp vào mã; chưa có file cấu hình.
 - **Bằng chứng:** `paper/model/system_model.md`, `tests/test_T3_model.py`.
 
@@ -203,7 +203,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 
 - **Ngày:** 2026-12-27.
 - **Cấu hình:** Python 3.12.3; tham số trong `paper/model/system_model.md`.
-- **Commit:** `4c7abdd`.
+- **Commit:** `e991865`.
 - **Kết quả:** Đơn vị và công thức đã ghi; chưa có hàm đo.
 - **Bằng chứng:** `paper/model/system_model.md`, `tests/test_T3_model.py`.
 
@@ -211,7 +211,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 
 - **Ngày:** 2026-12-27.
 - **Cấu hình:** Python 3.12.3; tham số trong `paper/model/system_model.md`.
-- **Commit:** `4c7abdd`.
+- **Commit:** `e991865`.
 - **Kết quả:** Chưa có thuật toán giải; chỉ phát biểu.
 - **Bằng chứng:** `paper/model/system_model.md`, `tests/test_T3_model.py`.
 
@@ -219,7 +219,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 
 - **Ngày:** 2026-12-27.
 - **Cấu hình:** Python 3.12.3; tham số trong `paper/model/system_model.md`.
-- **Commit:** `4c7abdd`.
+- **Commit:** `e991865`.
 - **Kết quả:** PASS số tham chiếu; khớp mục 1.4 báo cáo ở ba mức bit.
 - **Bằng chứng:** `paper/model/system_model.md`, `tests/test_T3_model.py`.
 
@@ -227,7 +227,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 
 - **Ngày:** 2026-12-27.
 - **Cấu hình:** Python 3.12.3; tham số trong `paper/model/system_model.md`.
-- **Commit:** `4c7abdd`.
+- **Commit:** `e991865`.
 - **Kết quả:** Chưa biên dịch: không có LaTeX template; thang thời gian chưa làm.
 - **Bằng chứng:** `paper/model/system_model.md`, `tests/test_T3_model.py`.
 
@@ -235,7 +235,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 
 - **Ngày:** 2026-12-27.
 - **Cấu hình:** Python 3.12.3; tham số trong `paper/model/system_model.md`.
-- **Commit:** `4c7abdd`.
+- **Commit:** `e991865`.
 - **Kết quả:** Bảng gán RQ có; hình chưa vẽ.
 - **Bằng chứng:** `paper/model/system_model.md`, `tests/test_T3_model.py`.
 
