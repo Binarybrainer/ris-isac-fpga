@@ -30,7 +30,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 | EXP-T2.3-03 | 2026-12-27 | T2.3 | Sửa lỗi QA: 35 PDF trên máy lab (fulltext/, không commit), đối chiếu số trang bằng pdfinfo; P19 đánh dấu đọc một phần; 15 bài thiếu PDF đánh dấu chưa kiểm chứng | 8180127 (căn cứ) | Test 7/7 PASS: PDF tồn tại, số trang khớp, không nhãn mơ hồ, header 35/50 | paper/literature/reading_notes.md; tests/test_T2_3_reading_notes.py |
 | EXP-T2.3-04 | 2026-12-27 | T2.3 | Có đủ 50 PDF trên máy lab (fulltext/, không commit); đối chiếu trích dẫn của 15 bài vừa có PDF bằng 5 nhóm agent, sửa trang/công thức/ký hiệu; gỡ nhãn cho 14 bài, giữ nhãn P42 | b63f1de (căn cứ) | Test 7/7 PASS (PDF tồn tại, số trang khớp pdfinfo, không nhãn mơ hồ, header 50/50, nhãn còn lại đúng 1: P42) | paper/literature/reading_notes.md; tests/test_T2_3_reading_notes.py |
 | EXP-T2.4-01 | 2026-12-24 | T2.4 | Python 3.12.3; bản nháp từ 50 abstract; 2730 từ (có bảng cuối) | `4cfea0d` | PASS 3/3 test về cấu trúc; QA CONDITIONAL vì phụ thuộc T2.3 full-text; cần rà bản nháp sau khi T2.3 xong | `.venv/bin/pytest tests/test_T2_4_related_work.py -q`; `paper/literature/related_work_draft.md`; QA recheck |
-| EXP-T2.4-02 | 2026-12-27 | T2.4 | Python 3.12.3; viết lại từ ghi chú toàn văn T2.3 (`reading_notes.md`); sửa tác giả P34/P35 và mô tả P02 | `3a7b216` | PASS 3/3 test T2.4 (độ dài, mục, trích dẫn ∈ ma trận, bảng cuối, từ khóa); chờ QA độc lập | `.venv/bin/pytest tests/test_T2_4_related_work.py -q` |
+| EXP-T2.4-02 | 2026-12-27 | T2.4 | Python 3.12.3; viết lại từ ghi chú toàn văn T2.3 (`reading_notes.md`); sửa tác giả P34/P35 và mô tả P02 | `c481630` | PASS 3/3 test T2.4 (độ dài, mục, trích dẫn ∈ ma trận, bảng cuối, từ khóa); chờ QA độc lập | `.venv/bin/pytest tests/test_T2_4_related_work.py -q` |
 | EXP-T2.5-01 | 2026-12-24 | T2.5 | Python 3.12.3; số đếm từ `matrix.csv` | `d7cc8f0` | PASS 2/2 test cấu trúc/số đếm; QA BLOCK cho G2 vì chưa có xác nhận người duyệt | `.venv/bin/pytest tests/test_T2_5_positioning.py -q`; `paper/literature/positioning.md`; QA recheck |
 | EXP-T2.6-01 | 2026-12-24 | T2.6 | Python 3.12.3; ADR-002 + cập nhật `PLAN.md` mục 0.2–0.3 | `e17700e` | PASS 2/2 test: ADR-002 chốt RQ1–RQ4, C1–C3, G-1–G-4, L1–L4/D1–D3; PLAN trỏ ADR-002, không đổi phạm vi mức A | `.venv/bin/pytest tests/test_T2_6_rq_contributions.py -q`; `docs/adr/ADR-002-rq-contributions.md` |
 
@@ -154,7 +154,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 
 - **Ngày:** 2026-12-27.
 - **Cấu hình:** Python 3.12.3; thống kê từ `related_work_draft.md`; nguồn là `reading_notes.md` (T2.3, toàn văn).
-- **Commit:** `3a7b216` (`docs(T2.4): viết lại related work từ ghi chú toàn văn T2.3, sửa tác giả P34/P35 và mô tả P02`).
+- **Commit:** `c481630` (`docs(T2.4): viết lại related work từ ghi chú toàn văn T2.3, sửa tác giả P34/P35 và mô tả P02`).
 - **Kết quả:** `pytest tests/test_T2_4_related_work.py` 3/3 pass; mọi mã `[Pxx]` có trong `matrix.csv`; bảng cuối "Bài của tôi khác gì?" có cột "Đề tài mức A này". Đã sửa lỗi tác giả P34 (Yu, không phải Wang) và P35 (Zhong, không phải Liu), và mô tả P02 là pha rời rạc b bit.
 - **Bằng chứng:** `paper/literature/related_work_draft.md`, `tests/test_T2_4_related_work.py`.
 
