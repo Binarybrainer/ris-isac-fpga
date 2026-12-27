@@ -1,0 +1,17 @@
+% T3.8 — Sơ đồ hệ thống BS–RIS–UE–mục tiêu (TikZ). Chưa biên dịch: cần LaTeX template của dự án.
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[node distance=3.2cm, every node/.style={font=\small}, >=Stealth]
+  \node[draw, rounded corners, minimum width=2.2cm, minimum height=1cm] (bs) {BS};
+  \node[draw, rounded corners, minimum width=2.2cm, minimum height=1cm, right=of bs] (ris) {RIS $N$ phần tử};
+  \node[draw, rounded corners, minimum width=2.2cm, minimum height=1cm, right=of ris] (ue) {UE};
+  \node[draw, circle, minimum size=0.9cm, below=2cm of ris] (tgt) {Mục tiêu};
+  \draw[->] (bs) -- node[above] {$\mathbf{h}_t[k]$} (ris);
+  \draw[->] (ris) -- node[above] {$\mathbf{g}[k]^T\mathrm{diag}(\boldsymbol\phi)$} (ue);
+  \draw[->, dashed] (bs) to[bend right=25] node[below] {$h_d[k]$ (trực tiếp)} (ue);
+  \draw[->, dashed] (ris) -- node[right] {$\alpha_p$ (phản xạ)} (tgt);
+  \draw[->, dashed] (tgt) -- (bs);
+  \node[align=left, below=0.4cm of bs, font=\footnotesize] {Chú thích: kênh hiệu dụng $h_{\mathrm{eff}}[k]=h_d[k]+\mathbf{g}[k]^T\mathrm{diag}(\boldsymbol\phi)\mathbf{h}_t[k]$};
+\end{tikzpicture}
+\end{document}
