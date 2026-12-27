@@ -1,6 +1,8 @@
 """Kiểm tra T4.21: coupling kế cận và phụ thuộc góc tới (sim/impairments.py).
 
 Coupling là GIẢ ĐỊNH đơn giản (chỉ láng giềng kế cận trong mảng 1 chiều).
+Thứ tự "coupling sau biên độ và pha" nằm ở cuối sim/impairments.py::impaired_reflection
+(comment "THỨ TỰ"); được kiểm trực tiếp ở test_T4_21_coupling_applied_after_amplitude_and_phase.
 Tham số ρ = 0.2 và q = 2 là THAM SỐ ĐẶT TRƯỚC, không chọn theo số đo.
 """
 
@@ -98,3 +100,24 @@ def test_T4_21_impaired_angle_dependence_monotone() -> None:
 def test_T4_21_invalid_angle_raises() -> None:
     with pytest.raises(ValueError):
         imp.angle_amplitude(100 * DEG, 1.0)
+
+
+def test_T4_21_coupling_applied_after_amplitude_and_phase() -> None:
+    # Thứ tự: v = C (a u e^{jε}) (coupling sau biên độ và pha), KHÁC a e^{jε} (C u) (coupling trước).
+    n, b, sigma, depth, rho = 10, 2, 10 * DEG, 0.5, 0.2
+    theta = np.linspace(0.0, 2 * math.pi, n, endpoint=False) + 0.3
+    got = imp.impaired_reflection(theta, b, sigma, depth, rho=rho, rng=np.random.default_rng(7))
+    rng = np.random.default_rng(7)  # cùng luồng: biên độ rồi pha
+    a = 1.0 - depth * rng.uniform(0.0, 1.0, size=n)
+    eps = rng.normal(0.0, sigma, size=n)
+    u = ris.quantized_unit_phasors(theta, b)
+    C = np.eye(n)
+    for i in range(n - 1):  # C viết tay
+        C[i, i + 1] = rho
+        C[i + 1, i] = rho
+    after = C @ (a * u * np.exp(1j * eps))
+    before = a * np.exp(1j * eps) * (C @ u)
+    assert np.allclose(got, after, rtol=0.0, atol=1e-12)
+    # Hai thứ tự phải khác nhau đủ rõ để test phân biệt được (1e-3 là [Giả định]).
+    assert np.max(np.abs(after - before)) > 1e-3
+    assert not np.allclose(got, before, rtol=0.0, atol=1e-3)

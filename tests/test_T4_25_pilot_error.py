@@ -1,9 +1,14 @@
 """Kiem tra T4.25: sim/pilot_error.py (sai so uoc luong kenh tu pilot co nhieu). Seed co dinh.
 
 Ghi chu:
-  - MSE LS ly thuyet sigma2 * mean(1/|x|^2) la cong thuc; test kiem bang Monte Carlo (sai so tuong doi <= 5%).
+  - MSE LS ly thuyet: cong thuc VIET TAY trong test (khong goi pilot_error.ls_mse_theory hay mse_ls_theory cua run_sweep):
+    pilot |x|^2 deu tren {0,5; 1; 2} -> E[1/|x|^2] = (2 + 1 + 0,5)/3 = 7/6, MSE = sigma2 * 7/6. Monte Carlo do tu
+    sinh pilot/nhieu/LS rieng cua test; sai so tuong doi <= 5% la [Giả định] (sai so thong ke ~ 1%).
   - MMSE dung prior PDP oracle (biet truoc), nen chi la can tren hieu suat thuc te.
-  - Nguong suy giam do loi (-3 dB, -0,1 dB) dat truoc, khong chon theo so do.
+  - Nguong suy giam do loi (-3 dB o SNR -5 dB, -0,1 dB o 30 dB) la [Giả định]: KHONG co nguon ben ngoai va khong co
+    bang chung la dat truoc khi xem so do; chi la nguong long, an toan so voi so do thuc (-7,2 dB va -0,006 dB, seed 1,
+    400 trial). Xap xi tay L ~ 1/(1 + MSE_LS) cho -6,7 dB o -5 dB (do duoc -7,2 dB: xap xi duoc tinh gan dung, khong dung
+    lam nguong).
 """
 
 from __future__ import annotations
@@ -28,12 +33,20 @@ def _sweep():
 
 
 def test_ls_mse_matches_formula_monte_carlo() -> None:
-    # Cong thuc: MSE_LS = sigma2 * mean(1/|x|^2); Monte Carlo sai so tuong doi <= 5%.
-    rows = _sweep()
+    # Cong thuc doc lap viet tay: MSE_LS = sigma2 * E[1/|x|^2] = sigma2 * 7/6 (|x|^2 deu tren {0,5; 1; 2}).
+    # Sinh pilot, nhieu va LS (h = y/x) ngay trong test; khong dung mse_ls_theory cua run_sweep. Nguong 5% [Giả định].
+    rng = np.random.default_rng(SEED)
+    K, T = 64, 400
     for snr in SNR_TEST:
-        r = rows[snr]
-        rel = abs(r["mse_ls"] - r["mse_ls_theory"]) / r["mse_ls_theory"]
-        assert rel <= 0.05, (snr, rel)
+        s2 = 10.0 ** (-snr / 10.0)
+        p = np.sqrt(rng.choice([0.5, 1.0, 2.0], size=(T, K)))
+        x = p * np.exp(1j * rng.uniform(0.0, 2 * np.pi, size=(T, K)))
+        H = (rng.standard_normal((T, K)) + 1j * rng.standard_normal((T, K))) / np.sqrt(2.0)
+        n = np.sqrt(s2 / 2.0) * (rng.standard_normal((T, K)) + 1j * rng.standard_normal((T, K)))
+        h_ls = (x * H + n) / x
+        mse = np.mean(np.abs(h_ls - H) ** 2)
+        theory = s2 * 7.0 / 6.0
+        assert abs(mse - theory) / theory <= 0.05, (snr, mse, theory)
 
 
 def test_mmse_not_worse_than_ls_low_snr() -> None:
@@ -50,7 +63,8 @@ def test_ls_mse_grows_as_pilot_snr_drops() -> None:
 
 
 def test_gain_loss_small_at_high_snr_large_at_low_snr() -> None:
-    # Nguong dat truoc: 30 dB -> suy giam > -0,1 dB; -5 dB -> LS < -3 dB (uoc luong ly thuyet ~ -6,7 dB).
+    # Nguong [Giả định] (khong nguon, khong ro dat truoc hay sau): 30 dB -> suy giam > -0,1 dB; -5 dB -> LS < -3 dB.
+    # Xap xi tay 1/(1 + MSE_LS) cho ~ -6,7 dB o -5 dB; do thuc (seed 1) -7,2 dB.
     rows = _sweep()
     assert rows[30.0]["loss_ls_db"] > -0.1
     assert rows[-5.0]["loss_ls_db"] < -3.0

@@ -11,8 +11,14 @@ Quy ước đơn vị (toàn bộ mô-đun):
 - Phụ thuộc góc tới: g(θ) = max(cos θ, 0)^q, θ ∈ [0, π/2] radian đo từ pháp tuyến,
   q ≥ 0 là tham số đặt trước. Cùng một hệ số cho mọi cell. [Giả định mô hình]
 
-Thứ tự ghép trong impaired_reflection: lượng tử b-bit (dùng lại sim/ris.py)
+(Coupling là giả định láng giềng 1 chiều, KHÔNG dùng openEMS; xem coupling_matrix.)
+
+Thứ tự ghép trong impaired_reflection (thực hiện ở các dòng "a = ...; eps = ...; v = a*u*exp(jε);
+v = C @ v; v * g(θ)" cuối hàm, có comment "THỨ TỰ" tại đó; coupling áp SAU biên độ và pha, vì C không giao hoán
+với phép nhân đường chéo a·exp(jε)): lượng tử b-bit (dùng lại sim/ris.py)
 → biên độ → sai lệch pha → coupling → góc tới.
+Khi đặt delta (T4.20 phần 2), bước lượng tử b=1 được thay bằng mô hình hai trạng thái
+(bit 0 → 1, bit 1 → exp(j(π+δ))); các bước sau giữ nguyên thứ tự.
 
 Mô-đun này import sim/ris.py (cùng thư mục); không sao chép logic lượng tử.
 """
@@ -93,6 +99,7 @@ def impaired_reflection(
     q=0.0,
     theta_inc=0.0,
     rng: np.random.Generator | None = None,
+    delta=None,
 ) -> np.ndarray:
     """Vector phản xạ hiệu dụng N-cell (phức, shape (N,)) gồm toàn bộ sai lệch.
 
@@ -100,7 +107,12 @@ def impaired_reflection(
     b: số bit lượng tử (sim/ris.py). sigma: độ lệch chuẩn pha (rad).
     depth: độ không đều biên độ. rho: coupling kế cận. q, theta_inc: phụ thuộc góc.
     rng: bộ sinh số ngẫu nhiên; nếu None dùng seed cố định 0.
-    Với sigma = depth = rho = q = 0 kết quả đúng bằng ris.quantized_unit_phasors.
+    delta: None (mặc định) = lượng tử b-bit như cũ.
+        Nếu đặt số (rad): bit = 1 khi pha lượng tử 1-bit là π (Re(u) < 0), rồi
+        bit 0 → 1, bit 1 → exp(j(π + delta)) qua two_state_reflection (T4.20 phần 2).
+        Chỉ áp dụng cho b = 1 (ValueError nếu b ≠ 1). Biên độ, sai lệch pha,
+        coupling và góc tới vẫn áp dụng sau đó, cùng thứ tự và cùng luồng rng.
+    Với sigma = depth = rho = q = 0 và delta không đặt, kết quả đúng bằng ris.quantized_unit_phasors.
     """
     theta_cmd = np.asarray(theta_cmd, dtype=float)
     if theta_cmd.ndim != 1:
@@ -108,9 +120,17 @@ def impaired_reflection(
     if rng is None:
         rng = np.random.default_rng(0)
     n = theta_cmd.size
-    u = ris.quantized_unit_phasors(theta_cmd, b)
+    if delta is None:
+        u = ris.quantized_unit_phasors(theta_cmd, b)
+    else:
+        if b != 1:
+            raise ValueError(f"delta chỉ áp dụng cho b = 1, nhận b = {b!r}")
+        bits = (np.real(ris.quantized_unit_phasors(theta_cmd, 1)) < 0.0).astype(int)
+        u = two_state_reflection(bits, delta)
     a = amplitude_errors(n, depth, rng)
     eps = phase_errors(n, sigma, rng)
+    # THỨ TỰ (cố định): biên độ -> sai lệch pha -> coupling -> góc tới. Coupling (ma trận C, giả định
+    # láng giềng 1D) áp SAU biên độ và pha: v = C @ (a * u * exp(jε)), không phải a*exp(jε)*(C @ u).
     v = a * u * np.exp(1j * eps)
     v = coupling_matrix(n, rho) @ v
     return v * angle_amplitude(theta_inc, q)
