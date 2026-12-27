@@ -72,7 +72,7 @@ def test_seed_reproducible() -> None:
     assert np.array_equal(a, b)
 
 
-def test_bins_to_physical_formula() -> None:
+def test_bins_to_physical_formula_only() -> None:  # kiểm công thức đã viết, không kiểm vật lý độc lập
     R, v = rd.bins_to_physical(TRUE_TAU, TRUE_DOP, K, M, delta_f=1e6, T_s=1e-5, f_c=1e9)
     assert R == pytest.approx(rd.C_LIGHT * TRUE_TAU / (K * 1e6) / 2)
     assert v == pytest.approx((rd.C_LIGHT / 1e9) * (TRUE_DOP / (M * 1e-5)) / 2)
@@ -90,7 +90,7 @@ def test_physical_echo_peak_matches_bins_and_roundtrip() -> None:
     assert n_d == pytest.approx(TRUE_DOP, rel=1e-12)
 
 
-def test_physical_echo_fractional_target_peak_within_half_bin() -> None:
+def test_physical_echo_fractional_peak_at_nearest_bin() -> None:  # chỉ kiểm bin nguyên gần nhất, không đo sai số
     X = _tx()
     dF, Ts, fc = 1e6, 1e-5, 1e9
     R, v = rd.bins_to_physical(37.4, 5.3, K, M, dF, Ts, fc)

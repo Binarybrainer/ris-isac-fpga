@@ -63,7 +63,7 @@ def test_rd_integer_bin_exact_without_refinement() -> None:
     assert est.estimate_range_doppler(Y, X, refine=False) == (5.0, 37.0)
 
 
-def test_angle_fft_error_below_half_bin() -> None:
+def test_angle_fft_on_grid_bin_exact() -> None:  # kiểm công thức lưới: mục tiêu trùng bin nguyên
     N = 16
     G = 64 * N
     k_true = 153  # bin nguyên trên lưới G; sinθ = 2k/G
@@ -77,3 +77,18 @@ def test_angle_fft_error_below_half_bin() -> None:
         err_bins = abs(est.estimate_angle_fft(y, grid=G) - sin_true) / (2.0 / G)
         worst = max(worst, err_bins)
     assert worst < 0.5  # nửa bin: giới hạn làm tròn của lưới FFT
+
+
+def test_angle_fft_off_grid_refined_error() -> None:
+    N = 16
+    G = 64 * N
+    sin_true = 2.0 * 153.37 / G  # lệch bin, ngoài lưới FFT
+    n = np.arange(N)
+    worst = 0.0
+    for seed in range(5):
+        rng = np.random.default_rng(90 + seed)
+        noise = np.sqrt(10 ** (-30 / 10) / 2) * (rng.standard_normal(N) + 1j * rng.standard_normal(N))
+        y = np.exp(1j * np.pi * n * sin_true) + noise  # ULA nửa bước sóng, SNR 30 dB
+        err_bins = abs(est.estimate_angle_fft(y, grid=G) - sin_true) / (2.0 / G)
+        worst = max(worst, err_bins)
+    assert worst < 0.5  # tiêu chí đặt trước: dưới nửa bin sau nội suy

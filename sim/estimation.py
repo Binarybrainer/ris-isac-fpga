@@ -75,18 +75,21 @@ def estimate_range_doppler(Y, X, refine=True):
     return d_hat % M, n_hat % K
 
 
-def estimate_angle_fft(y_snap, grid=None):
+def estimate_angle_fft(y_snap, grid=None, refine=True):
     """Ước lượng sinθ bằng FFT theo phần tử anten ULA nửa bước sóng.
 
     Mô hình: y[n] = exp(j·π·n·sinθ)·s + nhiễu, n = 0..N-1, |s| = 1 (không đơn vị).
     Trả về sinθ_hat ∈ [-1, 1); bin k trên lưới G tương ứng sinθ = 2k/G.
-    Lưới mặc định G = 64·N; đỉnh FFT lấy bin nguyên (không nội suy).
+    Lưới mặc định G = 64·N; đỉnh FFT lấy bin nguyên rồi nội suy parabol (refine=True) trên công suất.
     """
     y = np.asarray(y_snap, dtype=complex)
     N = y.size
     G = 64 * N if grid is None else int(grid)
     P = np.abs(np.fft.fft(y, G)) ** 2
     k = int(np.argmax(P))
-    if k >= G // 2:
-        k -= G
-    return 2.0 * k / G
+    kf = float(k)
+    if refine:
+        kf += _parab_offset(P[(k - 1) % G], P[k], P[(k + 1) % G])
+    if kf >= G / 2:
+        kf -= G
+    return 2.0 * kf / G
