@@ -1,0 +1,74 @@
+{
+  "seed": 20261227,
+  "n_scenarios": 1000,
+  "scenario_rng": "np.random.default_rng(np.random.SeedSequence([seed, scenario_id]))",
+  "params": {
+    "seed": 20261227,
+    "n_scenarios": 1000,
+    "M": 4,
+    "K": 1024,
+    "cp_len": 256,
+    "orders": [
+      4,
+      16
+    ],
+    "b_ris": 2,
+    "nx": 4,
+    "nz": 4,
+    "wavelength": 0.1,
+    "p_tx": [
+      10.0,
+      -20.0,
+      2.0
+    ],
+    "p_ris": [
+      0.0,
+      0.0,
+      2.0
+    ],
+    "p_rx": [
+      15.0,
+      30.0,
+      1.0
+    ],
+    "d0": 1.0,
+    "n_exp": 2.2,
+    "kappa_db": 10.0,
+    "pdp": [
+      0.6,
+      0.25,
+      0.1,
+      0.05
+    ],
+    "snr_db_range": [
+      5.0,
+      25.0
+    ],
+    "w_in": 16,
+    "f_in": 13,
+    "agc_target_peak": 0.5
+  },
+  "format": {
+    "w_in": 16,
+    "f_in": 13,
+    "signed": true,
+    "quantize": "floor(x*2^f_in + 0.5), saturate to [-2^(w-1), 2^(w-1)-1]",
+    "layout_Y_q": "[scenario, M, K, 2] (I, Q), Y scaled by agc (per scenario)",
+    "layout_X_ref_q": "[scenario, M, K, 2] (I, Q), transmitted symbols, unit power"
+  },
+  "fields": [
+    "Y_q",
+    "X_ref_q",
+    "order",
+    "phase_idx",
+    "snr_db",
+    "agc",
+    "n_sat",
+    "scenario_id"
+  ],
+  "status": "[Giả định] chờ T5.5 chốt độ rộng bit; chưa so sánh với RTL",
+  "dataset_sha256": "e7bf6c7d1a9ff4061158b8c30f7321cc300c22e92933aa0f4f8fdcf68b0dbc28",
+  "dataset_sha256_scope": "hash nội dung các trường (tên, dtype, shape, bytes theo thứ tự FIELDS), KHÔNG phải hash file .npz",
+  "git_head": "088fd3f",
+  "dirty": true
+}
