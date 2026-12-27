@@ -44,7 +44,7 @@ def test_mmse_not_worse_than_ls_low_snr() -> None:
 
 def test_rd_error_below_half_bin_high_snr() -> None:
     M, K = 32, 256
-    tau_true, dop_true = 37.4, 5.3  # bin thap phan, kiem tra sai so < 1 bin
+    tau_true, dop_true = 37.4, 5.3  # bin thap phan, kiem tra sai so < 0,5 bin
     worst = 0.0
     for seed in range(5):
         X = qam_map(np.random.default_rng(seed).integers(0, 2, 2 * M * K), 4).reshape(M, K)

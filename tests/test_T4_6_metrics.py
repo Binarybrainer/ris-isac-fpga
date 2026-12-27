@@ -74,6 +74,7 @@ def test_pd_monotonic_increasing_in_snr() -> None:
 
 
 def test_crb_delay_formula() -> None:
+    # kiểm công thức CRB đã viết (nguồn: Liu et al. 2022 Eq. 23), không kiểm dữ liệu đo
     # β² = 4 Hz², γ_tot = 2  ->  1 / (8 π² · 4 · 2) s²
     expected = 1.0 / (8.0 * math.pi ** 2 * 4.0 * 2.0)
     assert m.crb_delay(2.0, 4.0) == pytest.approx(expected, rel=1e-12)
