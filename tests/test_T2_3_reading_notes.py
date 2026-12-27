@@ -13,7 +13,7 @@ LIT = ROOT / "paper" / "literature"
 NOTES = LIT / "reading_notes.md"
 REF_JSON = LIT / "references_verified.json"
 FULLTEXT = LIT / "fulltext"
-NO_PDF_TAG = "Chưa kiểm chứng trên máy lab"
+NO_PDF_TAG = "**Chưa kiểm chứng trên máy lab:**"
 
 
 def _entries(text: str) -> dict[str, str]:
@@ -83,7 +83,7 @@ def test_T2_3_each_entry_has_one_reading_level_and_fulltext_citation() -> None:
 def test_T2_3_cited_pdfs_exist_and_page_counts_match() -> None:
     entries = _entries(NOTES.read_text(encoding="utf-8"))
     for pid, block in entries.items():
-        if NO_PDF_TAG in block or "chưa đọc toàn văn PDF" in block:
+        if "chưa đọc toàn văn PDF" in block:
             continue
         pdf = FULLTEXT / f"{pid}.pdf"
         assert pdf.exists(), f"{pid}: ghi toàn văn nhưng không có {pdf.name} trên máy này"
@@ -97,6 +97,7 @@ def test_T2_3_header_count_matches_entries() -> None:
     text = NOTES.read_text(encoding="utf-8")
     entries = _entries(text)
     assert len(entries) == 50
-    with_pdf = [pid for pid, b in entries.items() if NO_PDF_TAG not in b]
-    assert "35/50 bài có PDF toàn văn" in text
-    assert len(with_pdf) == 35, f"Có {len(with_pdf)} mục không đánh dấu thiếu PDF, header ghi 35"
+    assert "50/50 bài có PDF toàn văn" in text
+    flagged = [pid for pid, b in entries.items() if NO_PDF_TAG in b]
+    assert flagged == ["P42"], f"Mục còn nhãn chưa kiểm chứng: {flagged}"
+    assert "**P19 đọc một phần**" in text
