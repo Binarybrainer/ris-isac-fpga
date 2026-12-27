@@ -56,7 +56,7 @@ def test_rd_error_below_half_bin_high_snr() -> None:
     assert worst < 0.5  # nửa bin: giới hạn làm tròn của lưới FFT; đo ~0,23 bin
 
 
-def test_rd_integer_bin_exact_without_refinement() -> None:
+def test_rd_integer_bin_without_refinement() -> None:
     M, K = 32, 256
     X = qam_map(np.random.default_rng(9).integers(0, 2, 2 * M * K), 4).reshape(M, K)
     Y = rd.simulate_echo(X, [(1.0, 37, 5)])
