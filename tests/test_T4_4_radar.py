@@ -76,3 +76,25 @@ def test_bins_to_physical_formula() -> None:
     R, v = rd.bins_to_physical(TRUE_TAU, TRUE_DOP, K, M, delta_f=1e6, T_s=1e-5, f_c=1e9)
     assert R == pytest.approx(rd.C_LIGHT * TRUE_TAU / (K * 1e6) / 2)
     assert v == pytest.approx((rd.C_LIGHT / 1e9) * (TRUE_DOP / (M * 1e-5)) / 2)
+
+
+def test_physical_echo_peak_matches_bins_and_roundtrip() -> None:
+    X = _tx()
+    dF, Ts, fc = 1e6, 1e-5, 1e9
+    R, v = rd.bins_to_physical(TRUE_TAU, TRUE_DOP, K, M, dF, Ts, fc)
+    Y = rd.simulate_echo_physical(X, [(1.0, R, v)], dF, Ts, fc)
+    P = np.abs(rd.range_doppler_map(Y, X))
+    assert np.unravel_index(np.argmax(P), P.shape) == (TRUE_DOP, TRUE_TAU)
+    n_tau, n_d = rd.physical_to_bins(R, v, dF, Ts, fc, K, M)
+    assert n_tau == pytest.approx(TRUE_TAU, rel=1e-12)
+    assert n_d == pytest.approx(TRUE_DOP, rel=1e-12)
+
+
+def test_physical_echo_fractional_target_peak_within_half_bin() -> None:
+    X = _tx()
+    dF, Ts, fc = 1e6, 1e-5, 1e9
+    R, v = rd.bins_to_physical(37.4, 5.3, K, M, dF, Ts, fc)
+    Y = rd.simulate_echo_physical(X, [(1.0, R, v)], dF, Ts, fc)
+    P = np.abs(rd.range_doppler_map(Y, X))
+    # Muc tieu o bin thap phan: dinh nam o bin nguyen gan nhat (sai so <= 0,5 bin = gioi han luoi)
+    assert np.unravel_index(np.argmax(P), P.shape) == (5, 37)

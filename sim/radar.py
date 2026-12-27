@@ -104,3 +104,26 @@ def bins_to_physical(n_tau, n_d, K, M, delta_f, T_s, f_c):
     f_D = n_d / (M * T_s)
     v = (C_LIGHT / f_c) * f_D / 2.0
     return R, v
+
+
+def physical_to_bins(R, v, delta_f, T_s, f_c, K, M):
+    """Doi (R [m], v [m/s]) -> (n_tau, n_d) bin thap phan; nghich dao cua bins_to_physical."""
+    n_tau = 2.0 * R * K * delta_f / C_LIGHT
+    n_d = 2.0 * v * f_c * M * T_s / C_LIGHT
+    return n_tau, n_d
+
+
+def simulate_echo_physical(X, targets, delta_f, T_s, f_c, snr_db=None, rng=None):
+    """Echo tu muc tieu vat ly targets = [(rcs_amp, R_m, v_mps), ...]; rcs_amp la bien do phan xa, khong thu nguyen.
+
+    Chuyen sang bin bang physical_to_bins roi goi simulate_echo (cung mo hinh tre/Doppler).
+    """
+    X = np.asarray(X, dtype=complex)
+    if X.ndim != 2:
+        raise ValueError("X phai co dang [M, K]")
+    M, K = X.shape
+    bins = []
+    for a, R, v in targets:
+        n_tau, n_d = physical_to_bins(R, v, delta_f, T_s, f_c, K, M)
+        bins.append((a, n_tau, n_d))
+    return simulate_echo(X, bins, snr_db=snr_db, rng=rng)

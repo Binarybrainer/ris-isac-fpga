@@ -42,7 +42,7 @@ def test_mmse_not_worse_than_ls_low_snr() -> None:
     assert mse_mmse / trials <= mse_ls / trials
 
 
-def test_rd_error_below_one_bin_high_snr() -> None:
+def test_rd_error_below_half_bin_high_snr() -> None:
     M, K = 32, 256
     tau_true, dop_true = 37.4, 5.3  # bin thap phan, kiem tra sai so < 1 bin
     worst = 0.0
