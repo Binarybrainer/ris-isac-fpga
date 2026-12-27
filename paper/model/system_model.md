@@ -82,7 +82,7 @@ Biến: vector cấu hình `φ = (φ_1, …, φ_N)` với `φ_n ∈ F_b`.
 - `R(φ)` và `CRB_τ(φ)` được định nghĩa ở T3.5.
 - `η` là ngưỡng CRB (đơn vị s²), chọn theo độ phân giải mục tiêu.
 
-**Độ khó.** Miền tìm kiếm có `(2^b)^N` phần tử. Với `N = 64`, `b = 1` là `2^64` cấu hình; bài toán rời rạc này không lồi và được xếp vào loại NP-khó theo tổ hợp (ràng buộc `φ_n` rời rạc). Vì vậy cần thuật toán heuristic thân thiện với FPGA (codebook hoặc coordinate descent từng phần tử, theo C1 trong ADR-002), không dùng nghiệm chính xác.
+**Độ khó.** Miền tìm kiếm có `(2^b)^N` phần tử. Với `N = 64`, `b = 1` là `2^64 ≈ 10^19,27` cấu hình (`sim/t3_checks.py`); bài toán rời rạc này không lồi và được xếp vào loại NP-khó theo tổ hợp (ràng buộc `φ_n` rời rạc). Vì vậy cần thuật toán heuristic thân thiện với FPGA (codebook hoặc coordinate descent từng phần tử, theo C1 trong ADR-002), không dùng nghiệm chính xác.
 
 ## T3.7 — Tham chiếu lý thuyết để kiểm chứng mô phỏng
 
@@ -110,9 +110,13 @@ Biến: vector cấu hình `φ = (φ_1, …, φ_N)` với `φ_n ∈ F_b`.
 
 ## T3.8 — Sơ đồ hệ thống và thang thời gian
 
-Sơ đồ BS–RIS–UE–mục tiêu và thang thời gian (mẫu, ký hiệu OFDM, chuyển trạng thái RIS, khung, coherence time) được mô tả ở `paper/model/fig_system.tex` (TikZ). **Chưa biên dịch**: repo chưa có LaTeX template (`IEEEtran.cls`) và máy lab không có trình biên dịch LaTeX đã xác nhận. Bản TikZ có chú thích tiếng Việt.
+- Sơ đồ BS–RIS–UE–mục tiêu: `paper/model/fig_system.tex` → `fig_system.pdf` (biên dịch bằng `pdflatex`).
+- Thang thời gian (khung, ký hiệu OFDM, chuyển trạng thái RIS, coherence time): `paper/model/fig_timing.tex` → `fig_timing.pdf`.
+- **Nhãn trong hình dùng tiếng Anh.** Môi trường biên dịch trên lab không có bộ mã T5 nên chữ tiếng Việt không hiển thị trong TikZ. Chú thích tiếng Việt sẽ đặt trong caption của bài báo khi có LaTeX template của dự án (`IEEEtran` chưa có trong repo).
 
 ## T3.9 — Danh sách hình lý thuyết và gán RQ
+
+Tài liệu này là danh sách và bảng gán RQ theo `PLAN.md`; các hình F1–F7 vẽ sau, khi có số liệu mô phỏng ở T4.
 
 | Hình | Nội dung | RQ | Nguồn lý thuyết |
 | --- | --- | --- | --- |
