@@ -93,3 +93,35 @@ def estimate_angle_fft(y_snap, grid=None, refine=True):
     if kf >= G / 2:
         kf -= G
     return 2.0 * kf / G
+
+
+
+def estimate_range_doppler_zp(Y, X, pad=8, refine=True):
+    """Uoc luong (n_d_hat, n_tau_hat) tren luoi min 1/pad bin (T4.10); mac dinh cu khong doi.
+
+    - Range: tinh truc tiep profile tre tren luoi min t = 0..K*pad-1 (/pad bin):
+      rho(t) = (1/K) sum_k H_hat[k] exp(+j2pi k t/(K pad)); day la noi suy Dirichlet
+      chinh xac cho mo hinh tre phan so (dem 0 FFT khong dung vi bien tan so bi gian doan).
+    - Doppler: FFT theo m voi M*pad diem (dem 0 cuoi chuoi thoi gian = noi suy DTFT).
+    - Dinh lay tren luoi min; tinh chinh parabol tren luoi min.
+    Tra ve trong [0,M) x [0,K), don vi bin goc.
+    """
+    Y = np.asarray(Y, dtype=complex)
+    X = np.asarray(X, dtype=complex)
+    if Y.shape != X.shape:
+        raise ValueError("Y va X phai cung kich thuoc")
+    if not np.allclose(np.abs(X), 1.0):
+        raise ValueError("can |X| = 1 de chia")
+    M, K = Y.shape
+    pad = int(pad)
+    Kp, Mp = K * pad, M * pad
+    H_hat = Y / X
+    E = np.exp(2j * np.pi * np.outer(np.arange(K), np.arange(Kp)) / Kp)
+    prof = (H_hat @ E) / K
+    RD = np.abs(np.fft.fft(prof, n=Mp, axis=0))
+    d, n = np.unravel_index(np.argmax(RD), RD.shape)
+    d_hat, n_hat = float(d), float(n)
+    if refine:
+        d_hat += _parab_offset(RD[(d - 1) % Mp, n], RD[d, n], RD[(d + 1) % Mp, n])
+        n_hat += _parab_offset(RD[d, (n - 1) % Kp], RD[d, n], RD[d, (n + 1) % Kp])
+    return (d_hat / pad) % M, (n_hat / pad) % K
