@@ -74,3 +74,12 @@ def test_cp_is_tail_copy():
     assert np.allclose(x[:, :CP], xt[:, K - CP:], atol=1e-12)
     # Dang tuong duong: dau CP trung voi doan [K, K+CP) cua ky hieu.
     assert np.allclose(x[:, :CP], x[:, K:K + CP], atol=1e-12)
+
+
+def test_time_domain_energy_parseval():
+    rng = np.random.default_rng(SEED)
+    s = wf.qam_map(rng.integers(0, 2, M * K * 4), 16)
+    X = s.reshape(M, K)
+    x = wf.ofdm_mod(X, 0)  # không CP: kiểm năng lượng miền thời gian
+    assert np.allclose(np.sum(np.abs(x) ** 2, axis=1), np.sum(np.abs(X) ** 2, axis=1), rtol=1e-12)
+    assert abs(np.mean(np.abs(x) ** 2) - 1.0) < 0.05

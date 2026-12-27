@@ -53,7 +53,7 @@ def test_rd_error_below_one_bin_high_snr() -> None:
         e_d = abs((d_hat - dop_true + M / 2) % M - M / 2)
         e_n = abs((n_hat - tau_true + K / 2) % K - K / 2)
         worst = max(worst, e_d, e_n)
-    assert worst < 1.0
+    assert worst < 0.5  # nửa bin: giới hạn làm tròn của lưới FFT; đo ~0,23 bin
 
 
 def test_rd_integer_bin_exact_without_refinement() -> None:
@@ -61,3 +61,19 @@ def test_rd_integer_bin_exact_without_refinement() -> None:
     X = qam_map(np.random.default_rng(9).integers(0, 2, 2 * M * K), 4).reshape(M, K)
     Y = rd.simulate_echo(X, [(1.0, 37, 5)])
     assert est.estimate_range_doppler(Y, X, refine=False) == (5.0, 37.0)
+
+
+def test_angle_fft_error_below_half_bin() -> None:
+    N = 16
+    G = 64 * N
+    k_true = 153  # bin nguyên trên lưới G; sinθ = 2k/G
+    sin_true = 2.0 * k_true / G
+    n = np.arange(N)
+    worst = 0.0
+    for seed in range(5):
+        rng = np.random.default_rng(70 + seed)
+        noise = np.sqrt(10 ** (-30 / 10) / 2) * (rng.standard_normal(N) + 1j * rng.standard_normal(N))
+        y = np.exp(1j * np.pi * n * sin_true) + noise  # ULA nửa bước sóng, SNR 30 dB
+        err_bins = abs(est.estimate_angle_fft(y, grid=G) - sin_true) / (2.0 / G)
+        worst = max(worst, err_bins)
+    assert worst < 0.5  # nửa bin: giới hạn làm tròn của lưới FFT

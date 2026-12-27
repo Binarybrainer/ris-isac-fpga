@@ -56,7 +56,7 @@ def test_T4_9_aligned_power_scales_as_n_squared() -> None:
     rng = np.random.default_rng(SEED)
     powers = [_aligned_power(n, rng) for n in N_VALUES]
     for n, p in zip(N_VALUES, powers):
-        assert p == np.float64(n) ** 2 or abs(p - n**2) < 1e-9 * n**2, (n, p)
+        assert abs(p - n**2) <= 1e-9 * n**2, (n, p)
     slope = _loglog_slope(N_VALUES, powers)
     assert abs(slope - 2.0) <= 0.05 * 2.0, slope
 

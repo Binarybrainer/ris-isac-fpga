@@ -143,3 +143,17 @@ def cascade_los(
     h_t = math.sqrt(path_loss(d1, d0, n_exp)) * upa_steering(nx, nz, wavelength, az1, el1)
     g = math.sqrt(path_loss(d2, d0, n_exp)) * upa_steering(nx, nz, wavelength, az2, el2)
     return h_t * g
+
+
+def multipath_taps(pdp, rng):
+    """Tap đa đường h_l ~ CN(0, p_l); pdp = [p_l] không âm, tổng = 1 (không thứ nguyên)."""
+    p = np.asarray(pdp, dtype=float)
+    if np.any(p < 0) or not np.isclose(p.sum(), 1.0):
+        raise ValueError("pdp phải không âm và có tổng 1")
+    z = rng.standard_normal(p.size) + 1j * rng.standard_normal(p.size)
+    return z * np.sqrt(p / 2.0)
+
+
+def multipath_frequency(taps, K):
+    """Đáp ứng tần số H[k] = FFT(h, K) (zero-padding); E|H_k|² = Σ p_l."""
+    return np.fft.fft(np.asarray(taps, dtype=complex), K)

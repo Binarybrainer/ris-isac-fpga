@@ -96,7 +96,11 @@ def pd_gaussian(snr_lin, pfa):
 
 
 def crb_delay(gamma_tot, beta2) -> float:
-    """CRB_τ = 1 / (8π² β² γ_tot), đơn vị s² (β² [Hz²])."""
+    """CRB_τ = 1 / (8π² β² γ_tot), đơn vị s² (β² [Hz²], γ_tot không thứ nguyên).
+
+    Nguồn: Liu et al. (2022), JSAC, DOI 10.1109/jsac.2022.3156632, Eq. (23), tr. 14–15
+    (đối chiếu dạng 1/(8π² B_rms² γ) từ bản PDF P19; β² ứng với B_rms²).
+    """
     if gamma_tot <= 0 or beta2 <= 0:
         raise ValueError("γ_tot và β² phải dương")
     return float(1.0 / (8.0 * math.pi ** 2 * beta2 * gamma_tot))

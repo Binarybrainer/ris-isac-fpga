@@ -106,3 +106,20 @@ def test_f_cascade_boresight_amplitude_product() -> None:
     v = ch.cascade_los(4, 3, p_tx, p_ris, p_rx, 0.03, d0=1.0, n_exp=2.0)
     expected = math.sqrt(ch.path_loss(10.0, 1.0, 2.0) * ch.path_loss(20.0, 1.0, 2.0))
     assert np.allclose(v, expected * np.ones(12), rtol=1e-12, atol=0.0)
+
+
+def test_g_multipath_frequency_power_and_selectivity() -> None:
+    import channel as ch
+    L, K = 8, 64
+    p = np.exp(-np.arange(L) / 2.0)
+    p = p / p.sum()
+    rng = np.random.default_rng(4242)
+    acc = np.zeros(K)
+    trials = 20000
+    for _ in range(trials):
+        H = ch.multipath_frequency(ch.multipath_taps(p, rng), K)
+        acc += np.abs(H) ** 2
+    mean_pow = acc / trials
+    assert abs(mean_pow.mean() - 1.0) <= 0.02  # E|H_k|² = Σ p_l = 1
+    one = ch.multipath_frequency(ch.multipath_taps(p, np.random.default_rng(1)), K)
+    assert np.std(np.abs(one) ** 2) > 0.05  # chọn lọc tần số, không phẳng
