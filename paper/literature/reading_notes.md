@@ -4,7 +4,7 @@
 - **Không có bài nào chỉ có abstract trong ghi chú này.** P17 có PDF trên máy lab; mục 'Mức đọc' ghi các phần đã đọc và các phần chỉ quét.
 - **Quy tắc cho ghi chú chỉ dựa trên abstract (nếu có):** phải ghi rõ "chưa đọc toàn văn PDF", lập từ **metadata + abstract**; **Không chép công thức không có trong abstract**; khi abstract không nêu công thức cụ thể thì ghi "không nêu công thức cụ thể trong abstract"; hạn chế cần toàn văn được đánh dấu **chưa xác minh toàn văn**.
 - **Quy tắc chung:** Cột "Khoảng trống" là đối chiếu của đề tài mức A này, không phải tuyên bố của tác giả bài báo.
-- **Việc còn lại của T2.3:** đưa 15 PDF còn thiếu lên máy lab (hoặc đánh giá lại các bài đó); đọc lại P19 trên bản 40 trang; QA kiểm lại.
+- **Việc còn lại của T2.3:** QA độc lập kiểm lại; đọc chi tiết P42 mục II–VII nếu PM yêu cầu; kiểm chứng P43 Eq. (7) và P13 "toàn văn" nếu cần.
 
 ### P01 — Di Renzo et al. (2020) — `10.1109/jsac.2020.3007211`
 - **Giả thiết:** RIS là bề mặt phẳng hai chiều, mỏng về điện (độ dày ≪ bước sóng), lớn về điện (kích thước vài chục–vài trăm lần bước sóng), gồm các phần tử con dưới bước sóng (thường cỡ λ/2 hoặc nhỏ hơn 5–10 lần) và có thể đồng nhất hóa (tr. 3, 5–6). Mô hình "gần thụ động": không khuếch đại trong pha vận hành, và tổng công suất phản xạ + truyền bằng công suất tới (tr. 3). Mô hình vĩ mô (mục IV) coi metasurface là tấm liên tục có độ cảm thụ mặt, giả thiết trường tới không đổi trên một ô đơn vị; không giả thiết sóng phẳng (tr. 20, 35–36). Mô hình trường tới ở khoảng cách lớn hơn khoảng 2–3 bước sóng, bỏ qua trường evanescent (tr. 34–35). Xét cả vùng trường gần và trường xa, với mô hình Huygens–Fresnel cho mặt phẳng 2D (tr. 8, 37–42).
