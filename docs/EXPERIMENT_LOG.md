@@ -51,6 +51,7 @@ Mỗi thí nghiệm ghi tối thiểu: **ID**, **ngày**, **cấu hình**, **com
 | EXP-T4.8-01 | 2026-12-27 | T4.8 | Python 3.12.3 (.venv lab); seed cố định; lưới tất định 2^20 điểm; b=1..3 và b=20 | 41abe94 | 8 passed; b=1..4 khớp −3,92; −0,91; −0,22; −0,056 dB (sai số ≤0,005 dB) | `tests/test_T4_8_sinc2.py`; `pytest -q` |
 | EXP-T4.9-01 | 2026-12-27 | T4.9 | Python 3.12.3 (.venv lab); seed cố định; N=4,16,64; 20000 mẫu pha ngẫu nhiên | 9f6d067 | 2 passed; độ dốc log-log 2,0000 (căn pha) và 0,9973 (ngẫu nhiên) | `tests/test_T4_9_gain.py`; `pytest -q` |
 | EXP-T4.4-02 | 2026-12-27 | T4.4 | Python 3.12.3 (.venv lab); seed cố định; K=256, M=32; dF=1 MHz, T_s=10 µs, f_c=1 GHz | 0e1d03e | 9 passed (gồm echo vật lý R/v/RCS khớp bin nguyên và thập phân trong 0,5 bin) | `tests/test_T4_4_radar.py`; `pytest -q` |
+| EXP-T4.5-02 | 2026-12-27 | T4.5 | Python 3.12.3 (.venv lab); seed 90–94; N=16, G=1024; SNR 30 dB | d259196 | 6 passed; góc lệch bin sai số tối đa 0,26 bin (ngưỡng 0,5) | `tests/test_T4_5_estimation.py`; `pytest -q` |
 
 ## Chi tiết
 
