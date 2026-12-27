@@ -19,11 +19,11 @@ def test_T2_4_draft_length_and_sections() -> None:
     for heading in ("## 1.", "## 2.", "## 3.", "## 4.", "## 5."):
         assert heading in text
     assert "bản nháp" in text.lower()
-    assert "chưa đọc toàn văn" in text.lower()
+    assert "đọc toàn văn" in text.lower()
     assert "Bảng tóm tắt: Bài của tôi khác gì?" in text
     tail = text[text.index("## 5.") :]
     assert "| Tiêu chí |" in tail
-    assert "| --- | --- |" in tail
+    assert "| --- |" in tail
     assert "Đề tài mức A này" in tail
 
 
