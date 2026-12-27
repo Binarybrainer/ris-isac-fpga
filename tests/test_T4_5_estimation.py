@@ -63,7 +63,7 @@ def test_rd_integer_bin_exact_without_refinement() -> None:
     assert est.estimate_range_doppler(Y, X, refine=False) == (5.0, 37.0)
 
 
-def test_angle_fft_on_grid_bin_exact() -> None:  # kiểm công thức lưới: mục tiêu trùng bin nguyên
+def test_angle_fft_on_grid_error_below_half_bin() -> None:  # mục tiêu trùng bin nguyên, sai số đo do nhiễu
     N = 16
     G = 64 * N
     k_true = 153  # bin nguyên trên lưới G; sinθ = 2k/G
