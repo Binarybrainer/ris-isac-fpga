@@ -28,15 +28,15 @@
 | T3.7 | G3 | isac-scientist | Chờ duyệt (QA) | PASS 8/8 (test_T3_model.py) | Tham chiếu lý thuyết (sinc², CRB...); `paper/model/system_model.md`; `docs/handoffs/T3.7.md` | EXP-T3.7-01 | e991865 | 2026-12-27 | Ước lượng: 2 ngày; Phụ thuộc: T3.6; PASS số tham chiếu; khớp mục 1.4 báo cáo ở ba mức bit |
 | T3.8 | G3 | paper-editor | Chờ duyệt (QA) | PASS 8/8 (test_T3_model.py) | Hình TikZ hệ thống + thang thời gian; `paper/model/system_model.md`; `docs/handoffs/T3.8.md` | EXP-T3.8-01 | e991865 | 2026-12-27 | Ước lượng: 2 ngày; Phụ thuộc: T3.1; Đã biên dịch bằng pdflatex (fig_system.pdf, fig_timing.pdf); nhãn tiếng Anh do môi trường thiếu bộ mã T5; caption tiếng Việt chờ LaTeX template |
 | T3.9 | G3 | paper-editor | Chờ duyệt (QA) | PASS 8/8 (test_T3_model.py) | Danh sách hình lý thuyết gán RQ; `paper/model/system_model.md`; `docs/handoffs/T3.9.md` | EXP-T3.9-01 | e991865 | 2026-12-27 | Ước lượng: 1 ngày; Phụ thuộc: T3.7; Danh sách hình F1–F7 và bảng gán RQ có; hình vẽ sau T4 |
-| T4.1 | G4 | isac-scientist | Chưa bắt đầu | - | sim/waveform.py + test BER=0 | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T1.2 |
-| T4.2 | G4 | isac-scientist | Chưa bắt đầu | - | sim/channel.py + test công suất | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T4.1 |
-| T4.3 | G4 | isac-scientist | Chưa bắt đầu | - | sim/ris.py + apply_ris | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T4.2 |
-| T4.4 | G4 | isac-scientist | Chưa bắt đầu | - | sim/radar.py + test đỉnh RD | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T4.1 |
-| T4.5 | G4 | isac-scientist | Chưa bắt đầu | - | sim/estimation.py + test LS/MMSE/MUSIC | - | - | 2026-12-24 | Ước lượng: 3 ngày; Phụ thuộc: T4.4 |
-| T4.6 | G4 | isac-scientist | Chưa bắt đầu | - | sim/metrics.py + test metrics | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T4.5 |
+| T4.1 | G4 | isac-scientist | Chờ duyệt (QA) | 4 passed | sim/waveform.py, tests/test_T4_1_waveform.py; `docs/handoffs/T4.1.md` | - | fb2632e | 2026-12-27 | Ước lượng theo PLAN; QA chưa thực hiện; QA độc lập; T4.7 hồi quy seed cố định. |
+| T4.2 | G4 | isac-scientist | Chờ duyệt (QA) | 8 passed | sim/channel.py, tests/test_T4_2_channel.py; `docs/handoffs/T4.2.md` | - | fb2632e | 2026-12-27 | Ước lượng theo PLAN; QA chưa thực hiện; QA độc lập; T4.22 mô hình kênh chuẩn sau này. |
+| T4.3 | G4 | isac-scientist | Chờ duyệt (QA) | 10 passed | sim/ris.py, tests/test_T4_3_ris.py; `docs/handoffs/T4.3.md` | - | fb2632e | 2026-12-27 | Ước lượng theo PLAN; QA chưa thực hiện; QA độc lập; T4.8 và T4.9 đã dùng module này. |
+| T4.4 | G4 | isac-scientist | Chờ duyệt (QA) | 7 passed | sim/radar.py, tests/test_T4_4_radar.py; `docs/handoffs/T4.4.md` | - | 41abe94 | 2026-12-27 | Ước lượng theo PLAN; QA chưa thực hiện; QA độc lập; T4.7 hồi quy. |
+| T4.5 | G4 | isac-scientist | Chờ duyệt (QA) | 4 passed | sim/estimation.py, tests/test_T4_5_estimation.py; `docs/handoffs/T4.5.md` | - | 41abe94 | 2026-12-27 | Ước lượng theo PLAN; QA chưa thực hiện; QA độc lập; T4.10 RMSE vs CRB. |
+| T4.6 | G4 | isac-scientist | Chờ duyệt (QA) | 11 passed | sim/metrics.py, tests/test_T4_6_metrics.py; `docs/handoffs/T4.6.md` | - | fb2632e | 2026-12-27 | Ước lượng theo PLAN; QA chưa thực hiện; QA độc lập; T4.10 dùng CRB. |
 | T4.7 | G4 | isac-scientist | Chưa bắt đầu | - | pytest hồi quy seed cố định | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T4.6 |
-| T4.8 | G4 | isac-scientist | Chưa bắt đầu | - | Test sinc²(π/2^b) | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T4.3 |
-| T4.9 | G4 | isac-scientist | Chưa bắt đầu | - | Test độ lợi N²/N | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T4.3 |
+| T4.8 | G4 | isac-scientist | Chờ duyệt (QA) | 8 passed; b=1..4 khớp −3,92; −0,91; −0,22; −0,056 dB | tests/test_T4_8_sinc2.py; `docs/handoffs/T4.8.md` | - | 41abe94 | 2026-12-27 | Ước lượng theo PLAN; QA chưa thực hiện; QA độc lập. |
+| T4.9 | G4 | isac-scientist | Chờ duyệt (QA) | 2 passed; độ dốc log-log 2,0000 | tests/test_T4_9_gain.py; `docs/handoffs/T4.9.md` | - | 41abe94 | 2026-12-27 | Ước lượng theo PLAN; QA chưa thực hiện; QA độc lập. |
 | T4.10 | G4 | isac-scientist | Chưa bắt đầu | - | Test RMSE vs CRB | - | - | 2026-12-24 | Ước lượng: 2 ngày; Phụ thuộc: T4.5 |
 | T4.11 | G4 | isac-scientist | Chưa bắt đầu | - | Validation notebook | - | - | 2026-12-24 | Ước lượng: 1 ngày; Phụ thuộc: T4.8–T4.10 |
 | T4.12 | G4 | isac-scientist | Chưa bắt đầu | - | Baseline pha ngẫu nhiên | - | - | 2026-12-24 | Ước lượng: 0,5 ngày; Phụ thuộc: T4.3 |
