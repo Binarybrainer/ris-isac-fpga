@@ -99,5 +99,5 @@ def test_T2_3_header_count_matches_entries() -> None:
     assert len(entries) == 50
     assert "50/50 bài có PDF toàn văn" in text
     flagged = [pid for pid, b in entries.items() if NO_PDF_TAG in b]
-    assert flagged == ["P42"], f"Mục còn nhãn chưa kiểm chứng: {flagged}"
+    assert flagged == [], f"Mục còn nhãn chưa kiểm chứng: {flagged}"
     assert "**P19 đọc toàn bộ text layer trừ tài liệu tham khảo**" in text
